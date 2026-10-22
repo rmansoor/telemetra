@@ -135,6 +135,7 @@ import {
   MoveWidgetsDialogResult
 } from '@home/components/dashboard-page/layout/move-widgets-dialog.component';
 import { HttpStatusCode } from '@angular/common/http';
+import { BRAND } from '@shared/models/brand.models';
 
 // @dynamic
 @Component({
@@ -235,6 +236,8 @@ export class DashboardPageComponent extends PageComponent implements IDashboardC
   editingLayoutCtx: DashboardPageLayoutContext = null;
 
   thingsboardVersion: string = env.tbVersion;
+
+  readonly brand = BRAND;
 
   translatedDashboardTitle: string;
 

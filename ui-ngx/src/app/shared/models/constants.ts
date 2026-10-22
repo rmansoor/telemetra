@@ -3,6 +3,7 @@
 import { InjectionToken } from '@angular/core';
 import { IModulesMap } from '@modules/common/modules-map.models';
 import { EntityType } from '@shared/models/entity-type.models';
+import { BRAND } from '@shared/models/brand.models';
 
 export const Constants = {
   serverErrorCode: {
@@ -76,7 +77,7 @@ export const resolveBreakpoint = (breakpoint: string): string => {
   return breakpoint;
 };
 
-export const helpBaseUrl = 'https://thingsboard.io';
+export const helpBaseUrl = BRAND.docsBaseUrl;
 
 export const docPlatformPrefix = '';
 

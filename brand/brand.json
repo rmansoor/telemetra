@@ -1,0 +1,10 @@
+{
+  "name": "IoTCore",
+  "slug": "iotcore",
+  "company": "IoTCore",
+  "websiteUrl": "",
+  "docsBaseUrl": "https://thingsboard.io",
+  "mailFrom": "IoTCore <sysadmin@localhost.localdomain>",
+  "primaryColor": "#0f6e73",
+  "dockerRegistry": "ghcr.io/rmansoor"
+}

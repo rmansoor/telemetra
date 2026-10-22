@@ -1235,8 +1235,8 @@
         "make-private-dashboard-title": "Czy na pewno chcesz uczynić panel '{{dashboardTitle}}' prywatnym?",
         "make-private-dashboard-text": "Po potwierdzeniu panel stanie się prywatny i nie będzie dostępny dla innych.",
         "make-private-dashboard": "Ustaw panel jako prywatny",
-        "socialshare-text": "'{{dashboardTitle}}' zasilany przez ThingsBoard",
-        "socialshare-title": "'{{dashboardTitle}}' zasilany przez ThingsBoard",
+        "socialshare-text": "'{{dashboardTitle}}' zasilany przez IoTCore",
+        "socialshare-title": "'{{dashboardTitle}}' zasilany przez IoTCore",
         "select-dashboard": "Wybierz panel",
         "no-dashboards-matching": "Nie znaleziono pasujących paneli do '{{entity}}'.",
         "dashboard-required": "Panel jest wymagany.",
@@ -2146,7 +2146,7 @@
         "cloud-endpoint": "Punkt końcowy w chmurze",
         "cloud-endpoint-required": "Punkt końcowy w chmurze jest wymagany.",
         "cloud-endpoint-max-length": "Punkt końcowy chmury powinien być mniejszy niż 256",
-        "cloud-endpoint-hint": "Edge wymaga dostępu HTTP(s) do Cloud (ThingsBoard PE) w celu zweryfikowania klucza licencyjnego. Podaj adres URL chmury, z którą Edge może się połączyć.",
+        "cloud-endpoint-hint": "Edge wymaga dostępu HTTP(s) do Cloud (IoTCore PE) w celu zweryfikowania klucza licencyjnego. Podaj adres URL chmury, z którą Edge może się połączyć.",
         "description": "Opis",
         "details": "Szczegóły",
         "events": "Wydarzenia",
@@ -4990,7 +4990,7 @@
         "allow-customer-white-labeling": "Zezwalaj na White Labeling klienta",
         "search": "Wyszukaj tenantów",
         "selected-tenants": "Wybrano { count, plural, =1 {1 tenanta} other {# tenantów} }",
-        "isolated-tb-rule-engine": "Przetwarzanie w izolowanym kontenerze mechanizmu reguł ThingsBoard",
+        "isolated-tb-rule-engine": "Przetwarzanie w izolowanym kontenerze mechanizmu reguł IoTCore",
         "isolated-tb-rule-engine-details": "Wymaga oddzielnych mikrousług dla każdego izolowanego Tenanta"
     },
     "tenant-profile": {
@@ -7549,7 +7549,7 @@
         },
         "functions": {
             "title": "Funkcje",
-            "pe-feature-tooltip": "Tylko na ThingsBoard\nProfessional Edition",
+            "pe-feature-tooltip": "Tylko na IoTCore\nProfessional Edition",
             "switch-to-pe": "Przejdź na PE",
             "alarms": "Alarmy",
             "dashboards": "Panele",
@@ -7686,7 +7686,7 @@
         "entity-limit-text": "Możesz jednak uaktualnić swój plan subskrypcji, aby zwiększyć swoje limity.",
         "upgrade-your-plan": "Uaktualnij plan subskrypcji",
         "white-labeling-feature": "Funkcja white labeling",
-        "white-labeling-text-full": "Zmień nazwę interfejsu internetowego platformy ThingsBoard za pomocą logo Twojej firmy lub produktu oraz schematu kolorów w 2 minuty.<br><br>Usuń opcję „Powered By” w stopce panelu.<br>Nie jest wymagane kodowanie ani ponowne uruchamianie usługi. Pozwól także swoim klientom na White Labeling swoich interfejsów",
+        "white-labeling-text-full": "Zmień nazwę interfejsu internetowego platformy IoTCore za pomocą logo Twojej firmy lub produktu oraz schematu kolorów w 2 minuty.<br><br>Usuń opcję „Powered By” w stopce panelu.<br>Nie jest wymagane kodowanie ani ponowne uruchamianie usługi. Pozwól także swoim klientom na White Labeling swoich interfejsów",
         "enable-white-labeling": "Włącz teraz funkcję white labeling, aktualizując swój plan subskrypcji!",
         "read-more": "Czytaj więcej",
         "white-labeling-video-text": "Obejrzyj samouczek wideo poniżej, aby zobaczyć, jak działa ta funkcja!"

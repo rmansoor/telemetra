@@ -1379,8 +1379,8 @@
     "make-private-dashboard-title": "Ar tikrai norite skydelį '{{dashboardTitle}}' padaryti privačiu?",
     "make-private-dashboard-text": "Po patvirtinimo skydelis taps privačiu ir jo nematys kiti vartotojai.",
     "make-private-dashboard": "Skydelį padaryti privačiu",
-    "socialshare-text": "'{{dashboardTitle}}' sukurta naudojant ThingsBoard",
-    "socialshare-title": "'{{dashboardTitle}}' sukurta naudojant ThingsBoard",
+    "socialshare-text": "'{{dashboardTitle}}' sukurta naudojant IoTCore",
+    "socialshare-title": "'{{dashboardTitle}}' sukurta naudojant IoTCore",
     "select-dashboard": "Pasirinkti skydelį",
     "no-dashboards-matching": "Skydelio, atitinkančio '{{entity}}', nėra.",
     "dashboard-required": "Skydelis būtinas.",
@@ -3918,9 +3918,9 @@
     "configuration-app": "Konfigūracijos programa",
     "configuration-step": {
       "prepare-environment-title": "Paruošti kūrimo aplinką",
-      "prepare-environment-text": "Flutter ThingsBoard mobiliajai programai reikalingas Flutter SDK. Vadovaukitės instrukcijomis, kad nustatytumėte Flutter SDK.",
+      "prepare-environment-text": "Flutter IoTCore mobiliajai programai reikalingas Flutter SDK. Vadovaukitės instrukcijomis, kad nustatytumėte Flutter SDK.",
       "get-source-code-title": "Gauti programos išeities kodą",
-      "get-source-code-text": "Galite gauti Flutter ThingsBoard mobiliosios programos išeities kodą, klonuodami jį iš GitHub saugyklos:",
+      "get-source-code-text": "Galite gauti Flutter IoTCore mobiliosios programos išeities kodą, klonuodami jį iš GitHub saugyklos:",
       "configure-app-settings-title": "Sukonfigūruoti programos nustatymus",
       "configure-app-settings-text": "Atsisiųskite konfigūracijos failą ir įdėkite jį į projekto, kurį klonavote ankstesniame žingsnyje, šakninį katalogą.",
       "download-file": "Atsisiųsti failą",
@@ -5609,7 +5609,7 @@
     "tenant-required": "Valdytojas būtinas",
     "search": "Valdytojų paieška",
     "selected-tenants": "Pasirinkta { count, plural, =1 {1 valdytojas} other {# valdytojai} }",
-    "isolated-tb-rule-engine": "Naudoti atskiras ThingsBoard taisyklių variklio eiles",
+    "isolated-tb-rule-engine": "Naudoti atskiras IoTCore taisyklių variklio eiles",
     "isolated-tb-rule-engine-details": "Kiekvienas nuomininkas turės atskiras taisyklių variklio eiles"
   },
   "tenant-profile": {
@@ -9365,7 +9365,7 @@
     },
     "functions": {
       "title": "Funkcijos",
-      "pe-feature-tooltip": "Galima tik ThingsBoard\nProfessional Edition versijoje",
+      "pe-feature-tooltip": "Galima tik IoTCore\nProfessional Edition versijoje",
       "switch-to-pe": "Pereiti į PE versiją",
       "alarms": "Aliarmai",
       "dashboards": "Valdymo skydeliai",
