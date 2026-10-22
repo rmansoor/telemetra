@@ -889,10 +889,14 @@ redis:
 
 
 # Update version parameters
-# Controls whether the platform periodically checks for new ThingsBoard releases.
+# Controls whether the platform periodically checks for new releases.
 updates:
-  # Enable/disable checks for the new version
-  enabled: "${UPDATES_ENABLED:true}"
+  # Enable/disable checks for the new version. Checks run only when base_url is also set.
+  enabled: "${UPDATES_ENABLED:false}"
+  # Base URL of the update server. Empty disables update checks.
+  base_url: "${UPDATES_BASE_URL:}"
+  # Release notes link shown on the home page
+  release_notes_url: "${UPDATES_RELEASE_NOTES_URL:}"
 
 # Spring CORS configuration parameters.
 # Controls the Access-Control-Allow-Origin and Access-Control-Allow-Credentials response headers.
