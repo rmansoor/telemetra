@@ -1,0 +1,96 @@
+#
+# SPDX-FileCopyrightText: Copyright IoTCore
+# SPDX-License-Identifier: Apache-2.0
+#
+
+name: CI
+
+on:
+  push:
+    branches: [ 'product/**' ]
+  pull_request:
+  schedule:
+    - cron: '0 2 * * *' # nightly full-suite run
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MAVEN_OPTS: -Xmx2048m
+  NODE_OPTIONS: --max_old_space_size=4096
+
+jobs:
+  guardrails:
+    name: Provenance and brand checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Baseline license is still Apache 2.0
+        run: echo "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7  LICENSE" | sha256sum -c -
+      - name: History does not contain upstream 4.4+ commits
+        run: |
+          # 31936b09d2 is the upstream commit that relicensed ThingsBoard under BSL 1.1.
+          if git cat-file -e 31936b09d24871e421f212502a8342f9d8aabb20^{commit} 2>/dev/null; then
+            echo "::error::Upstream BSL commit 31936b09d2 is present in this repository"; exit 1
+          fi
+      - name: No Community Grant code
+        run: |
+          if grep -rIlE 'community_grant|CommunityGrant|communityGrant' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=docs --exclude=PROVENANCE.md --exclude=iotcore-ci.yml .; then
+            echo "::error::Community Grant code reappeared"; exit 1
+          fi
+      - name: Brand is applied
+        run: python3 brand/apply_brand.py --check
+      - name: thingsboard.yml descriptions
+        run: python3 tools/src/main/python/check_yml_file.py
+
+  build:
+    name: Build and fast tests
+    runs-on: ubuntu-24.04
+    needs: guardrails
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build (includes license header check)
+        run: mvn -B -T 1C install -DskipTests -Dpkg.skip=true
+      - name: Fast unit tests
+        run: mvn -B test -T 4 -pl='!application,!dao,!ui-ngx,!msa/js-executor,!msa/web-ui'
+      - name: SBOM
+        run: mvn -B -N org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=iotcore-sbom
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: target/iotcore-sbom.json
+
+  full-tests:
+    name: Full test suite (nightly)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    needs: build
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - "-pl dao -Dparallel=packages -DforkCount=2"
+          - "-pl application -Dtest='!**/nosql/**,org.thingsboard.server.controller.**' -DforkCount=2"
+          - "-pl application -Dtest='!**/nosql/**,org.thingsboard.server.service.**' -DforkCount=2"
+          - "-pl application -Dtest='!**/nosql/**,org.thingsboard.server.transport.**' -DforkCount=2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Install modules
+        run: mvn -B -T 1C install -DskipTests -Dpkg.skip=true -Dskip.yarn=true -Dskip.ui.build=true
+      - name: Test
+        run: mvn -B test ${{ matrix.suite }} -Dsurefire.rerunFailingTestsCount=2

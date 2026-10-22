@@ -1,0 +1,36 @@
+#
+# SPDX-FileCopyrightText: Copyright IoTCore
+# SPDX-License-Identifier: Apache-2.0
+#
+
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    target-branch: product/main
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    ignore:
+      # Major upgrades are planned work, not automatic bumps.
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
+  - package-ecosystem: npm
+    directory: /ui-ngx
+    target-branch: product/main
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
+  - package-ecosystem: docker
+    directory: /msa/tb-node/docker
+    target-branch: product/main
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: product/main
+    schedule:
+      interval: weekly
