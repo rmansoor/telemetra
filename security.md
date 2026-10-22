@@ -1,17 +1,28 @@
 # Security Policy
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-Security is of the highest importance and all security vulnerabilities or suspected security vulnerabilities should be reported to Thingsboard privately,
-to minimize attacks against current users of Thingsboard before they are fixed. Vulnerabilities will be investigated and release as soon as possible.
+Report security issues privately through GitHub's private vulnerability
+reporting on this repository (Security tab → "Report a vulnerability").
+Don't open public issues for security problems.
 
-To report a vulnerability or a security-related issue, please email the private address security@thingsboard.io with the details of the vulnerability.
-Emails will be addressed within 3 business days, including a detailed plan to investigate the issue and any potential workarounds to perform in the meantime.
-Do not report non-security-impacting bugs through this channel. Use GitHub issues instead.
+Include:
 
-**Proposed Email Content**
-Provide a descriptive subject line and in the body of the email include the following information:
+- Steps to reproduce, with logs or screenshots if you have them.
+- The affected version or commit.
+- The impact you observed or expect.
 
-- Basic identity information, such as your name and your affiliation or company.
-- Detailed steps to reproduce the vulnerability (log errors, screenshots are all helpful to us).
-- Description of the effects of the vulnerability on Thingsboard.
+We acknowledge reports within 3 business days and keep you updated until the
+issue is fixed.
+
+## Supported versions
+
+Only the latest release on `product/main` receives security fixes.
+
+## How we track vulnerabilities
+
+- Every push and pull request runs a dependency and container scan
+  (`.github/workflows/iotcore-security.yml`).
+- Every build publishes a CycloneDX SBOM as a workflow artifact.
+- Dependabot opens update pull requests weekly for Maven, npm, Docker and
+  GitHub Actions dependencies.
