@@ -606,8 +606,10 @@ public class TbDate implements Serializable, Cloneable {
         String s = value.trim() + " GMT";
         Instant instant = Instant.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(s));
         ZoneId systemZone = ZoneId.systemDefault(); // my timezone
-        String id =  systemZone.getRules().getOffset(instant).getId();
-        value =  value.trim() + " " + id.replaceAll(":", "");
+        ZoneOffset offset = systemZone.getRules().getOffset(instant);
+        // ZoneOffset.UTC has id "Z", which RFC 1123 does not accept; write it as +0000.
+        String id = ZoneOffset.UTC.equals(offset) ? "+0000" : offset.getId().replaceAll(":", "");
+        value =  value.trim() + " " + id;
         return Instant.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(value));
     }
 
