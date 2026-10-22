@@ -15,31 +15,33 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
+# Code scanning (SARIF upload) and dependency review need GitHub Advanced
+# Security on private repositories, so results go to a workflow artifact and the
+# license deny-list runs against the SBOM in iotcore-ci.yml instead.
 jobs:
   dependencies:
     name: Dependency vulnerabilities
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Scan Maven and npm dependencies
-        uses: aquasecurity/trivy-action@0.28.0
+      - name: Scan Maven and npm dependencies and secrets
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: .
           scanners: vuln,secret
           severity: CRITICAL,HIGH
           ignore-unfixed: true
-          format: sarif
-          output: trivy-fs.sarif
-      - uses: github/codeql-action/upload-sarif@v3
+          format: table
+          output: trivy-fs.txt
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
-          sarif_file: trivy-fs.sarif
-          category: trivy-fs
+          name: trivy-fs
+          path: trivy-fs.txt
       - name: Fail on fixable critical vulnerabilities
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -47,14 +49,3 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: '1'
-
-  dependency-review:
-    name: Dependency review
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: high
-          deny-licenses: BUSL-1.1, SSPL-1.0, AGPL-3.0-only, AGPL-3.0-or-later

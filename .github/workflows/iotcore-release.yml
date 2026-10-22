@@ -40,9 +40,9 @@ jobs:
       - name: Build packages and push multi-arch images
         run: mvn -B -T 1C install -DskipTests -Ddocker.repo=$DOCKER_REPO -Dpush-docker-amd-arm-images
       - name: SBOM
-        run: mvn -B -N org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=iotcore-sbom
+        run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=iotcore-sbom
       - name: Scan the tb-node image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: ${{ env.DOCKER_REPO }}/tb-node:latest
           severity: CRITICAL,HIGH
