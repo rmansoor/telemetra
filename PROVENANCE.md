@@ -1,6 +1,6 @@
 # Provenance
 
-This file records where the IoTCore source comes from and why it is safe to
+This file records where the Telemetra source comes from and why it is safe to
 distribute commercially. Keep it current: every change to the baseline or to the
 upstream relationship gets an entry here.
 
@@ -35,7 +35,7 @@ the newest code we can modify, rebrand and sell without those limits.
    that the commit's tree still carries the Apache 2.0 `LICENSE` (compare the
    SHA-256 above). Record each one in the log below.
 3. Upstream SPDX headers stay on upstream files. Our own files use
-   `license-header-iotcore.txt`.
+   `license-header-telemetra.txt`.
 4. The ThingsBoard name and logo are not used in the product. `NOTICE` names
    the origin of the code; that is the only intended use.
 
@@ -46,9 +46,9 @@ the newest code we can modify, rebrand and sell without those limits.
 | Remove the Community Grant enrollment flow | Reverts upstream `84220d92ed`, `fde6809287`, `ad83124299`, `b844395c32`. The flow contacted license.thingsboard.io and could download and run a remote binary. |
 | Disable vendor update checks by default | The update checker sent an instance id to updates.thingsboard.io every hour. Now off by default, with a configurable server. |
 | Rebrand user-facing surfaces to a configurable brand | Trademark compliance. Brand lives in `brand/brand.json`. |
-| Publish Docker images to ghcr.io/rmansoor/iotcore | Our own registry. |
+| Publish Docker images to ghcr.io/rmansoor/telemetra | Our own registry. |
 | Add provenance, clean-room policy and Phase 0 docs | This file and its companions. |
-| Add CI, SBOM and vulnerability scanning | See `.github/workflows/iotcore-*`. |
+| Add CI, SBOM and vulnerability scanning | See `.github/workflows/telemetra-*`. |
 
 ## Upstream fixes taken from lts-4.3
 

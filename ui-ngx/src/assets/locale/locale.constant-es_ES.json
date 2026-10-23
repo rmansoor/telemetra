@@ -1871,8 +1871,8 @@
     "make-private-dashboard-title": "¿Estás seguro de que deseas hacer privado el tablero '{{dashboardTitle}}'?",
     "make-private-dashboard-text": "Después de la confirmación, el tablero será privado y no será accesible por otros.",
     "make-private-dashboard": "Hacer privado el tablero",
-    "socialshare-text": "'{{dashboardTitle}}' impulsado por IoTCore",
-    "socialshare-title": "'{{dashboardTitle}}' impulsado por IoTCore",
+    "socialshare-text": "'{{dashboardTitle}}' impulsado por Telemetra",
+    "socialshare-title": "'{{dashboardTitle}}' impulsado por Telemetra",
     "select-dashboard": "Seleccionar tablero",
     "no-dashboards-matching": "No se encontraron tableros que coincidan con '{{entity}}'.",
     "dashboard-required": "Se requiere un tablero.",
@@ -4471,9 +4471,9 @@
     "configuration-app": "Aplicación de configuración",
     "configuration-step": {
       "prepare-environment-title": "Preparar el entorno de desarrollo",
-      "prepare-environment-text": "La aplicación móvil IoTCore basada en Flutter requiere Flutter SDK. Sigue las instrucciones para configurar el SDK de Flutter.",
+      "prepare-environment-text": "La aplicación móvil Telemetra basada en Flutter requiere Flutter SDK. Sigue las instrucciones para configurar el SDK de Flutter.",
       "get-source-code-title": "Obtener el código fuente de la app",
-      "get-source-code-text": "Puedes obtener el código fuente de la aplicación móvil IoTCore basada en Flutter clonándolo desde el repositorio de GitHub:",
+      "get-source-code-text": "Puedes obtener el código fuente de la aplicación móvil Telemetra basada en Flutter clonándolo desde el repositorio de GitHub:",
       "configure-app-settings-title": "Configurar los ajustes de la app",
       "configure-app-settings-text": "Descarga el archivo de configuración y colócalo en el directorio raíz del proyecto que clonaste en el paso anterior.",
       "download-file": "Descargar archivo",
@@ -6178,7 +6178,7 @@
     "tenant-required": "El tenant es obligatorio",
     "search": "Buscar tenants",
     "selected-tenants": "{ count, plural, =1 {1 tenant} other {# tenants} } seleccionado(s)",
-    "isolated-tb-rule-engine": "Usar colas aisladas del motor de reglas de IoTCore",
+    "isolated-tb-rule-engine": "Usar colas aisladas del motor de reglas de Telemetra",
     "isolated-tb-rule-engine-details": "Cada tenant tendrá colas del motor de reglas dedicadas"
   },
   "tenant-profile": {
@@ -10017,7 +10017,7 @@
     },
     "functions": {
       "title": "Funciones",
-      "pe-feature-tooltip": "Disponible solo en IoTCore\nProfessional Edition",
+      "pe-feature-tooltip": "Disponible solo en Telemetra\nProfessional Edition",
       "switch-to-pe": "Cambiar a PE",
       "alarms": "Alarmas",
       "dashboards": "Tableros",

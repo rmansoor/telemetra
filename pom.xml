@@ -945,20 +945,20 @@
                                     <exclude>**/data/certs/**</exclude>
                                     <exclude>**/*.otf</exclude>
                                     <exclude>**/*.txt</exclude>
-                                    <!-- IOTCORE: files we author carry our own header, see the licenseSet below -->
+                                    <!-- TELEMETRA: files we author carry our own header, see the licenseSet below -->
                                     <exclude>brand/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
-                                    <exclude>.github/workflows/iotcore-*</exclude>
+                                    <exclude>.github/workflows/telemetra-*</exclude>
                                     <exclude>.github/dependabot.yml</exclude>
                                 </excludes>
                             </licenseSet>
-                            <!-- IOTCORE: header for files authored in this distribution -->
+                            <!-- TELEMETRA: header for files authored in this distribution -->
                             <licenseSet>
-                                <header>${main.dir}/license-header-iotcore.txt</header>
+                                <header>${main.dir}/license-header-telemetra.txt</header>
                                 <includes>
                                     <include>brand/**</include>
                                     <include>**/brand.models.ts</include>
-                                    <include>.github/workflows/iotcore-*</include>
+                                    <include>.github/workflows/telemetra-*</include>
                                     <include>.github/dependabot.yml</include>
                                 </includes>
                                 <excludes>

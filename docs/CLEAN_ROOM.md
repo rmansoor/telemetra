@@ -1,12 +1,12 @@
 # Clean-room policy
 
 Upstream ThingsBoard 4.4.0 and later is licensed under the Business Source
-License 1.1. Code derived from it would bind IoTCore to that license. Several
+License 1.1. Code derived from it would bind Telemetra to that license. Several
 features we plan to sell (white-labeling, role-based access, integrations,
 reports, scheduler) exist in upstream 4.4+. We build our versions from scratch.
 This policy keeps that work clean and gives us evidence that it is.
 
-## Rules for everyone working on IoTCore
+## Rules for everyone working on Telemetra
 
 1. **Don't read the BSL source.** Don't open, browse, diff, search or
    paste from upstream `master`, any `v4.4*` or later tag, the `lts-4.4` branch,
@@ -23,7 +23,7 @@ This policy keeps that work clean and gives us evidence that it is.
 5. **No upstream artifacts.** Don't use 4.4+ jars, Docker images, widget
    bundles, dashboards, translation files or images, even as test fixtures.
 6. **Keep the local clone separate.** The original clone at
-   `../thingsboard` tracks upstream `master`. Do IoTCore work only in this
+   `../thingsboard` tracks upstream `master`. Do Telemetra work only in this
    repository. Never add a remote that points at 4.4+ refs to this repository.
 
 ## Pull request checklist

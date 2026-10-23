@@ -27,7 +27,7 @@ You may also modify the value of the parameter with one of the suffixes:
 
 ##### Examples
 
-Let's assume the notification about the connecting Edge into the IoTCore.
+Let's assume the notification about the connecting Edge into the Telemetra.
 The following template:
 
 ```text

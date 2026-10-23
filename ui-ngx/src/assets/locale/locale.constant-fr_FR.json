@@ -1871,8 +1871,8 @@
     "make-private-dashboard-title": "Êtes-vous sûr de vouloir rendre le tableau de bord '{{dashboardTitle}}' privé ?",
     "make-private-dashboard-text": "Après confirmation, le tableau de bord sera rendu privé et ne sera plus accessible par d'autres.",
     "make-private-dashboard": "Rendre privé le tableau de bord",
-    "socialshare-text": "'{{dashboardTitle}}' propulsé par IoTCore",
-    "socialshare-title": "'{{dashboardTitle}}' propulsé par IoTCore",
+    "socialshare-text": "'{{dashboardTitle}}' propulsé par Telemetra",
+    "socialshare-title": "'{{dashboardTitle}}' propulsé par Telemetra",
     "select-dashboard": "Sélectionner un tableau de bord",
     "no-dashboards-matching": "Aucun tableau de bord correspondant à '{{entity}}' trouvé.",
     "dashboard-required": "Le tableau de bord est requis.",
@@ -4471,9 +4471,9 @@
     "configuration-app": "Application de configuration",
     "configuration-step": {
       "prepare-environment-title": "Préparer l’environnement de développement",
-      "prepare-environment-text": "L’application mobile IoTCore Flutter nécessite le SDK Flutter. Suivez les instructions pour configurer le SDK Flutter.",
+      "prepare-environment-text": "L’application mobile Telemetra Flutter nécessite le SDK Flutter. Suivez les instructions pour configurer le SDK Flutter.",
       "get-source-code-title": "Obtenir le code source de l’application",
-      "get-source-code-text": "Vous pouvez obtenir le code source de l’application mobile IoTCore Flutter en le clonant depuis le dépôt GitHub :",
+      "get-source-code-text": "Vous pouvez obtenir le code source de l’application mobile Telemetra Flutter en le clonant depuis le dépôt GitHub :",
       "configure-app-settings-title": "Configurer les paramètres de l’application",
       "configure-app-settings-text": "Téléchargez le fichier de configuration et placez-le dans le répertoire racine du projet que vous avez cloné à l’étape précédente.",
       "download-file": "Télécharger le fichier",
@@ -6178,7 +6178,7 @@
     "tenant-required": "Le locataire est requis",
     "search": "Rechercher des locataires",
     "selected-tenants": "{ count, plural, =1 {1 locataire} other {# locataires} } sélectionné(s)",
-    "isolated-tb-rule-engine": "Utiliser des files d’attente isolées pour le moteur de règles IoTCore",
+    "isolated-tb-rule-engine": "Utiliser des files d’attente isolées pour le moteur de règles Telemetra",
     "isolated-tb-rule-engine-details": "Chaque locataire aura des files d’attente dédiées pour le moteur de règles"
   },
   "tenant-profile": {
@@ -10017,7 +10017,7 @@
     },
     "functions": {
       "title": "Fonctions",
-      "pe-feature-tooltip": "Disponible uniquement dans IoTCore\nÉdition Professionnelle",
+      "pe-feature-tooltip": "Disponible uniquement dans Telemetra\nÉdition Professionnelle",
       "switch-to-pe": "Passer à l'Édition Pro",
       "alarms": "Alarmes",
       "dashboards": "Tableaux de bord",

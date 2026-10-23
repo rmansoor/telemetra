@@ -247,7 +247,7 @@ public class DefaultSystemDataLoaderService implements SystemDataLoaderService {
         mailSettings.setTenantId(TenantId.SYS_TENANT_ID);
         mailSettings.setKey("mail");
         node = JacksonUtil.newObjectNode();
-        node.put("mailFrom", "IoTCore <sysadmin@localhost.localdomain>");
+        node.put("mailFrom", "Telemetra <sysadmin@localhost.localdomain>");
         node.put("smtpProtocol", "smtp");
         node.put("smtpHost", "localhost");
         node.put("smtpPort", "25");

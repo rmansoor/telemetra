@@ -1,10 +1,10 @@
-# IoTCore
+# Telemetra
 
-IoTCore is an IoT platform for device connectivity, data processing, dashboards
+Telemetra is an IoT platform for device connectivity, data processing, dashboards
 and device management. It is based on ThingsBoard Community Edition 4.3.1.7 and
 licensed under the Apache License 2.0.
 
-"IoTCore" is a placeholder product name. To rename the product, edit
+The product name and brand settings live in `brand/brand.json`. To change them, edit
 `brand/brand.json` and run `python3 brand/apply_brand.py`.
 
 ## Repository guide
@@ -40,7 +40,7 @@ cd docker
 ./docker-start-services.sh
 ```
 
-Images come from `ghcr.io/rmansoor/iotcore` (set in `docker/.env`).
+Images come from `ghcr.io/rmansoor/telemetra` (set in `docker/.env`).
 
 ## Branches
 

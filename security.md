@@ -22,7 +22,7 @@ Only the latest release on `product/main` receives security fixes.
 ## How we track vulnerabilities
 
 - Every push and pull request runs a dependency and container scan
-  (`.github/workflows/iotcore-security.yml`).
+  (`.github/workflows/telemetra-security.yml`).
 - Every build publishes a CycloneDX SBOM as a workflow artifact.
 - Dependabot opens update pull requests weekly for Maven, npm, Docker and
   GitHub Actions dependencies.

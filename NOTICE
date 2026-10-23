@@ -1,5 +1,5 @@
-IoTCore
-Copyright IoTCore
+Telemetra
+Copyright Telemetra
 
 This product is a modified distribution of ThingsBoard Community Edition
 version 4.3.1.7, Copyright The Thingsboard Authors, licensed under the
@@ -11,7 +11,7 @@ Upstream tag:    v4.3.1.7 (commit 6590991200068ad8c3a6f4ebdba37272df2e0b1a)
 Files that came from upstream keep their original SPDX copyright notices.
 Changes made in this distribution are recorded in the git history of this
 repository and summarized in PROVENANCE.md. Files authored for this
-distribution carry the header "SPDX-FileCopyrightText: Copyright IoTCore".
+distribution carry the header "SPDX-FileCopyrightText: Copyright Telemetra".
 
 "ThingsBoard" is a trademark of ThingsBoard, Inc. This product is not
 affiliated with or endorsed by ThingsBoard, Inc. References to ThingsBoard

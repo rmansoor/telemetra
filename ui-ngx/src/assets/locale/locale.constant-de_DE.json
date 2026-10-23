@@ -1871,8 +1871,8 @@
     "make-private-dashboard-title": "Möchten Sie das Dashboard '{{dashboardTitle}}' wirklich privat machen?",
     "make-private-dashboard-text": "Nach der Bestätigung wird das Dashboard privat und ist für andere nicht mehr zugänglich.",
     "make-private-dashboard": "Dashboard privat machen",
-    "socialshare-text": "'{{dashboardTitle}}' bereitgestellt von IoTCore",
-    "socialshare-title": "'{{dashboardTitle}}' bereitgestellt von IoTCore",
+    "socialshare-text": "'{{dashboardTitle}}' bereitgestellt von Telemetra",
+    "socialshare-title": "'{{dashboardTitle}}' bereitgestellt von Telemetra",
     "select-dashboard": "Dashboard auswählen",
     "no-dashboards-matching": "Keine Dashboards gefunden, die mit '{{entity}}' übereinstimmen.",
     "dashboard-required": "Dashboard ist erforderlich.",
@@ -4471,9 +4471,9 @@
     "configuration-app": "Konfigurations-App",
     "configuration-step": {
       "prepare-environment-title": "Entwicklungsumgebung vorbereiten",
-      "prepare-environment-text": "Die Flutter IoTCore Mobile App erfordert das Flutter SDK. Befolgen Sie die Anweisungen zur Einrichtung des Flutter SDK.",
+      "prepare-environment-text": "Die Flutter Telemetra Mobile App erfordert das Flutter SDK. Befolgen Sie die Anweisungen zur Einrichtung des Flutter SDK.",
       "get-source-code-title": "App-Quellcode beziehen",
-      "get-source-code-text": "Sie können den Quellcode der Flutter IoTCore Mobile App durch Klonen aus dem GitHub-Repository beziehen:",
+      "get-source-code-text": "Sie können den Quellcode der Flutter Telemetra Mobile App durch Klonen aus dem GitHub-Repository beziehen:",
       "configure-app-settings-title": "App-Einstellungen konfigurieren",
       "configure-app-settings-text": "Laden Sie die Konfigurationsdatei herunter und platzieren Sie sie im Stammverzeichnis des Projekts, das Sie im vorherigen Schritt geklont haben.",
       "download-file": "Datei herunterladen",
@@ -6178,7 +6178,7 @@
     "tenant-required": "Mieter ist erforderlich",
     "search": "Mieter suchen",
     "selected-tenants": "{ count, plural, =1 {1 Mieter} other {# Mieter} } ausgewählt",
-    "isolated-tb-rule-engine": "Isolierte IoTCore Rule Engine-Warteschlangen verwenden",
+    "isolated-tb-rule-engine": "Isolierte Telemetra Rule Engine-Warteschlangen verwenden",
     "isolated-tb-rule-engine-details": "Jeder Mieter erhält dedizierte Rule Engine-Warteschlangen"
   },
   "tenant-profile": {
@@ -10017,7 +10017,7 @@
     },
     "functions": {
       "title": "Funktionen",
-      "pe-feature-tooltip": "Nur in der IoTCore\nProfessional Edition verfügbar",
+      "pe-feature-tooltip": "Nur in der Telemetra\nProfessional Edition verfügbar",
       "switch-to-pe": "Zur Professional Edition wechseln",
       "alarms": "Alarme",
       "dashboards": "Dashboards",

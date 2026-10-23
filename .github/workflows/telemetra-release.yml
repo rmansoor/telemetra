@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright IoTCore
+# SPDX-FileCopyrightText: Copyright Telemetra
 # SPDX-License-Identifier: Apache-2.0
 #
 
@@ -17,7 +17,7 @@ permissions:
 env:
   MAVEN_OPTS: -Xmx2048m
   NODE_OPTIONS: --max_old_space_size=4096
-  DOCKER_REPO: ghcr.io/${{ github.repository_owner }}/iotcore
+  DOCKER_REPO: ghcr.io/${{ github.repository_owner }}/telemetra
 
 jobs:
   images:
@@ -40,7 +40,7 @@ jobs:
       - name: Build packages and push multi-arch images
         run: mvn -B -T 1C install -DskipTests -Ddocker.repo=$DOCKER_REPO -Dpush-docker-amd-arm-images
       - name: SBOM
-        run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=iotcore-sbom
+        run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=telemetra-sbom
       - name: Scan the tb-node image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
@@ -53,5 +53,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            target/iotcore-sbom.json
+            target/telemetra-sbom.json
             NOTICE

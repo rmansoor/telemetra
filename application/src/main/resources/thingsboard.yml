@@ -142,7 +142,7 @@ cluster:
     print_interval_ms: "${TB_CLUSTER_STATS_PRINT_INTERVAL_MS:10000}"
 
 # Plugins configuration parameters
-# Defines classpath scan packages used to discover and register IoTCore extension plugins.
+# Defines classpath scan packages used to discover and register Telemetra extension plugins.
 plugins:
   # Comma-separated package list used during classpath scanning for plugins
   scan_packages: "${PLUGINS_SCAN_PACKAGES:org.thingsboard.server.extensions,org.thingsboard.rule.engine}"
@@ -186,7 +186,7 @@ security:
     # The password of the cacerts keystore file
     password: "${SECURITY_JAVA_CACERTS_PASSWORD:changeit}"
   # HTTP security response headers configuration.
-  # These headers are set on responses from the IoTCore backend (tb-node).
+  # These headers are set on responses from the Telemetra backend (tb-node).
   # In microservice deployments, the web-ui (Express.js) has its own header configuration
   # under msa/web-ui/config/ using the same environment variable names.
   headers:
@@ -207,7 +207,7 @@ security:
       value: "${SECURITY_HEADERS_REFERRER_POLICY_VALUE:strict-origin-when-cross-origin}"
     # X-Frame-Options header protects against clickjacking attacks by preventing the page
     # from being loaded in iframes on other domains.
-    # Disabled by default because IoTCore supports multi-domain deployments where
+    # Disabled by default because Telemetra supports multi-domain deployments where
     # the platform may be embedded in iframes on customer domains.
     # WARNING: Enabling with DENY will block ALL iframe embedding including dashboards
     # embedded on external sites. Use SAMEORIGIN to allow same-domain iframes only.
@@ -218,7 +218,7 @@ security:
       value: "${SECURITY_HEADERS_X_FRAME_OPTIONS_VALUE:SAMEORIGIN}"
     # Content-Security-Policy header mitigates XSS and data injection attacks by restricting
     # which resources the browser is allowed to load.
-    # Disabled by default because IoTCore supports multi-domain deployments and
+    # Disabled by default because Telemetra supports multi-domain deployments and
     # because custom HTML Card widgets may use inline scripts, inline styles, and
     # external resources that a restrictive CSP would block.
     # WARNING when enabling: A strict CSP (e.g. script-src 'self') will break:
@@ -227,14 +227,14 @@ security:
     #   - Widgets loading external resources (images, fonts, scripts)
     #   - Dashboard embedding via iframes (if frame-ancestors is restrictive)
     # Use 'report-only: true' first to test the impact before enforcing.
-    # The default value covers core IoTCore functionality including OpenStreetMap, ArcGIS maps,
+    # The default value covers core Telemetra functionality including OpenStreetMap, ArcGIS maps,
     # solution template previews, WebSocket telemetry, and chart Web Workers.
     # NOTE: Google Maps requires adding Google domains to script-src, which is not included by default.
     # To add Google Maps support, append to script-src: https://maps.googleapis.com https://maps.gstatic.com
     content-security-policy:
       # Enable/disable Content-Security-Policy header. Mitigates XSS and data injection attacks
       enabled: "${SECURITY_HEADERS_CONTENT_SECURITY_POLICY_ENABLED:false}"
-      # Full CSP directive string. The default value is a working policy for most IoTCore deployments
+      # Full CSP directive string. The default value is a working policy for most Telemetra deployments
       value: "${SECURITY_HEADERS_CONTENT_SECURITY_POLICY_VALUE:default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.thingsboard.io https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.arcgis.com; font-src 'self' data:; connect-src 'self' ws: wss: https://*.arcgis.com https://*.arcgisonline.com; worker-src 'self' blob:; frame-ancestors 'self'}"
       # If true, uses Content-Security-Policy-Report-Only header instead — the browser
       # reports violations but does not enforce them. Use for testing before enforcing.
@@ -297,9 +297,9 @@ database:
 # Cassandra driver configuration parameters
 # Configures cluster name, keyspace, SSL, credentials, socket, and query settings for the Cassandra driver.
 cassandra:
-  # IoTCore cluster name
-  cluster_name: "${CASSANDRA_CLUSTER_NAME:IoTCore Cluster}"
-  # IoTCore keyspace name
+  # Telemetra cluster name
+  cluster_name: "${CASSANDRA_CLUSTER_NAME:Telemetra Cluster}"
+  # Telemetra keyspace name
   keyspace_name: "${CASSANDRA_KEYSPACE_NAME:thingsboard}"
   # Specify node list
   url: "${CASSANDRA_URL:127.0.0.1:9042}"
@@ -353,7 +353,7 @@ cassandra:
 
   # Cassandra cluster connection socket parameters #
   socket:
-    # Sets the timeout, in milliseconds, of a native connection from IoTCore to Cassandra. The default value is 5000
+    # Sets the timeout, in milliseconds, of a native connection from Telemetra to Cassandra. The default value is 5000
     connect_timeout: "${CASSANDRA_SOCKET_TIMEOUT:5000}"
     # Timeout before closing the connection. Value set in milliseconds
     read_timeout: "${CASSANDRA_SOCKET_READ_TIMEOUT:20000}"
@@ -1067,7 +1067,7 @@ state:
         rateLimit: "${DEVICE_STATE_NODE_RATE_LIMIT_CONFIGURATION:1:1,30:60,60:3600}"
 
 # TBEL parameters
-# Configures the IoTCore Expression Language (TBEL) engine: limits, timeouts, thread pool, and blacklisting.
+# Configures the Telemetra Expression Language (TBEL) engine: limits, timeouts, thread pool, and blacklisting.
 tbel:
   # Enable/Disable TBEL feature.
   enabled: "${TBEL_ENABLED:true}"
@@ -1696,12 +1696,12 @@ swagger:
   # Nonsecurity API path match pattern of swagger UI links
   non_security_path_regex: "${SWAGGER_NON_SECURITY_PATH_REGEX:/api/(?:noauth|v1)/.*}"
   # The title on the API doc UI page
-  title: "${SWAGGER_TITLE:IoTCore REST API}"
+  title: "${SWAGGER_TITLE:Telemetra REST API}"
   # The description on the API doc UI page
-  description: "${SWAGGER_DESCRIPTION: IoTCore open-source IoT platform REST API documentation.}"
+  description: "${SWAGGER_DESCRIPTION: Telemetra open-source IoT platform REST API documentation.}"
   contact:
     # The contact name on the API doc UI page
-    name: "${SWAGGER_CONTACT_NAME:IoTCore team}"
+    name: "${SWAGGER_CONTACT_NAME:Telemetra team}"
     # The contact URL on the API doc UI page
     url: "${SWAGGER_CONTACT_URL:https://thingsboard.io}"
     # The contact email on the API doc UI page
@@ -2197,14 +2197,14 @@ management:
       # Enable the org.springframework.boot.actuate.elasticsearch.ElasticsearchRestClientHealthIndicator.doHealthCheck
       enabled: "false"
 
-# Mobile application settings for IoTCore mobile application
-# Specifies domain name and store links used for the IoTCore Live mobile application QR code and deep links.
+# Mobile application settings for Telemetra mobile application
+# Specifies domain name and store links used for the Telemetra Live mobile application QR code and deep links.
 mobileApp:
-  # Server domain name for IoTCore Live mobile application
+  # Server domain name for Telemetra Live mobile application
   domain: "${TB_MOBILE_APP_DOMAIN:demo.thingsboard.io}"
-  # Link to Google Play store for IoTCore Live mobile application
+  # Link to Google Play store for Telemetra Live mobile application
   googlePlayLink: "${TB_MOBILE_APP_GOOGLE_PLAY_LINK:https://play.google.com/store/apps/details?id=org.thingsboard.demo.app}"
-  # Link to App Store for IoTCore Live mobile application
+  # Link to App Store for Telemetra Live mobile application
   appStoreLink: "${TB_MOBILE_APP_APP_STORE_LINK:https://apps.apple.com/us/app/thingsboard-live/id1594355695}"
 
 # MQTT client parameters

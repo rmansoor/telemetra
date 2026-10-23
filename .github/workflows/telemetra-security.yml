@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright IoTCore
+# SPDX-FileCopyrightText: Copyright Telemetra
 # SPDX-License-Identifier: Apache-2.0
 #
 
@@ -18,7 +18,7 @@ permissions:
 
 # Code scanning (SARIF upload) and dependency review need GitHub Advanced
 # Security on private repositories, so results go to a workflow artifact and the
-# license deny-list runs against the SBOM in iotcore-ci.yml instead.
+# license deny-list runs against the SBOM in telemetra-ci.yml instead.
 jobs:
   dependencies:
     name: Dependency vulnerabilities

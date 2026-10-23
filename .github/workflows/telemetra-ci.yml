@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright IoTCore
+# SPDX-FileCopyrightText: Copyright Telemetra
 # SPDX-License-Identifier: Apache-2.0
 #
 
@@ -39,7 +39,7 @@ jobs:
           fi
       - name: No Community Grant code
         run: |
-          if grep -rIlE 'community_grant|CommunityGrant|communityGrant' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=docs --exclude=PROVENANCE.md --exclude=iotcore-ci.yml .; then
+          if grep -rIlE 'community_grant|CommunityGrant|communityGrant' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=docs --exclude=PROVENANCE.md --exclude=telemetra-ci.yml .; then
             echo "::error::Community Grant code reappeared"; exit 1
           fi
       - name: Brand is applied
@@ -63,14 +63,14 @@ jobs:
       - name: Fast unit tests
         run: mvn -B test -T 4 -pl='!application,!dao,!ui-ngx,!msa/js-executor,!msa/web-ui'
       - name: SBOM
-        run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=iotcore-sbom
+        run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=telemetra-sbom
       - name: No BSL, SSPL or AGPL dependencies
         shell: python3 {0}
         run: |
           import json, re, sys
           deny = re.compile(r'BUSL|SSPL|AGPL|Business Source|Server Side Public|Affero', re.I)
           bad = []
-          for c in json.load(open('target/iotcore-sbom.json')).get('components', []):
+          for c in json.load(open('target/telemetra-sbom.json')).get('components', []):
               for l in c.get('licenses', []):
                   text = ' '.join(filter(None, [l.get('expression'), *(l.get('license', {}).get(k) for k in ('id', 'name'))]))
                   if deny.search(text):
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: sbom
-          path: target/iotcore-sbom.json
+          path: target/telemetra-sbom.json
 
   full-tests:
     name: Full test suite (nightly)

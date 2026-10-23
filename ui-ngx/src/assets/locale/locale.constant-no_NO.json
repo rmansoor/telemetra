@@ -1871,8 +1871,8 @@
     "make-private-dashboard-title": "Er du sikker på at du vil gjøre dashbordet '{{dashboardTitle}}' privat?",
     "make-private-dashboard-text": "Etter bekreftelse blir dashbordet privat og ikke tilgjengelig for andre.",
     "make-private-dashboard": "Gjør dashbord privat",
-    "socialshare-text": "'{{dashboardTitle}}' levert av IoTCore",
-    "socialshare-title": "'{{dashboardTitle}}' levert av IoTCore",
+    "socialshare-text": "'{{dashboardTitle}}' levert av Telemetra",
+    "socialshare-title": "'{{dashboardTitle}}' levert av Telemetra",
     "select-dashboard": "Velg dashbord",
     "no-dashboards-matching": "Ingen dashbord som samsvarer med '{{entity}}' ble funnet.",
     "dashboard-required": "Dashbord er påkrevd.",
@@ -4471,9 +4471,9 @@
     "configuration-app": "Konfigurasjonsapp",
     "configuration-step": {
       "prepare-environment-title": "Forbered utviklingsmiljø",
-      "prepare-environment-text": "Flutter IoTCore Mobile Application krever Flutter SDK. Følg instruksjonene for å sette opp Flutter SDK.",
+      "prepare-environment-text": "Flutter Telemetra Mobile Application krever Flutter SDK. Følg instruksjonene for å sette opp Flutter SDK.",
       "get-source-code-title": "Hent appens kildekode",
-      "get-source-code-text": "Du kan hente kildekoden til Flutter IoTCore Mobile Application ved å klone den fra GitHub-repositoriet:",
+      "get-source-code-text": "Du kan hente kildekoden til Flutter Telemetra Mobile Application ved å klone den fra GitHub-repositoriet:",
       "configure-app-settings-title": "Konfigurer appinnstillinger",
       "configure-app-settings-text": "Last ned konfigurasjonsfilen og legg den i rotkatalogen til prosjektet du klonet i forrige steg.",
       "download-file": "Last ned fil",
@@ -6178,7 +6178,7 @@
     "tenant-required": "Leietaker er påkrevd",
     "search": "Søk etter leietakere",
     "selected-tenants": "{ count, plural, =1 {1 leietaker} other {# leietakere} } valgt",
-    "isolated-tb-rule-engine": "Bruk isolerte IoTCore Rule Engine-køer",
+    "isolated-tb-rule-engine": "Bruk isolerte Telemetra Rule Engine-køer",
     "isolated-tb-rule-engine-details": "Hver leietaker får dedikerte Rule Engine-køer"
   },
   "tenant-profile": {
@@ -10017,7 +10017,7 @@
     },
     "functions": {
       "title": "Funksjoner",
-      "pe-feature-tooltip": "Kun i IoTCore\nProfessional Edition",
+      "pe-feature-tooltip": "Kun i Telemetra\nProfessional Edition",
       "switch-to-pe": "Bytt til PE",
       "alarms": "Alarmer",
       "dashboards": "Dashbord",
