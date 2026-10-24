@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { ResourcesService } from '@core/services/resources.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';

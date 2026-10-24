@@ -41,6 +41,8 @@ jobs:
         run: mvn -B -T 1C install -DskipTests -Ddocker.repo=$DOCKER_REPO -Dpush-docker-amd-arm-images
       - name: SBOM
         run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=telemetra-sbom
+      - name: Third-party notices
+        run: python3 tools/telemetra/third_party_notices.py target/telemetra-sbom.json THIRD-PARTY-NOTICES.md
       - name: Scan the tb-node image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
@@ -55,3 +57,6 @@ jobs:
           files: |
             target/telemetra-sbom.json
             NOTICE
+            LICENSE
+            MODIFICATIONS.md
+            THIRD-PARTY-NOTICES.md

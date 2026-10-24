@@ -25,6 +25,34 @@ This policy keeps that work clean and gives us evidence that it is.
 6. **Keep the local clone separate.** The original clone at
    `../thingsboard` tracks upstream `master`. Do Telemetra work only in this
    repository. Never add a remote that points at 4.4+ refs to this repository.
+7. **AI sessions follow the same rules.** Start AI coding tools in this
+   repository. A session (conversation, agent or chat) that has opened 4.4+ or
+   PE source must not be used to design or write an overlapping feature; start
+   a new one. Record any such exposure in `PROVENANCE.md`.
+8. **Know who has been exposed.** Anyone who has read 4.4+ or PE source is
+   listed in `PROVENANCE.md` under "Known exposures", with the scope. They may
+   write specs from public sources, but should not implement the overlapping
+   feature they were exposed to.
+
+## Specs
+
+Spec template and rules: [`specs/README.md`](specs/README.md).
+
+## Automated checks
+
+CI (`.github/workflows/telemetra-ci.yml`) enforces what a machine can check:
+
+| Check | Fails when |
+|---|---|
+| History does not contain upstream 4.4+ commits | The upstream commit that introduced BSL (`31936b09d2`) is in our history |
+| No code from BSL-licensed ThingsBoard | Names that exist only in upstream 4.4+ licensing code appear outside `docs/` |
+| No Community Grant code | Community Grant code reappears |
+| Modified upstream files are marked | An upstream file changed without its notice, or `MODIFICATIONS.md` is stale |
+| License deny-list | A dependency is under BSL, SSPL or AGPL |
+| Third-party notices | A dependency has no known license |
+
+These checks catch accidents. They can't prove clean-room work; the specs and
+the pull request checklist do that.
 
 ## Pull request checklist
 

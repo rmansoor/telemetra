@@ -49,6 +49,9 @@ the newest code we can modify, rebrand and sell without those limits.
 | Publish Docker images to ghcr.io/rmansoor/telemetra | Our own registry. |
 | Add provenance, clean-room policy and Phase 0 docs | This file and its companions. |
 | Add CI, SBOM and vulnerability scanning | See `.github/workflows/telemetra-*`. |
+| Mark modified upstream files and list them in `MODIFICATIONS.md` | Apache 2.0 section 4(b). Enforced by `tools/telemetra/check_modifications.py` in CI. |
+| Generate `THIRD-PARTY-NOTICES.md` from the SBOM | Lists every shipped dependency and its license; release builds regenerate it. |
+| Add spec template, PR clean-room checklist and BSL text scan | Enforcement of `docs/CLEAN_ROOM.md`. |
 
 ## Upstream fixes taken from lts-4.3
 

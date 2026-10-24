@@ -2,6 +2,19 @@
 
 Put your PR description here instead of this sentence.   
 
+## Clean room (required for features that exist in ThingsBoard 4.4+ or PE)
+
+See `docs/CLEAN_ROOM.md`. Tick all three, or write "not an overlapping feature".
+
+- [ ] I did not view ThingsBoard 4.4+ or PE source while working on this change, and neither did any AI tool I used.
+- [ ] The design follows `docs/specs/<feature>.md`, which cites only public sources.
+- [ ] No files, assets or text were copied from ThingsBoard 4.4+ or PE.
+
+## Licensing
+
+- [ ] Modified upstream files are marked: `python3 tools/telemetra/check_modifications.py` passes.
+- [ ] New dependencies have a known license that passes the CI deny-list (CI fails otherwise).
+
 ## General checklist
 
 - [ ] You have reviewed the guidelines [document](https://docs.google.com/document/d/1wqcOafLx5hth8SAg4dqV_LV3un3m5WYR8RdTJ4MbbUM/edit?usp=sharing).
