@@ -4,6 +4,7 @@
 #
 
 name: CI
+# Runs in crosswalk-data/telemetra.
 
 on:
   push:
