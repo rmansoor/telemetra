@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
-  <circle cx="160" cy="160" r="120" fill="none" stroke="#fff" stroke-width="28"/>
-  <circle cx="160" cy="160" r="40" fill="#fff"/>
+  <circle cx="160" cy="160" r="128" fill="none" stroke="#fff" stroke-width="20"/>
+  <path d="M80 160 H120 M200 160 H240 M160 80 V240" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="160" cy="160" r="34" fill="none" stroke="#fff" stroke-width="18"/>
 </svg>
