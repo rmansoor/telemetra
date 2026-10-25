@@ -9,6 +9,18 @@ Features that overlap today: white-labeling, fine-grained roles and entity
 groups, integrations, scheduled reports, scheduler, analytics (Trendz), the CLI,
 and the mobile app.
 
+## Specs in this folder
+
+| Spec | Feature | Edition |
+|---|---|---|
+| [`a-track-overview.md`](a-track-overview.md), [`a-track-decisions.md`](a-track-decisions.md) | Track A plan and product owner decisions | — |
+| [`a0-change-plans.md`](a0-change-plans.md) | A0 Change plans | Community core; paid parts Standard / Enterprise |
+| [`a1-mcp-server.md`](a1-mcp-server.md) | A1 MCP endpoint | Community; proposal tools Standard |
+| [`a2-solution-builder-cli.md`](a2-solution-builder-cli.md) | A2 Solution builder CLI | Community; AI commands Enterprise |
+| [`a3-in-app-assistant.md`](a3-in-app-assistant.md) | A3 In-app assistant | Enterprise; platform hooks Community |
+| [`p0-design-system.md`](p0-design-system.md) | P0 Telemetra design system (Copper Line) | Community |
+| [`p1-white-labeling.md`](p1-white-labeling.md) | P1 White-labeling | Standard; system brand OEM |
+
 ## How to write one
 
 1. Copy [`_template.md`](_template.md) to `<feature>.md`.
