@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    SPDX-FileCopyrightText: Copyright Telemetra
+    SPDX-License-Identifier: Apache-2.0
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.thingsboard</groupId>
+        <version>4.3.1.7</version>
+        <artifactId>thingsboard</artifactId>
+    </parent>
+    <groupId>com.telemetra</groupId>
+    <artifactId>telemetra</artifactId>
+    <packaging>pom</packaging>
+
+    <name>Telemetra Community Modules</name>
+    <description>Apache 2.0 Telemetra modules loaded into tb-core through the extension hook (docs/platform/extension-hook.md)</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <main.dir>${basedir}/..</main.dir>
+    </properties>
+
+    <modules>
+        <module>edition</module>
+        <module>platform</module>
+    </modules>
+
+    <build>
+        <plugins>
+            <!-- Every file under telemetra/ carries the Telemetra header. The root licence sets match
+                 paths relative to the root, which do not apply when the plugin runs inside a module. -->
+            <plugin>
+                <groupId>com.mycila</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <configuration>
+                    <licenseSets combine.self="override">
+                        <licenseSet>
+                            <header>${main.dir}/license-header-telemetra.txt</header>
+                            <excludes>
+                                <exclude>**/*.json</exclude>
+                                <exclude>**/*.imports</exclude>
+                                <exclude>**/META-INF/services/**</exclude>
+                            </excludes>
+                        </licenseSet>
+                    </licenseSets>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

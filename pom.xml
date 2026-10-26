@@ -198,6 +198,7 @@
         <module>transport</module>
         <module>ui-ngx</module>
         <module>tools</module>
+        <module>telemetra</module>
         <module>application</module>
         <module>msa</module>
         <module>rest-client</module>
@@ -950,6 +951,8 @@
                                     <exclude>brand/**</exclude>
                                     <exclude>docs/brand/**</exclude>
                                     <exclude>telemetra/**</exclude>
+                                    <exclude>**/src/app/modules/telemetra/**</exclude>
+                                    <exclude>**/java/com/telemetra/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
                                     <exclude>.github/workflows/telemetra-*</exclude>
                                     <exclude>.github/dependabot.yml</exclude>
@@ -961,6 +964,8 @@
                                 <includes>
                                     <include>brand/**</include>
                                     <include>telemetra/**</include>
+                                    <include>**/src/app/modules/telemetra/**</include>
+                                    <include>**/java/com/telemetra/**</include>
                                     <include>**/brand.models.ts</include>
                                     <include>.github/workflows/telemetra-*</include>
                                     <include>.github/dependabot.yml</include>
@@ -1277,6 +1282,17 @@
             <dependency>
                 <groupId>org.thingsboard</groupId>
                 <artifactId>dao</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- TELEMETRA: Community modules, see docs/platform/extension-hook.md -->
+            <dependency>
+                <groupId>com.telemetra</groupId>
+                <artifactId>telemetra-edition</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.telemetra</groupId>
+                <artifactId>telemetra-platform</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
