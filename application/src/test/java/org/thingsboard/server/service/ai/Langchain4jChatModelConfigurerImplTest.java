@@ -1,7 +1,12 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.service.ai;
 
+import com.telemetra.ai.egress.AllowlistEntry;
+import com.telemetra.ai.guard.AiEndpointGuard;
+import com.telemetra.ai.guard.GuardedModelEgress;
 import dev.langchain4j.model.ModelProvider;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.request.ChatRequestParameters;
@@ -9,6 +14,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ResourceLock;
 import org.thingsboard.common.util.SsrfProtectionValidator;
+import org.thingsboard.server.common.data.ai.model.AiModelConfig;
 import org.thingsboard.server.common.data.ai.model.chat.AmazonBedrockChatModelConfig;
 import org.thingsboard.server.common.data.ai.model.chat.AnthropicChatModelConfig;
 import org.thingsboard.server.common.data.ai.model.chat.AzureOpenAiChatModelConfig;
@@ -27,6 +33,8 @@ import org.thingsboard.server.common.data.ai.provider.GoogleVertexAiGeminiProvid
 import org.thingsboard.server.common.data.ai.provider.MistralAiProviderConfig;
 import org.thingsboard.server.common.data.ai.provider.OllamaProviderConfig;
 import org.thingsboard.server.common.data.ai.provider.OpenAiProviderConfig;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -47,7 +55,30 @@ class Langchain4jChatModelConfigurerImplTest {
             }
             """;
 
-    private final Langchain4jChatModelConfigurerImpl configurer = new Langchain4jChatModelConfigurerImpl();
+    // TELEMETRA: these tests cover model configuration only; the endpoint guard is tested in telemetra/ai-guard
+    // and AiEndpointGuardControllerTest, so it permits everything here.
+    private static final AiEndpointGuard PERMIT_ALL_GUARD = new AiEndpointGuard() {
+        @Override
+        public void checkConfig(AiModelConfig config) {
+        }
+
+        @Override
+        public GuardedModelEgress prepareRequest(AiModelConfig config) {
+            return new GuardedModelEgress(List.of(), null);
+        }
+
+        @Override
+        public List<AllowlistEntry> allowlist() {
+            return List.of();
+        }
+
+        @Override
+        public boolean isAdHocChatEnabled() {
+            return false;
+        }
+    };
+
+    private final Langchain4jChatModelConfigurerImpl configurer = new Langchain4jChatModelConfigurerImpl(PERMIT_ALL_GUARD);
 
     @AfterEach
     void resetSsrfProtection() {

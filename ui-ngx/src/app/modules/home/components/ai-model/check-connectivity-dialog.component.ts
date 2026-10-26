@@ -1,12 +1,14 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Component, Inject } from '@angular/core';
 import { DialogComponent } from '@shared/components/dialog.component';
 import { Store } from '@ngrx/store';
 import { AppState } from '@core/core.state';
 import { Router } from '@angular/router';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AiModel, AiModelWithUserMsg, ModelType } from '@shared/models/ai-model.models';
+import { AiModel } from '@shared/models/ai-model.models';
 import { AiModelService } from '@core/http/ai-model.service';
 
 export interface AIModelDialogData {
@@ -31,24 +33,9 @@ export class CheckConnectivityDialogComponent extends DialogComponent<CheckConne
               private aiModelService: AiModelService) {
     super(store, router, dialogRef);
 
-    if (this.data.AIModel) {
-      const aiModelWithMsg: AiModelWithUserMsg = {
-        userMessage: {
-          contents: [
-            {
-              contentType: "TEXT",
-              text: "What is the capital of Ukraine?"
-            }
-          ]
-        },
-        chatModelConfig: {
-          modelType: ModelType.CHAT,
-          ...this.data.AIModel.configuration,
-          maxRetries: 0,
-          timeoutSeconds: 20
-        }
-      }
-      this.aiModelService.checkConnectivity(aiModelWithMsg, {
+    // TELEMETRA: the model is saved first and checked by ID with its stored configuration (A3-S17)
+    if (this.data.AIModel?.id?.id) {
+      this.aiModelService.checkSavedAiModel(this.data.AIModel.id.id, {
         ignoreErrors: true,
         ignoreLoading: true
       }).subscribe({

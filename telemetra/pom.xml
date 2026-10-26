@@ -1,0 +1,69 @@
+<!--
+
+    SPDX-FileCopyrightText: Copyright Telemetra
+    SPDX-License-Identifier: Apache-2.0
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.thingsboard</groupId>
+        <artifactId>thingsboard</artifactId>
+        <version>4.3.1.7</version>
+    </parent>
+    <groupId>com.telemetra</groupId>
+    <artifactId>telemetra</artifactId>
+    <packaging>pom</packaging>
+
+    <name>Telemetra Community Modules</name>
+    <description>Apache 2.0 modules authored for Telemetra (package com.telemetra.*)</description>
+
+    <properties>
+        <main.dir>${basedir}/..</main.dir>
+        <wiremock.version>2.35.2</wiremock.version>
+    </properties>
+
+    <modules>
+        <module>ai-egress</module>
+        <module>ai-guard</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.telemetra</groupId>
+                <artifactId>telemetra-ai-egress</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.tomakehurst</groupId>
+                <artifactId>wiremock-jre8-standalone</artifactId>
+                <version>${wiremock.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- Every file in a Telemetra module carries the Telemetra header. The root licence
+                 sets match paths relative to the root, which does not work from inside a module. -->
+            <plugin>
+                <groupId>com.mycila</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <configuration>
+                    <licenseSets combine.self="override">
+                        <licenseSet>
+                            <header>${main.dir}/license-header-telemetra.txt</header>
+                            <excludes>
+                                <exclude>**/*.json</exclude>
+                                <exclude>**/*.txt</exclude>
+                            </excludes>
+                        </licenseSet>
+                    </licenseSets>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

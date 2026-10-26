@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.controller;
 
 import com.datastax.oss.driver.api.core.uuid.Uuids;
@@ -10,7 +12,6 @@ import org.thingsboard.common.util.SsrfProtectionValidator;
 import org.thingsboard.server.common.data.EntityType;
 import org.thingsboard.server.common.data.ai.AiModel;
 import org.thingsboard.server.common.data.ai.dto.TbChatRequest;
-import org.thingsboard.server.common.data.ai.dto.TbChatResponse;
 import org.thingsboard.server.common.data.ai.dto.TbContent;
 import org.thingsboard.server.common.data.ai.dto.TbUserMessage;
 import org.thingsboard.server.common.data.ai.model.chat.AnthropicChatModelConfig;
@@ -182,11 +183,11 @@ public class AiModelControllerTest extends AbstractControllerTest {
                     modelConfig);
 
             // WHEN
-            TbChatResponse response = doPostAsync("/api/ai/model/chat", chatRequest, TbChatResponse.class, status().isOk());
+            // TELEMETRA: ad-hoc chat is disabled by default (A3-S17); no request is made to the configured URL
+            ResultActions result = doPost("/api/ai/model/chat", chatRequest);
 
             // THEN
-            assertThat(response).isInstanceOf(TbChatResponse.Failure.class);
-            assertThat(((TbChatResponse.Failure) response).errorDetails()).contains("URI is invalid");
+            result.andExpect(status().isNotFound());
         } finally {
             SsrfProtectionValidator.setEnabled(false);
         }
