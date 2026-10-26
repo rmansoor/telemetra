@@ -948,6 +948,7 @@
                                     <exclude>**/*.txt</exclude>
                                     <!-- TELEMETRA: files we author carry our own header, see the licenseSet below -->
                                     <exclude>brand/**</exclude>
+                                    <exclude>docs/brand/**</exclude>
                                     <exclude>telemetra/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
                                     <exclude>.github/workflows/telemetra-*</exclude>
