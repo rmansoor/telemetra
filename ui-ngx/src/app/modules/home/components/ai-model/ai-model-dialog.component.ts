@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Component, Inject } from '@angular/core';
 import { DialogComponent } from '@shared/components/dialog.component';
 import { Store } from '@ngrx/store';
@@ -59,6 +61,8 @@ export class AIModelDialogComponent extends DialogComponent<AIModelDialogCompone
   aiModelForms: FormGroup;
 
   isAdd = false;
+
+  private savedByCheck: AiModel = null;
 
   authenticationHint: string;
 
@@ -213,17 +217,25 @@ export class AIModelDialogComponent extends DialogComponent<AIModelDialogCompone
   }
 
   cancel(): void {
-    this.dialogRef.close(null);
+    // TELEMETRA: a model saved by "Check connection" is returned so the caller sees it
+    this.dialogRef.close(this.savedByCheck ?? null);
   }
 
-  checkConnectivity() {
-    return this.dialog.open<CheckConnectivityDialogComponent, AIModelDialogData>(CheckConnectivityDialogComponent, {
-      disableClose: true,
-      panelClass: ['tb-dialog', 'tb-fullscreen-dialog'],
-      data: {
-        AIModel: this.aiModelForms.value
-      }
-    }).afterClosed();
+  // TELEMETRA: ad-hoc chat is disabled by default (A3-S17): save the model, then check it by ID
+  checkConnectivity(): void {
+    const aiModel = {...this.data.AIModel, ...this.aiModelForms.value} as AiModel;
+    this.aiModelService.saveAiModel(deepTrim(aiModel)).subscribe(saved => {
+      this.data.AIModel = saved;
+      this.savedByCheck = saved;
+      this.aiModelForms.markAsPristine();
+      this.dialog.open<CheckConnectivityDialogComponent, AIModelDialogData>(CheckConnectivityDialogComponent, {
+        disableClose: true,
+        panelClass: ['tb-dialog', 'tb-fullscreen-dialog'],
+        data: {
+          AIModel: saved
+        }
+      });
+    });
   }
 
   add(): void {

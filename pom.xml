@@ -958,6 +958,7 @@
                                     <exclude>telemetra/**</exclude>
                                     <exclude>**/src/app/modules/telemetra/**</exclude>
                                     <exclude>**/java/com/telemetra/**</exclude>
+                                    <exclude>**/com/telemetra/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
                                     <exclude>**/core/extensions/**</exclude>
                                     <exclude>**/RequiredUserPolicy*.java</exclude>
@@ -983,6 +984,7 @@
                                     <include>telemetra/**</include>
                                     <include>**/src/app/modules/telemetra/**</include>
                                     <include>**/java/com/telemetra/**</include>
+                                    <include>**/com/telemetra/**</include>
                                     <include>**/brand.models.ts</include>
                                     <include>**/core/extensions/**</include>
                                     <include>**/RequiredUserPolicy*.java</include>
@@ -1204,6 +1206,17 @@
             <dependency>
                 <groupId>org.thingsboard.common</groupId>
                 <artifactId>data</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- TELEMETRA: Community modules under telemetra/ -->
+            <dependency>
+                <groupId>com.telemetra</groupId>
+                <artifactId>telemetra-ai-egress</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.telemetra</groupId>
+                <artifactId>telemetra-ai-guard</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

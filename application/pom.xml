@@ -65,6 +65,11 @@
             <groupId>org.thingsboard.rule-engine</groupId>
             <artifactId>rule-engine-components</artifactId>
         </dependency>
+        <!-- TELEMETRA: model endpoint allowlist (A3-S17) -->
+        <dependency>
+            <groupId>com.telemetra</groupId>
+            <artifactId>telemetra-ai-guard</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.thingsboard.common.transport</groupId>
             <artifactId>transport-api</artifactId>

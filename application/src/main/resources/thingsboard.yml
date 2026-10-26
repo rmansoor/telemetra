@@ -2249,3 +2249,19 @@ telemetra:
   schema:
     # Apply pending SQL migrations of com.telemetra modules and telemetra-ext when tb-core starts
     migrate_on_startup: "${TELEMETRA_SCHEMA_MIGRATE_ON_STARTUP:true}"
+  ai:
+    # Model endpoint allowlist (A3-S17), set by the system administrator. Every AI model endpoint (save, chat and
+    # every outbound model request, including the rule engine's AI node) must be under one of these URL prefixes.
+    # JSON array of entries: [{"urlPrefix": "https://api.openai.com/v1", "kind": "cloud", "providers": ["OPENAI"]}]
+    #   kind "local": the host may resolve to loopback or private addresses (Ollama, llama.cpp, vLLM on your network)
+    #   kind "cloud": the host must resolve to public addresses only
+    #   providers: optional; AI provider names allowed for this prefix (default: any)
+    # Cloud metadata and link-local addresses are always refused. Empty: nothing is allowed except local_endpoint.
+    endpoint_allowlist: "${TELEMETRA_AI_ENDPOINT_ALLOWLIST:}"
+    # URL of the default local model server, for example http://ollama:11434. When set, it is allowed as a "local"
+    # endpoint for the OLLAMA and OPENAI (OpenAI-compatible) providers.
+    local_endpoint: "${TELEMETRA_AI_LOCAL_ENDPOINT:}"
+    ad_hoc_chat:
+      # Enable POST /api/ai/model/chat with a caller-supplied model configuration. Off by default; the AI model
+      # page checks the connection of a saved model through POST /api/ai/model/{modelUuid}/check instead.
+      enabled: "${TELEMETRA_AI_AD_HOC_CHAT_ENABLED:false}"
