@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Injectable } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { AppState } from '../core.state';
@@ -9,6 +11,8 @@ import { buildUserHome, buildUserMenu, HomeSection, MenuId, MenuSection } from '
 import { Observable, ReplaySubject, Subject } from 'rxjs';
 import { AuthState } from '@core/auth/auth.models';
 import { NavigationEnd, Router } from '@angular/router';
+import { addTelemetraMenuSections } from '@modules/telemetra/telemetra-feature.models';
+import { telemetraFeatures } from '@modules/telemetra/telemetra-features';
 
 @Injectable({
   providedIn: 'root'
@@ -43,7 +47,9 @@ export class MenuService {
     this.store.pipe(select(selectAuth), take(1)).subscribe(
       (authState: AuthState) => {
         if (authState.authUser) {
-          this.currentMenuSections = buildUserMenu(authState);
+          // Telemetra: menu entries of Telemetra features (docs/platform/extension-hook.md)
+          this.currentMenuSections = addTelemetraMenuSections(buildUserMenu(authState),
+            authState.authUser.authority, telemetraFeatures);
           this.updateOpenedMenuSections();
           this.menuSections$.next(this.currentMenuSections);
           const availableMenuSections = this.allMenuSections(this.currentMenuSections);

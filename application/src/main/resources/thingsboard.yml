@@ -2244,8 +2244,11 @@ iot-hub:
   max-archive-entry-count: "${IOT_HUB_MAX_ARCHIVE_ENTRY_COUNT:10000}" # maximum number of entries allowed inside a solution template archive.
   max-install-timeout-ms: "${IOT_HUB_MAX_INSTALL_TIMEOUT_MS:60000}" # upper clamp in milliseconds for the post-install wait declared in a solution template's solution.json. Prevents a malicious or misconfigured template from pinning an HTTP worker thread.
 
-# Telemetra settings
+# Telemetra settings (docs/platform/extension-hook.md)
 telemetra:
+  schema:
+    # Apply pending SQL migrations of com.telemetra modules and telemetra-ext when tb-core starts
+    migrate_on_startup: "${TELEMETRA_SCHEMA_MIGRATE_ON_STARTUP:true}"
   ai:
     # Model endpoint allowlist (A3-S17), set by the system administrator. Every AI model endpoint (save, chat and
     # every outbound model request, including the rule engine's AI node) must be under one of these URL prefixes.

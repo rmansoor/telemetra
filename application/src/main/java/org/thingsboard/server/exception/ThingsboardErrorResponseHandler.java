@@ -1,7 +1,11 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.exception;
 
+import com.telemetra.edition.EditionRequiredErrorResponse;
+import com.telemetra.edition.EditionRequiredException;
 import jakarta.persistence.PersistenceException;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -143,6 +147,10 @@ public class ThingsboardErrorResponseHandler extends ResponseEntityExceptionHand
                     } else {
                         handleThingsboardException(thingsboardException, response);
                     }
+                } else if (exception instanceof EditionRequiredException editionRequiredException) {
+                    // Telemetra: paid capability not included in the edition or licence
+                    response.setStatus(HttpStatus.FORBIDDEN.value());
+                    JacksonUtil.writeValue(response.getWriter(), EditionRequiredErrorResponse.of(editionRequiredException));
                 } else if (exception instanceof TbRateLimitsException rateLimitsException) {
                     handleRateLimitException(response, rateLimitsException);
                 } else if (exception instanceof AccessDeniedException) {

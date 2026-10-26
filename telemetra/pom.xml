@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
 
     SPDX-FileCopyrightText: Copyright Telemetra
@@ -9,22 +10,25 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>org.thingsboard</groupId>
-        <artifactId>thingsboard</artifactId>
         <version>4.3.1.7</version>
+        <artifactId>thingsboard</artifactId>
     </parent>
     <groupId>com.telemetra</groupId>
     <artifactId>telemetra</artifactId>
     <packaging>pom</packaging>
 
     <name>Telemetra Community Modules</name>
-    <description>Apache 2.0 modules authored for Telemetra (package com.telemetra.*)</description>
+    <description>Apache 2.0 Telemetra modules loaded into tb-core through the extension hook (docs/platform/extension-hook.md)</description>
 
     <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <main.dir>${basedir}/..</main.dir>
         <wiremock.version>2.35.2</wiremock.version>
     </properties>
 
     <modules>
+        <module>edition</module>
+        <module>platform</module>
         <module>ai-egress</module>
         <module>ai-guard</module>
     </modules>
@@ -47,8 +51,8 @@
 
     <build>
         <plugins>
-            <!-- Every file in a Telemetra module carries the Telemetra header. The root licence
-                 sets match paths relative to the root, which does not work from inside a module. -->
+            <!-- Every file under telemetra/ carries the Telemetra header. The root licence sets match
+                 paths relative to the root, which do not apply when the plugin runs inside a module. -->
             <plugin>
                 <groupId>com.mycila</groupId>
                 <artifactId>license-maven-plugin</artifactId>
@@ -59,6 +63,8 @@
                             <excludes>
                                 <exclude>**/*.json</exclude>
                                 <exclude>**/*.txt</exclude>
+                                <exclude>**/*.imports</exclude>
+                                <exclude>**/META-INF/services/**</exclude>
                             </excludes>
                         </licenseSet>
                     </licenseSets>
@@ -66,4 +72,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>

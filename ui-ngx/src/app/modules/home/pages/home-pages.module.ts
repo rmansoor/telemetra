@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { NgModule } from '@angular/core';
 
 import { AdminModule } from './admin/admin.module';
@@ -35,6 +37,7 @@ import { GatewaysModule } from '@home/pages/gateways/gateways.module';
 import { MobileModule } from '@home/pages/mobile/mobile.module';
 import { AiModelModule } from '@home/pages/ai-model/ai-model.module';
 import { IotHubModule } from '@home/pages/iot-hub/iot-hub.module';
+import { TelemetraRoutingModule } from '@modules/telemetra/telemetra-routing.module';
 
 @NgModule({
   exports: [
@@ -71,6 +74,8 @@ import { IotHubModule } from '@home/pages/iot-hub/iot-hub.module';
     ScadaSymbolModule,
     AiModelModule,
     IotHubModule,
+    // Telemetra features, each lazily loaded (docs/platform/extension-hook.md)
+    TelemetraRoutingModule,
   ]
 })
 export class HomePagesModule { }

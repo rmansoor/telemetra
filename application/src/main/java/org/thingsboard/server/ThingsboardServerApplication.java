@@ -1,11 +1,15 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server;
 
+import com.telemetra.platform.TelemetraModulesConfiguration;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Import;
 import org.springframework.core.Ordered;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -18,6 +22,8 @@ import java.util.concurrent.TimeUnit;
 @EnableAsync
 @EnableScheduling
 @ComponentScan({"org.thingsboard.server", "org.thingsboard.script"})
+// Telemetra extension hook: loads com.telemetra.* (Community modules and telemetra-ext), see docs/platform/extension-hook.md
+@Import(TelemetraModulesConfiguration.class)
 @Slf4j
 public class ThingsboardServerApplication {
 
