@@ -20,6 +20,10 @@
       "src/typings"
     ],
     "paths": {
+      "@telemetra/extensions": [
+        "src/generated/telemetra-ext/index.ts",
+        "src/app/core/extensions/no-extensions.ts"
+      ],
       "@app/*": [
         "src/app/*"
       ],

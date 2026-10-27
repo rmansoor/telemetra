@@ -49,6 +49,7 @@ the newest code we can modify, rebrand and sell without those limits.
 | Publish Docker images to ghcr.io/rmansoor/telemetra | Our own registry. |
 | Add provenance, clean-room policy and Phase 0 docs | This file and its companions. |
 | Add CI, SBOM and vulnerability scanning | See `.github/workflows/telemetra-*`. |
+| Add optional UI extension hooks for tenant branding | Original design in `docs/specs/tenant-branding.md`; observable branding, optional providers/routes/menu entries, accessible logo labels and tenant-aware browser titles. Commercial implementation remains in a separate checkout; no upstream 4.4+ or PE code used. Hook inventory: `docs/extensions.md`. |
 
 ## Upstream fixes taken from lts-4.3
 

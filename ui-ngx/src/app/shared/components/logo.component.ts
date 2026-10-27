@@ -25,6 +25,9 @@ export class LogoComponent implements OnInit {
   @Input()
   target: string = null;
 
+  @Input()
+  label = 'Logo';
+
   isExternal = false;
 
   constructor(private authService: AuthService,

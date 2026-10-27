@@ -12,6 +12,7 @@ The product name and brand settings live in `brand/brand.json`. To change them, 
 | Path | What it is |
 |---|---|
 | `PROVENANCE.md` | Upstream baseline, licensing rationale and change log. Read this first. |
+| `docs/README.md` | Feature status, specifications, implementation decisions and verification records. |
 | `docs/CLEAN_ROOM.md` | Rules for building features that also exist in upstream 4.4+. Required reading for contributors. |
 | `docs/phase-0.md` | Phase 0 plan, status and follow-ups. |
 | `docs/connectivity.md` | Every outbound connection the platform makes by default. |

@@ -54,4 +54,47 @@
     overflow: auto;
     position: relative;
   }
+
+  .tb-brand-name {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: auto 12px auto 0;
+    font-size: 16px;
+  }
+
+  .tb-nav-header-toolbar > div .tb-brand-logo {
+    max-width: 80px !important;
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+  }
+
+  .tb-tenant-branding {
+    .tb-nav-header-toolbar, .tb-side-menu-toolbar, .tb-primary-toolbar {
+      background-color: var(--tb-brand-primary);
+      color: var(--tb-brand-foreground);
+    }
+  }
+}
+
+// Limit contrast overrides to application chrome; dashboard themes remain independent.
+:host ::ng-deep .tb-tenant-branding {
+  .tb-side-menu-toolbar, .tb-primary-toolbar, .tb-nav-header-toolbar {
+    --mat-text-button-label-text-color: var(--tb-brand-foreground);
+    --mat-icon-button-icon-color: var(--tb-brand-foreground);
+    --mat-icon-color: var(--tb-brand-foreground);
+    a, button, mat-icon, tb-icon, .tb-breadcrumb {
+      color: var(--tb-brand-foreground);
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--tb-brand-foreground);
+      outline-offset: -3px;
+    }
+  }
+
+  // The platform's toolbar theme explicitly colors icon-button icons. Keep
+  // those controls visible when a tenant chooses a light navigation color.
+  .tb-primary-toolbar button.mat-mdc-icon-button .mat-icon {
+    color: var(--tb-brand-foreground) !important;
+  }
 }

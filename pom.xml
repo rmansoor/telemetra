@@ -948,6 +948,9 @@
                                     <!-- TELEMETRA: files we author carry our own header, see the licenseSet below -->
                                     <exclude>brand/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
+                                    <exclude>**/core/extensions/**</exclude>
+                                    <exclude>telemetra-ext/**</exclude>
+                                    <exclude>**/generated/telemetra-ext/**</exclude>
                                     <exclude>.github/workflows/telemetra-*</exclude>
                                     <exclude>.github/dependabot.yml</exclude>
                                 </excludes>
@@ -958,6 +961,7 @@
                                 <includes>
                                     <include>brand/**</include>
                                     <include>**/brand.models.ts</include>
+                                    <include>**/core/extensions/**</include>
                                     <include>.github/workflows/telemetra-*</include>
                                     <include>.github/dependabot.yml</include>
                                 </includes>

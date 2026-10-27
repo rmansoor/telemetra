@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
+import { EXTENSION_MENU } from '@core/extensions/branding';
 import { select, Store } from '@ngrx/store';
 import { AppState } from '../core.state';
 import { getCurrentOpenedMenuSections, selectAuth, selectIsAuthenticated } from '../auth/auth.selectors';
@@ -24,7 +25,8 @@ export class MenuService {
   );
 
   constructor(private store: Store<AppState>,
-              private router: Router) {
+              private router: Router,
+              @Inject(EXTENSION_MENU) private extensionMenu: (auth: AuthState) => MenuSection[]) {
     this.store.pipe(select(selectIsAuthenticated)).subscribe(
       (authenticated: boolean) => {
         if (authenticated) {
@@ -44,6 +46,11 @@ export class MenuService {
       (authState: AuthState) => {
         if (authState.authUser) {
           this.currentMenuSections = buildUserMenu(authState);
+          const extensionSections = this.extensionMenu(authState);
+          const settings = this.currentMenuSections.find(section => section.id === MenuId.settings);
+          if (settings && extensionSections.length) {
+            settings.pages = [...(settings.pages || []), ...extensionSections];
+          }
           this.updateOpenedMenuSections();
           this.menuSections$.next(this.currentMenuSections);
           const availableMenuSections = this.allMenuSections(this.currentMenuSections);
