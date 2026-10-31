@@ -1,12 +1,25 @@
-> Implementation record for the current extension adapter. The broader Track A product specification is [A1](a1-mcp-server.md); its embedded Java architecture and edition plan differ from this locally verified Node adapter. This record preserves the implemented scope without changing those product decisions.
-
 # A1 — Telemetra MCP server
 
-Updated: 2026-10-29. Jira umbrella: CWTM-10. Status: first local read-only
+Updated: 2026-10-31. Jira umbrella: CWTM-10. Status: first local read-only
 slice and dedicated local Keycloak/HTTPS integration verified; no public production release.
 Backlog: [epics, stories and spikes](../planning/mcp-backlog.md).
 Acceptance: [test plan](../testing/mcp-test-plan.md).
 Evidence: [verification](../verification/mcp-server.md).
+
+## Accepted architecture and ownership
+
+[Decision 032](../decisions/feature-decisions.md#032--private-product-development-and-node-mcp-service-2026-10-31) selects this standalone Node service for the pilot.
+Development remains in private repositories, with no planned public source
+release or upstream contribution. Earlier A1 requirements for an embedded Java
+endpoint, Community edition split and public Java bridge are superseded.
+Existing inherited license and notice requirements remain in place. Pricing
+and feature entitlements are not determined by repository privacy.
+
+This service uses platform REST APIs and existing authorization checks. Local
+stdio and Keycloak/HTTPS integration have recorded verification; browser and
+actual AI-client checks and production operations remain pending. Later stages
+below preserve incremental planning; current completion evidence is in the
+[Keycloak verification record](../verification/mcp-keycloak.md).
 
 ## Purpose and user outcomes
 
