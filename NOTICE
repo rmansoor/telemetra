@@ -9,9 +9,14 @@ Upstream source: https://github.com/thingsboard/thingsboard
 Upstream tag:    v4.3.1.7 (commit 6590991200068ad8c3a6f4ebdba37272df2e0b1a)
 
 Files that came from upstream keep their original SPDX copyright notices.
-Changes made in this distribution are recorded in the git history of this
-repository and summarized in PROVENANCE.md. Files authored for this
-distribution carry the header "SPDX-FileCopyrightText: Copyright Telemetra".
+Upstream files changed in this distribution carry the comment
+"SPDX-FileContributor: Modified by Telemetra" where their format allows it.
+MODIFICATIONS.md lists every changed and removed upstream file, and
+PROVENANCE.md explains the changes. Files authored for this distribution carry
+the header "SPDX-FileCopyrightText: Copyright Telemetra".
+
+Third-party components and their licenses are listed in
+THIRD-PARTY-NOTICES.md (Java) and public/3rdpartylicenses.txt (web UI).
 
 "ThingsBoard" is a trademark of ThingsBoard, Inc. This product is not
 affiliated with or endorsed by ThingsBoard, Inc. References to ThingsBoard

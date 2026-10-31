@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 # Server common parameters
 # Configures HTTP/HTTPS bind address, port, SSL, WebSocket, and REST API settings.
 server:

@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Component, Input, OnInit } from '@angular/core';
 import { AuthService } from '@core/auth/auth.service';
 import { AppState } from '@core/core.state';

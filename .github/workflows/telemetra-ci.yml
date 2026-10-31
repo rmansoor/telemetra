@@ -39,8 +39,17 @@ jobs:
           fi
       - name: No Community Grant code
         run: |
-          if grep -rIlE 'community_grant|CommunityGrant|communityGrant' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=docs --exclude=PROVENANCE.md --exclude=telemetra-ci.yml .; then
+          if grep -rIlE 'community_grant|CommunityGrant|communityGrant' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=docs --exclude=PROVENANCE.md --exclude=MODIFICATIONS.md --exclude=telemetra-ci.yml .; then
             echo "::error::Community Grant code reappeared"; exit 1
+          fi
+      - name: Modified upstream files are marked (Apache 2.0 section 4(b))
+        run: python3 tools/telemetra/check_modifications.py
+      - name: No code from BSL-licensed ThingsBoard
+        run: |
+          # Names that exist only in upstream 4.4+ licensing code. See docs/CLEAN_ROOM.md.
+          if git grep -nIE 'Business Source License|BUSL-1\.1|license\.thingsboard\.io|LicenseCapacity|NonProductionEntitlement|LicensePortal|checkFeatureAllowed|PlatformFeature' \
+              -- . ':!docs' ':!PROVENANCE.md' ':!MODIFICATIONS.md' ':!.github/workflows/telemetra-ci.yml'; then
+            echo "::error::Text from BSL-licensed ThingsBoard found; follow 'If something slips' in docs/CLEAN_ROOM.md"; exit 1
           fi
       - name: Brand is applied
         run: python3 brand/apply_brand.py --check
@@ -78,10 +87,14 @@ jobs:
           for b in bad:
               print(f'::error::Denied license: {b}')
           sys.exit(1 if bad else 0)
+      - name: Third-party notices (fails on a dependency with no known license)
+        run: python3 tools/telemetra/third_party_notices.py target/telemetra-sbom.json target/THIRD-PARTY-NOTICES.md
       - uses: actions/upload-artifact@v4
         with:
           name: sbom
-          path: target/telemetra-sbom.json
+          path: |
+            target/telemetra-sbom.json
+            target/THIRD-PARTY-NOTICES.md
 
   full-tests:
     name: Full test suite (nightly)

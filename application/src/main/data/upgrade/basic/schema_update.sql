@@ -3,6 +3,8 @@
 -- SPDX-License-Identifier: Apache-2.0
 --
 
+-- SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 -- UPDATE TENANT PROFILE CONFIGURATION START
 
 UPDATE tenant_profile

@@ -3,6 +3,8 @@
 -- SPDX-License-Identifier: Apache-2.0
 --
 
+-- SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 CREATE TABLE IF NOT EXISTS tb_schema_settings
 (
     schema_version bigint NOT NULL,

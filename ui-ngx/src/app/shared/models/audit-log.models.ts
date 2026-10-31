@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { BaseData } from './base-data';
 import { AuditLogId } from './id/audit-log-id';
 import { CustomerId } from './id/customer-id';

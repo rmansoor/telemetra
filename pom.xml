@@ -4,6 +4,7 @@
     SPDX-License-Identifier: Apache-2.0
 
 -->
+<!-- SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -950,6 +951,7 @@
                                     <exclude>**/OAuth2IdentityPolicyTest.java</exclude>
                                     <exclude>**/DefaultTbTelemetryServiceTest.java</exclude>
                                     <exclude>brand/**</exclude>
+                                    <exclude>telemetra/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
                                     <exclude>**/core/extensions/**</exclude>
                                     <exclude>**/RequiredUserPolicy*.java</exclude>
@@ -967,6 +969,7 @@
                                     <include>**/OAuth2IdentityPolicyTest.java</include>
                                     <include>**/DefaultTbTelemetryServiceTest.java</include>
                                     <include>brand/**</include>
+                                    <include>telemetra/**</include>
                                     <include>**/brand.models.ts</include>
                                     <include>**/core/extensions/**</include>
                                     <include>**/RequiredUserPolicy*.java</include>

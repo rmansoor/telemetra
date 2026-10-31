@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Inject, Injectable } from '@angular/core';
 import { EXTENSION_MENU, EXTENSION_WORKSPACE, ExtensionWorkspace } from '@core/extensions/branding';
 import { select, Store } from '@ngrx/store';
