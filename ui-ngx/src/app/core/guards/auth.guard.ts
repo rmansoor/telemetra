@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
-import { Injectable, NgZone } from '@angular/core';
+import { Injectable, NgZone, inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { select, Store } from '@ngrx/store';
@@ -15,12 +15,14 @@ import { DialogService } from '@core/services/dialog.service';
 import { TranslateService } from '@ngx-translate/core';
 import { UtilsService } from '@core/services/utils.service';
 import { isObject } from '@core/utils';
+import { EXTENSION_WORKSPACE } from '@core/extensions/branding';
 import { MobileService } from '@core/services/mobile.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuard  {
+  private readonly workspace = inject(EXTENSION_WORKSPACE);
 
   constructor(private store: Store<AppState>,
               private router: Router,
@@ -44,7 +46,8 @@ export class AuthGuard  {
               state: RouterStateSnapshot) {
 
     return this.getAuthState().pipe(
-      mergeMap((authState) => {
+      mergeMap(authState => this.workspace(authState).pipe(map(workspace => ({authState, workspace})))),
+      mergeMap(({authState, workspace}) => {
         const url: string = state.url;
 
         let lastChild = state.root;
@@ -63,6 +66,14 @@ export class AuthGuard  {
         const data = lastChild.data || {};
         const params = lastChild.params || {};
         const isPublic = data.module === 'public';
+        if (authState.isAuthenticated && !isPublic && workspace) {
+          if (url.split('?')[0] !== workspace.path) { return of(this.router.parseUrl(workspace.path)); }
+          const authority = Authority[authState.authUser.authority];
+          if (data.auth && data.auth.indexOf(authority) === -1) {
+            this.dialogService.forbidden(); return of(false);
+          }
+          return of(true);
+        }
 
         if (!authState.isAuthenticated || isPublic) {
           if (publicId && publicId.length > 0) {
@@ -74,7 +85,7 @@ export class AuthGuard  {
             // this.authService.gotoDefaultPlace(false);
             return of(this.authService.defaultUrl(false));
           } else {
-            if (path === 'login') {
+            if (path === 'login' || data.tenantBranding) {
               return forkJoin([this.authService.loadOAuth2Clients()]).pipe(
                 map(() => {
                   return true;

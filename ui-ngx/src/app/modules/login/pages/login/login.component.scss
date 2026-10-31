@@ -1,5 +1,48 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+.tb-tenant-login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 24px;
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+}
+
+.tb-tenant-login-logo {
+  max-width: 100%;
+  width: 240px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.tb-login-brand-status {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  a { display: block; }
+}
+
+.tb-tenant-login-action:not(:disabled) {
+  background-color: var(--tb-login-primary);
+  color: var(--tb-login-foreground);
+  border: 1px solid currentColor;
+}
+
+.tb-tenant-login .mat-mdc-card {
+  border-radius: 16px;
+}
 @import '../../../../../scss/constants';
 @import '../../../../../theme';
 
@@ -95,3 +138,5 @@
   }
 }
 
+
+.tb-extension-login-action { width: 100%; margin-bottom: 20px; }

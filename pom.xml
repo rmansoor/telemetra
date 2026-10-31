@@ -946,9 +946,13 @@
                                     <exclude>**/*.otf</exclude>
                                     <exclude>**/*.txt</exclude>
                                     <!-- TELEMETRA: files we author carry our own header, see the licenseSet below -->
+                                    <exclude>**/OAuth2IdentityPolicy.java</exclude>
+                                    <exclude>**/OAuth2IdentityPolicyTest.java</exclude>
+                                    <exclude>**/DefaultTbTelemetryServiceTest.java</exclude>
                                     <exclude>brand/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
                                     <exclude>**/core/extensions/**</exclude>
+                                    <exclude>**/RequiredUserPolicy*.java</exclude>
                                     <exclude>telemetra-ext/**</exclude>
                                     <exclude>**/generated/telemetra-ext/**</exclude>
                                     <exclude>.github/workflows/telemetra-*</exclude>
@@ -959,9 +963,13 @@
                             <licenseSet>
                                 <header>${main.dir}/license-header-telemetra.txt</header>
                                 <includes>
+                                    <include>**/OAuth2IdentityPolicy.java</include>
+                                    <include>**/OAuth2IdentityPolicyTest.java</include>
+                                    <include>**/DefaultTbTelemetryServiceTest.java</include>
                                     <include>brand/**</include>
                                     <include>**/brand.models.ts</include>
                                     <include>**/core/extensions/**</include>
+                                    <include>**/RequiredUserPolicy*.java</include>
                                     <include>.github/workflows/telemetra-*</include>
                                     <include>.github/dependabot.yml</include>
                                 </includes>

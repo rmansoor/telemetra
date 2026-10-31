@@ -87,6 +87,29 @@ class TbWebSocketHandlerTest {
         sendHandler = spy(sessionMd);
     }
 
+    @Test
+    @SuppressWarnings("unchecked")
+    void missingTenantDuringSendClosesSessionWithoutSendingData() throws IOException {
+        var rateLimits = mock(org.thingsboard.server.cache.limits.RateLimitService.class);
+        var tenantId = new TenantId(UUID.randomUUID());
+        willReturn("external").given(sessionRef).getSessionId();
+        SecurityUser securityContext = sessionRef.getSecurityCtx();
+        willReturn(tenantId).given(securityContext).getTenantId();
+        ReflectionTestUtils.setField(wsHandler, "rateLimitService", rateLimits);
+        ((java.util.Map<String, String>) ReflectionTestUtils.getField(wsHandler, "externalSessionMap"))
+                .put("external", "internal");
+        ((java.util.Map<String, TbWebSocketHandler.SessionMetaData>) ReflectionTestUtils.getField(wsHandler, "internalSessionMap"))
+                .put("internal", sendHandler);
+        org.mockito.Mockito.doThrow(new org.thingsboard.server.common.data.exception.TenantProfileNotFoundException(tenantId))
+                .when(rateLimits).checkRateLimit(org.thingsboard.server.common.data.limit.LimitedApi.WS_UPDATES_PER_SESSION,
+                        tenantId, (Object) "external");
+
+        wsHandler.send(sessionRef, 80, "permission denied");
+
+        verify(wsHandler).close(eq(sessionRef), eq(CloseStatus.POLICY_VIOLATION.withReason("Tenant is unavailable.")));
+        verify(sendHandler, never()).sendMsg(anyString());
+    }
+
     @AfterEach
     void tearDown() {
         if (executor != null) {

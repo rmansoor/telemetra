@@ -4,18 +4,48 @@
     SPDX-License-Identifier: Apache-2.0
 
 -->
-<div class="tb-login-content mat-app-background tb-dark flex flex-1 items-center justify-center">
+<div class="tb-login-content mat-app-background flex flex-1 items-center justify-center"
+     [class.tb-dark]="loginBranding.status !== 'ready'" [class.tb-tenant-login]="loginBranding.status === 'ready'"
+     [style.--tb-login-primary]="loginBranding.branding.primaryColor || null"
+     [style.--tb-login-foreground]="loginBranding.branding.foregroundColor || null">
   <mat-card appearance="raised" style="max-height: 80vh; overflow-y: auto;">
     <mat-card-content class="!p-6">
       <form class="tb-login-form flex flex-col" [formGroup]="loginFormGroup" (ngSubmit)="login()">
         <div class="flex flex-col items-center justify-start" style="padding: 16px 0;">
-          <tb-logo link="https://thingsboard.io" target="_blank" class="login-logo"></tb-logo>
+          @if (loginBranding.status === 'ready') {
+            <div class="tb-tenant-login-brand" [style.background-color]="loginBranding.branding.primaryColor || null"
+                 [style.color]="loginBranding.branding.foregroundColor || null">
+              @if (loginBranding.branding.logoDataUrl) {
+                <img class="tb-tenant-login-logo" [src]="loginBranding.branding.logoDataUrl"
+                     [alt]="loginBranding.branding.displayName || 'Organization logo'" />
+              }
+              <h1>{{ loginBranding.branding.displayName || deploymentName }}</h1>
+            </div>
+          } @else {
+            <tb-logo link="/login" class="login-logo"></tb-logo>
+          }
         </div>
+        @if (loginBranding.status === 'loading') {
+          <p class="tb-login-brand-status" role="status">Loading organization branding…</p>
+        }
+        @if (loginBranding.status === 'unavailable') {
+          <p class="tb-login-brand-status" role="status">
+            Organization branding is unavailable. You can still sign in.
+            <a routerLink="/login">Use the default login page</a>
+          </p>
+        }
         <mat-progress-bar color="warn" mode="indeterminate" *ngIf="isLoading || (isLoading$ | async)">
         </mat-progress-bar>
-        <span style="height: 4px;" *ngIf="!isLoading && !(isLoading$ | async)"></span>
+        <span style="height: 4px;" *ngIf="!isLoading && (isLoading$ | async) !== true"></span>
         <span tb-toast style="height: 20px;"></span>
         <div class="flex flex-col">
+          @if (loginBranding.status === 'ready' && loginBranding.actions?.length) {
+            @for (action of loginBranding.actions; track action.path) {
+              <a mat-stroked-button class="tb-extension-login-action" [href]="action.path">
+                {{ action.label }}
+              </a>
+            }
+          }
           @if(oauth2Clients?.length) {
             <div class="oauth-container tb-default flex flex-col gap-4">
               @if(oauth2Clients.length !== 1) {
@@ -47,7 +77,7 @@
           }
           <mat-form-field class="tb-autofilled" appearance="outline" hideRequiredMarker>
             <mat-label translate>login.username</mat-label>
-            <input id="username-input" matInput type="email" autofocus formControlName="username" autocomplete="email"/>
+            <input id="username-input" matInput type="email" formControlName="username" autocomplete="email"/>
             <mat-icon matPrefix>email</mat-icon>
             <mat-error *ngIf="loginFormGroup.get('username').invalid">
               {{ 'login.invalid-email-format' | translate }}
@@ -60,6 +90,7 @@
             <mat-icon matPrefix>lock</mat-icon>
           </mat-form-field>
           <button mat-flat-button color="accent" [disabled]="isLoading || (isLoading$ | async)"
+                  [class.tb-tenant-login-action]="loginBranding.status === 'ready' && !!loginBranding.branding.primaryColor"
                   class="tb-action-button" type="submit">{{ 'login.sign-in' | translate }}</button>
           <div class="forgot-password flex items-center justify-end gap-5">
             <button class="tb-reset-password" mat-button type="button" routerLink="/login/resetPasswordRequest">

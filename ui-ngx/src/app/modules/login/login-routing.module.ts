@@ -105,6 +105,16 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
+    path: 'login/:tenantSlug',
+    component: LoginComponent,
+    data: {
+      title: 'login.login',
+      module: 'public',
+      tenantBranding: true
+    },
+    canActivate: [AuthGuard]
+  },
+  {
     path: 'activationLinkExpired',
     component: LinkExpiredComponent,
     data: {

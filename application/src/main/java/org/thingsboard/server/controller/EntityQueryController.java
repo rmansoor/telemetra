@@ -34,6 +34,7 @@ import org.thingsboard.server.config.annotations.ApiOperation;
 import org.thingsboard.server.queue.util.TbCoreComponent;
 import org.thingsboard.server.service.query.EntityQueryService;
 import org.thingsboard.server.service.security.permission.Operation;
+import org.thingsboard.server.service.security.permission.Resource;
 
 import java.util.Set;
 
@@ -60,6 +61,7 @@ public class EntityQueryController extends BaseController {
             @Parameter(description = "A JSON value representing the entity count query. See API call notes above for more details.")
             @RequestBody EntityCountQuery query) throws ThingsboardException {
         checkNotNull(query);
+        checkUnscopedQueryAccess();
         resolveQuery(query);
         return entityQueryService.countEntitiesByQuery(getCurrentUser(), query);
     }
@@ -71,6 +73,7 @@ public class EntityQueryController extends BaseController {
             @Parameter(description = "A JSON value representing the entity data query. See API call notes above for more details.")
             @RequestBody EntityDataQuery query) throws ThingsboardException {
         checkNotNull(query);
+        checkUnscopedQueryAccess();
         resolveQuery(query);
         return entityQueryService.findEntityDataByQuery(getCurrentUser(), query);
     }
@@ -82,6 +85,7 @@ public class EntityQueryController extends BaseController {
             @Parameter(description = "A JSON value representing the alarm data query. See API call notes above for more details.")
             @RequestBody AlarmDataQuery query) throws ThingsboardException {
         checkNotNull(query);
+        checkUnscopedQueryAccess();
         checkNotNull(query.getPageLink());
         UserId assigneeId = query.getPageLink().getAssigneeId();
         if (assigneeId != null) {
@@ -97,6 +101,7 @@ public class EntityQueryController extends BaseController {
     public long countAlarmsByQuery(@Parameter(description = "A JSON value representing the alarm count query.")
                                    @RequestBody AlarmCountQuery query) throws ThingsboardException {
         checkNotNull(query);
+        checkUnscopedQueryAccess();
         UserId assigneeId = query.getAssigneeId();
         if (assigneeId != null) {
             checkUserId(assigneeId, Operation.READ);
@@ -136,6 +141,7 @@ public class EntityQueryController extends BaseController {
                     schema = @Schema(allowableValues = {"SERVER_SCOPE", "SHARED_SCOPE", "CLIENT_SCOPE"}))
             @RequestParam(value = "scope", required = false) AttributeScope scope
     ) throws ThingsboardException {
+        checkUnscopedQueryAccess();
         resolveQuery(query);
         EntityDataPageLink pageLink = query.getPageLink();
         if (pageLink.getPageSize() > MAX_PAGE_SIZE) {
@@ -182,6 +188,7 @@ public class EntityQueryController extends BaseController {
                     When false, only key names are returned (sample is omitted from JSON).""")
             @RequestParam(defaultValue = "false") boolean includeSamples
     ) throws ThingsboardException {
+        checkUnscopedQueryAccess();
         resolveQuery(query);
         EntityDataPageLink pageLink = query.getPageLink();
         if (pageLink.getPageSize() > MAX_PAGE_SIZE) {
@@ -211,6 +218,15 @@ public class EntityQueryController extends BaseController {
             var ownerId = customerId != null && !customerId.isNullUid() ? customerId : getTenantId();
             EntityFilter.resolveEntityFilter(query.getEntityFilter(), getTenantId(), user.getId(), ownerId);
         }
+    }
+
+    /**
+     * Entity query APIs can aggregate results without invoking per-entity
+     * permission checks. A restricted operator must use the scoped device
+     * listing and direct device read APIs instead of these broad queries.
+     */
+    private void checkUnscopedQueryAccess() throws ThingsboardException {
+        accessControlService.checkPermission(getCurrentUser(), Resource.DEVICE, Operation.READ);
     }
 
 }

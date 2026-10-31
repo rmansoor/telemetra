@@ -19,6 +19,10 @@ import org.thingsboard.server.service.security.model.token.RawAccessJwtToken;
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationProvider implements AuthenticationProvider {
+    private org.thingsboard.server.service.security.auth.RequiredUserPolicyService requiredUserPolicies;
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setRequiredUserPolicies(org.thingsboard.server.service.security.auth.RequiredUserPolicyService service) { this.requiredUserPolicies=service; }
+
 
     private final JwtTokenFactory tokenFactory;
     private final TokenOutdatingService tokenOutdatingService;
@@ -38,6 +42,7 @@ public class JwtAuthenticationProvider implements AuthenticationProvider {
         if (tokenOutdatingService.isOutdated(accessToken, securityUser.getId())) {
             throw new JwtExpiredTokenException("Token is outdated");
         }
+        if (requiredUserPolicies != null) requiredUserPolicies.validate(securityUser);
         return securityUser;
     }
 

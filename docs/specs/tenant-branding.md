@@ -87,7 +87,8 @@ endpoint to tenant administrators is not an appropriate shortcut for branding.
 
 ## Follow-on slices
 
-1. Explicit tenant login routes and validated, minimal public branding lookup.
+1. Explicit tenant login routes and validated, minimal public branding lookup:
+   implemented and locally verified in [slice 2](tenant-login-branding.md).
 2. Verified custom-domain ownership and routing, including reverse-proxy trust.
 3. Tenant email branding with template validation and safe preview delivery.
 

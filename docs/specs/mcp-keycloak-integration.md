@@ -1,0 +1,61 @@
+# Keycloak MCP development integration
+
+2026-10-30. CWTM-111, contributes to CWTM-72; CWTM-109 production gate stays open.
+User authorized dedicated Keycloak administrator/user creation and execution.
+
+## Behavior and conditions of satisfaction
+
+Use an isolated local Keycloak instance/realm, dedicated `mcp-admin` realm
+administrator and `mcp-user` account, and pre-registered public MCP client.
+Corresponding dedicated local Telemetra tenant-admin and restricted customer-user
+accounts are explicit bindings, not email adoption. The user has two assigned
+devices and one hidden device. Keep existing Keycloak/SSO realms, clients and
+accounts unchanged. Save generated credentials only in ignored owner-only files.
+
+Authorization code with exact loopback callback, S256 PKCE and consent required;
+password and client-credentials flows disabled on the MCP client. Real Keycloak
+claims use an explicitly selected Keycloak token profile: RS256, access-token
+header `typ=JWT`, payload `typ=Bearer`, opaque `jti`, `azp` as client ID,
+exact single MCP audience and custom per-client
+grant ID/version user-attribute mappers. This profile is deployment-configured,
+never automatically detected from an unverified header. Default strict at+jwt/
+client_id profile remains unchanged. ID tokens (`typ=ID`) are rejected. User
+attributes backing grants must be administrator-managed, not editable by users.
+
+Use HTTPS Keycloak/MCP loopback listeners and a generated local development CA.
+Node clients trust that exact CA; no global TLS disable. Platform's existing
+HTTP loopback QA backend is reached only through an explicit development HTTPS
+bridge. Do not present this bridge or development certificates as production TLS.
+No external DNS, public port or production rollout.
+
+Trusted JWKS loader uses only configured HTTPS URL, optional exact issuer
+discovery with pinned metadata/JWKS URL equality, no redirects, bounded body/time,
+finite cache and unknown-kid refresh cooldown. Never use token jku/x5u to fetch
+keys. Verify real Keycloak key rotation and old-key removal after cache refresh.
+
+Persist approved grant/native key through existing PostgreSQL/AES-GCM storage.
+Keycloak realm-admin is unrelated to Telemetra authority: current API user/tenant
+and P2 remain decisive. Test both identities, all read tools, hidden-device denial,
+invalid PKCE, wrong issuer/audience/type/client/grant, grant revocation and hostile
+Origin/Host. Record actual browser vs HTTP-form vs SDK evidence accurately.
+
+## Scope and implementation plan
+
+Dedicated fixture setup, public Keycloak client/scopes/mappers, generated local
+credentials/certificates, HTTPS server adapter, bounded trusted JWKS loader,
+explicit Keycloak claim profile, PKCE/callback harness and real-provider checks.
+Retain reusable accounts/realm/grants for user validation; temporary negative-test
+changes are restored. No silent changes to existing SSO or broad TLS bypass.
+
+Conditions: Jira CWTM-111 lists eight numbered acceptance conditions covering
+accounts, PKCE/consent, grant binding, HTTPS/JWKS rotation, scoped reads, denials,
+separate evidence and updated docs. This spec is written before implementation.
+
+Out of scope: public deployment, real customer domains/certificates, Entra/Okta
+certification, KMS/HA/load certification and complete request/compliance audit.
+
+Sources: public [Keycloak admin guide](https://www.keycloak.org/docs/latest/server_admin/index.html),
+[Keycloak Admin REST](https://www.keycloak.org/docs-api/latest/rest-api/index.html),
+[JOSE remote JWKS](https://github.com/panva/jose/blob/main/docs/jwks/remote/functions/createRemoteJWKSet.md),
+official Node 22 HTTPS/crypto APIs and original MCP authorization/storage specs.
+No upstream ThingsBoard 4.4+/PE sources/artifacts used.

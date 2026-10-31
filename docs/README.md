@@ -6,8 +6,16 @@ verified, and what remains open. Update it as work happens, not only at release.
 | Feature | State | Design | Evidence |
 | --- | --- | --- | --- |
 | Tenant branding: authenticated workspace | Implemented and verified in an isolated local instance; not released to production | [Specification](specs/tenant-branding.md) | [Verification](verification/tenant-branding.md) |
-| Tenant-branded login pages | In progress; design recorded before implementation | [Specification](specs/tenant-login-branding.md) | Verification pending |
-| Custom domains and branded emails | Planned; no implementation | Follow-on scope in the branding specifications | None |
+| Tenant-branded login pages | Implemented and locally verified; not released to production | [Specification](specs/tenant-login-branding.md) | [Verification and limits](verification/tenant-login-branding.md) |
+| Enterprise SSO (OIDC) | First slice locally verified with real Keycloak browser login; explicit identity bindings; not production released | [Specification](specs/enterprise-sso.md); decision 024 | [Verification](verification/enterprise-sso.md) |
+| SCIM provisioning | First customer-user subset implemented and locally verified; real-provider connectors pending | [Specification](specs/scim-provisioning.md) | [Verification](verification/scim-provisioning.md) |
+| Custom domains | Deferred at the user's request on 2026-10-27; no implementation | Follow-on scope in the branding specifications; decision 014 | None |
+| Branded emails | Planned; no implementation | Follow-on scope in the branding specifications | None |
+| Read-only operators and device groups (P2 first slice) | Implemented and locally verified; explicit activation and operator workspace; production rollout pending | [Specification](specs/scoped-device-access.md); decision 027 | [Verification](verification/scoped-device-access.md); [endpoint inventory](verification/scoped-endpoint-inventory.md) |
+| Read-only MCP server (A1) | Local tools, approved grants and real Keycloak/HTTPS protocol integration verified; Chrome GUI check and production rollout pending | [Specification](specs/a1-mcp-server.md); [remote design](specs/mcp-remote-authorization.md); [grant storage](specs/mcp-grant-storage.md); [backlog](planning/mcp-backlog.md) | [MCP evidence](verification/mcp-server.md); [Keycloak evidence](verification/mcp-keycloak.md); [test plan](testing/mcp-test-plan.md) |
+
+For hands-on acceptance steps, QA accounts and test commands, use the
+[validation walkthrough](validation.md).
 
 The [decision log](decisions/feature-decisions.md) records accepted choices,
 their reasoning, alternatives and consequences. The [enterprise roadmap](enterprise-roadmap.md)
@@ -32,3 +40,12 @@ Commercial source stays in the separate extension repository. The platform's
 `docs/` remains the central feature and decision record, even when a feature's
 implementation and tests live elsewhere. Follow [the clean-room policy](CLEAN_ROOM.md)
 for overlapping features and update `PROVENANCE.md` when adding core hooks.
+
+Published tenant login pages now display their enabled SSO connection's button
+(2026-10-29, local Keycloak verification). Generic login remains unchanged.
+See [SSO verification](verification/enterprise-sso.md).
+
+SCIM user provisioning first slice is implemented under Enterprise → User
+provisioning. See the [specification](specs/scim-provisioning.md) and
+[local verification](verification/scim-provisioning.md). Real-provider connector
+validation and group/role synchronization remain follow-on work.

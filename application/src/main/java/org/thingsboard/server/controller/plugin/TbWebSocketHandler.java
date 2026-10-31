@@ -29,6 +29,7 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 import org.thingsboard.common.util.JacksonUtil;
 import org.thingsboard.server.cache.limits.RateLimitService;
 import org.thingsboard.server.common.data.TenantProfile;
+import org.thingsboard.server.common.data.exception.TenantProfileNotFoundException;
 import org.thingsboard.server.common.data.exception.ThingsboardErrorCode;
 import org.thingsboard.server.common.data.id.CustomerId;
 import org.thingsboard.server.common.data.id.TenantId;
@@ -480,7 +481,17 @@ public class TbWebSocketHandler extends TextWebSocketHandler implements WebSocke
             SessionMetaData sessionMd = internalSessionMap.get(internalId);
             if (sessionMd != null) {
                 TenantId tenantId = sessionRef.getSecurityCtx().getTenantId();
-                if (!rateLimitService.checkRateLimit(LimitedApi.WS_UPDATES_PER_SESSION, tenantId, (Object) sessionRef.getSessionId())) {
+                boolean updateAllowed;
+                try {
+                    updateAllowed = rateLimitService.checkRateLimit(LimitedApi.WS_UPDATES_PER_SESSION, tenantId,
+                            (Object) sessionRef.getSessionId());
+                } catch (TenantProfileNotFoundException e) {
+                    // A deleted tenant cannot receive replies, including permission-denied replies.
+                    // Close instead of leaving the client waiting on an abandoned session.
+                    close(sessionRef, CloseStatus.POLICY_VIOLATION.withReason("Tenant is unavailable."));
+                    return;
+                }
+                if (!updateAllowed) {
                     if (blacklistedSessions.putIfAbsent(externalId, sessionRef) == null) {
                         log.info("{} Failed to process session update. Max session updates limit reached", sessionRef);
                         sessionMd.sendMsg("{\"subscriptionId\":" + subscriptionId + ", \"errorCode\":" + ThingsboardErrorCode.TOO_MANY_UPDATES.getErrorCode() + ", \"errorMsg\":\"Too many updates!\"}");

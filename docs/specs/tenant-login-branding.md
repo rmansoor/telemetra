@@ -1,6 +1,8 @@
 # P1, slice 2: Tenant-branded login pages
 
-Status: design recorded; implementation in progress. Not released.
+Status: implemented and locally verified; not released to production.
+See [verification](../verification/tenant-login-branding.md) for observed checks
+and coverage limits.
 
 ## Source and provenance
 
@@ -8,7 +10,7 @@ Based on the owner-supplied Telemetra Enterprise Priorities (2026-10-23), P1
 per-tenant login branding, the verified first-slice implementation, and local
 Apache-baseline authentication/routing interfaces. This is an original design.
 No upstream 4.4+ or PE source or artifacts were consulted. No external product
-behavior was researched. Decisions: [010–012](../decisions/feature-decisions.md).
+behavior was researched. Decisions: [010–013](../decisions/feature-decisions.md).
 
 ## User outcome and scope
 

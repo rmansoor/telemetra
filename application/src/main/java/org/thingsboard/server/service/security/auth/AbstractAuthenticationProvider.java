@@ -27,6 +27,10 @@ import java.util.UUID;
 @Slf4j
 @RequiredArgsConstructor
 public abstract class AbstractAuthenticationProvider implements AuthenticationProvider {
+    private org.thingsboard.server.service.security.auth.RequiredUserPolicyService requiredUserPolicies;
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setRequiredUserPolicies(org.thingsboard.server.service.security.auth.RequiredUserPolicyService service) { this.requiredUserPolicies=service; }
+
 
     private final CustomerService customerService;
     private final UserAuthDetailsCache userAuthDetailsCache;
@@ -76,7 +80,9 @@ public abstract class AbstractAuthenticationProvider implements AuthenticationPr
         }
 
         UserPrincipal userPrincipal = new UserPrincipal(UserPrincipal.Type.USER_NAME, user.getEmail());
-        return new SecurityUser(user, true, userPrincipal);
+        var securityUser = new SecurityUser(user, true, userPrincipal);
+        if (requiredUserPolicies != null) requiredUserPolicies.validate(securityUser);
+        return securityUser;
     }
 
 }

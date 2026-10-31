@@ -512,7 +512,12 @@ public class DeviceController extends BaseController {
         } else {
             devices = deviceService.findDevicesByTenantIdCustomerIdAndIdsAsync(tenantId, customerId, deviceIds);
         }
-        return checkNotNull(devices.get());
+        List<Device> result = checkNotNull(devices.get());
+        // Scoped operators must be checked one-by-one; the bulk DAO query only enforces tenant/customer.
+        for (Device device : result) {
+            accessControlService.checkPermission(user, Resource.DEVICE, Operation.READ, device.getId(), device);
+        }
+        return result;
     }
 
     @ApiOperation(value = "Find related devices (findDevicesByQuery)",
