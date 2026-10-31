@@ -157,3 +157,27 @@ system/browser CA trust. Chrome's development-certificate warning requires user
 hand-off; do not label HTTP-form checks browser success. See
 [Keycloak evidence](../verification/mcp-keycloak.md) and
 [spec](../specs/mcp-keycloak-integration.md).
+
+## Codex lifecycle — explicit local run
+
+`telemetra-ext/mcp-server/tools/codex-lifecycle-qa.mjs --run` uses the installed
+Codex app-server client, without a model turn. Prerequisites are the retained
+restricted-user Codex OAuth login, loopback fixture, PostgreSQL grants/keyring,
+private CA and credential-store access. It does not certify the desktop GUI.
+
+| Case | Required observation |
+| --- | --- |
+| MCP-C01 | Retained OAuth session lists exactly two assigned devices |
+| MCP-C02 | Two disposable provider identities and approved grants connect through actual Codex clients |
+| MCP-C03 | Permanent grant revoke denies both an already-connected and a fresh client while its access token is still unexpired |
+| MCP-C04 | Provider logout makes refresh return invalid_grant; an already-issued token remains usable until expiry under the self-contained-token design |
+| MCP-C05 | Real wall-clock expiry rejects both connected and fresh fixed-token clients; no verifier-clock substitution |
+| MCP-C06 | After more than 300 seconds, the retained OAuth client and a fresh Codex client still read the exact two-device scope through managed renewal |
+| MCP-C07 | Native Codex logout prevents a new authenticated connection; restore the retained restricted-user login afterward |
+| MCP-C08 | Disposable grants are revoked, provider users deleted, original grant status/version/credential reference preserved |
+
+Token material stays in subprocess memory/pipes or Codex's normal credential
+storage. Only a safe, ignored `codex-lifecycle-report.json` is written. The test
+waits at least 305 seconds, and login restoration may need browser consent.
+Provider logout, native client logout and grant revocation have different
+effects; do not report any of them as invalidating every copied access token.

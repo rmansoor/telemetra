@@ -54,6 +54,28 @@ separate evidence and updated docs. This spec is written before implementation.
 Out of scope: public deployment, real customer domains/certificates, Entra/Okta
 certification, KMS/HA/load certification and complete request/compliance audit.
 
+## Session lifecycle acceptance (2026-10-31)
+
+Exercise the actual Codex MCP client separately from SDK and GUI evidence. Keep
+the retained restricted-user grant and device assignments unchanged. Disposable
+provider identities may bind separate owner-approved grants to that same
+platform user; revoke those grants and delete the identities after verification.
+
+Observe real wall-clock expiry without advancing a verifier clock. Fixed-token
+clients must fail after expiry and immediately after grant revocation, including
+clients already connected before the change. The retained OAuth client must
+continue reading its two devices after more than the maximum 300-second token
+lifetime, both on its existing connection and a new Codex process. Native client
+logout must prevent a new saved-credential connection; restore the QA user login.
+
+Provider logout must reject refresh, but immediate invalidation of an issued
+self-contained access token is not required by this design. Test and document
+its remaining validity until expiry; grant revocation supplies immediate denial
+at subsequent server authorization checks. Native client logout alone makes no
+promise about bearer copies in other running clients or provider offline sessions.
+Codex's optional offline-access consent remains confined to the explicit local
+client setup; production offline-session policy is a separate deployment decision.
+
 Sources: public [Keycloak admin guide](https://www.keycloak.org/docs/latest/server_admin/index.html),
 [Keycloak Admin REST](https://www.keycloak.org/docs-api/latest/rest-api/index.html),
 [JOSE remote JWKS](https://github.com/panva/jose/blob/main/docs/jwks/remote/functions/createRemoteJWKSet.md),
