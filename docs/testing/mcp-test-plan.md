@@ -181,3 +181,46 @@ storage. Only a safe, ignored `codex-lifecycle-report.json` is written. The test
 waits at least 305 seconds, and login restoration may need browser consent.
 Provider logout, native client logout and grant revocation have different
 effects; do not report any of them as invalidating every copied access token.
+
+## Session resilience qualification (2026-11-01)
+
+CWTM-112 qualifies production renewal policy under CWTM-109. Explicit provider
+protocol runner (not included in the default test suite):
+
+```sh
+ui-ngx/target/node/node telemetra-ext/mcp-server/tools/keycloak-resilience-qa.mjs --run
+```
+
+It creates a uniquely named disposable realm on the retained loopback Keycloak,
+using code/S256/consent, optional offline access and validated private-CA TLS.
+It does not change the retained realm, client, platform assignments or grants.
+Strict rotation is enabled only in that disposable realm; a second phase matches
+the retained pilot rotation/reuse policy in the disposable realm. Fault injection is a
+bounded, ephemeral loopback proxy with no token logging. All realm users,
+credentials and sessions are deleted with the realm in `finally`; the exact
+realm from an interrupted run's report can be recovered on the next run.
+
+| ID | Check | Required evidence |
+| --- | --- | --- |
+| MCP-SR01 | Sequential offline refresh and consumed-token replay | New credential returned; consumed credential denied |
+| MCP-SR02 | Connection failure before provider receives refresh | Zero upstream requests; retry with same credential succeeds |
+| MCP-SR03 | Successful provider rotation, response lost | One upstream success; old credential denied; fresh login recovers |
+| MCP-SR04 | Two simultaneous requests using same refresh token | Record both statuses and winner follow-up; report strict single-winner or seamless-continuation failure explicitly |
+| MCP-SR05 | Serialized refreshes use latest returned credential | Both succeed without replay |
+| MCP-SR06 | Shortened offline maximum | Renewal succeeds before boundary, latest unused credential denied after real elapsed time |
+| MCP-SR07 | Shortened offline idle bound | Issued credential has configured idle lifetime; denied after that bound while configured maximum is much longer |
+| MCP-SR09 | Concurrent refresh under retained non-rotating policy | Both requests and their continuations succeed |
+| MCP-SR10 | Lost success reply under retained non-rotating policy | Same credential remains usable for retry |
+| MCP-SR08 | Cleanup and retained policy | Disposable realm GET returns 404; retained policy snapshot unchanged |
+
+The safe ignored report is `telemetra-ext/target/live/mcp-resilience-report.json`;
+completed reports are also retained under the unique realm name in that folder.
+A concurrent-refresh finding keeps `passed=false` and exit status 1; successful
+expiry/recovery checks do not turn it green. Unexpected failures record their
+stage separately. An HTTP failure is accepted only with the expected provider
+status/error or a demonstrated injected connection failure.
+
+These shortened policies do not establish multi-day uptime or actual Codex
+credential-store concurrency. Actual supported-client fault/race checks and a
+multi-day soak remain explicit CWTM-112/CWTM-109 criteria. Do not change production
+rotation/reuse policy based solely on this protocol runner.

@@ -1,6 +1,6 @@
 # Ask questions about your devices with Telemetra MCP
 
-Updated: 2026-10-31. This guide covers the read-only pilot. Local connections and
+Updated: 2026-11-01. This guide covers the read-only pilot. Local connections and
 the dedicated Keycloak HTTPS pilot have been verified with Codex CLI 0.164.0.
 Public production rollout and desktop-app certification are still pending.
 
@@ -138,6 +138,12 @@ token can remain valid until expiry unless the grant is also revoked. Native
 client logout removes saved credentials and does not invalidate copies held by
 other clients. Offline provider sessions have their own cleanup policy.
 
+When renewing credentials, clients must save the newest refresh token and avoid
+using one refresh token concurrently. With strict provider rotation, an old-token
+retry can invalidate the client session, and a lost successful reply can leave
+the client needing fresh login. These cases were exercised at the Keycloak
+protocol layer; actual desktop/client concurrency qualification is still open.
+
 ## Troubleshooting
 
 | Symptom | What to do |
@@ -145,6 +151,7 @@ other clients. Offline provider sessions have their own cleanup policy.
 | Telemetra tools absent | Check `/mcp`, the configured server, running services and launch environment. The local CA launcher must start the CLI process being used. |
 | `AUTHENTICATION_REQUIRED` or login fails | Sign in again; for stdio replace the private credential and reconnect. Ask your administrator to inspect grant expiry/revocation. |
 | Refresh fails with `invalid_scope` | Administrator must enable optional `offline_access` for the registered pilot client; then obtain fresh consent using the full login command above. |
+| Repeated refresh errors after a connection drop or overlapping client sessions | Close extra sessions and sign in again. Ask support to check the provider rotation policy. A successful rotation whose reply was lost can require fresh login. |
 | `ACCESS_DENIED` | Ask the administrator to check the approved grant, read scopes and current platform account. |
 | `DEVICE_UNAVAILABLE` | List accessible devices again and use a returned ID. Assignment changes apply to subsequent calls. |
 | Empty device list | Your current account may have no assigned devices. Reconnecting does not add permissions. |
