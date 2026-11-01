@@ -141,8 +141,12 @@ other clients. Offline provider sessions have their own cleanup policy.
 When renewing credentials, clients must save the newest refresh token and avoid
 using one refresh token concurrently. With strict provider rotation, an old-token
 retry can invalidate the client session, and a lost successful reply can leave
-the client needing fresh login. These cases were exercised at the Keycloak
-protocol layer; actual desktop/client concurrency qualification is still open.
+the client needing fresh login. Actual Codex CLI 0.164.0 processes sharing a file-based credential store were
+observed renewing serially, with scoped reads continuing under both the pilot
+and strict rotation policies. Under the pilot policy, the same process recovered
+after injected request loss or a lost reply. Under strict rotation, losing a
+successful reply required a fresh OAuth login; restarting alone did not recover.
+Desktop, OS-keyring storage and multi-day behavior still need separate checks.
 
 ## Troubleshooting
 

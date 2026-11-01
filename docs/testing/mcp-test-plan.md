@@ -224,3 +224,44 @@ These shortened policies do not establish multi-day uptime or actual Codex
 credential-store concurrency. Actual supported-client fault/race checks and a
 multi-day soak remain explicit CWTM-112/CWTM-109 criteria. Do not change production
 rotation/reuse policy based solely on this protocol runner.
+
+## Actual Codex renewal and fault qualification
+
+Explicit runner, with the retained local backend, HTTPS API bridge, PostgreSQL,
+Keycloak and private fixtures available:
+
+```sh
+ui-ngx/target/node/node telemetra-ext/mcp-server/tools/codex-resilience-qa.mjs --run
+```
+
+Uses installed Codex CLI 0.164.0 app-server experimental methods, checked against
+its generated JSON schema. Each run creates a separate realm, public S256/consent
+client and owner-approved grant bound to the existing restricted platform user.
+An isolated owner-only `CODEX_HOME` contains only the QA MCP entry and file-based
+OAuth credentials. A CA-validating HTTP-form helper follows the authorization URL
+returned by Codex; Codex owns state/PKCE, code exchange, credential persistence
+and renewal. No model turn or desktop UI is involved.
+
+A TLS-validating loopback gateway on 19447 serves the actual MCP handler and
+proxies only the disposable realm's provider endpoints. The exact callback is
+19448. Refresh receipts retain statuses, counters and in-memory ordinal token
+identifiers, never token values/hashes, passwords, cookies or telemetry.
+
+| ID | Actual client case | Required observation |
+| --- | --- | --- |
+| MCP-CR01 | Native OAuth login | Codex completion event succeeds; subsequent process loads isolated saved credentials |
+| MCP-CR02 | Scoped baseline | Real MCP read returns exactly two permitted devices |
+| MCP-CR03 | Concurrent processes sharing file credentials | Both processes actually renew and read scoped data; observe provider overlap and credential ordinals |
+| MCP-CR04 | Request lost before token endpoint | Gateway proves zero forwarding; test same-process and fresh-process recovery after fault removal |
+| MCP-CR05 | Success reply lost after token endpoint | Gateway proves provider success; test saved-credential recovery under pilot policy |
+| MCP-CR06 | Shared-file processes with strict rotation | Both renew/read; observe whether actual refreshes serialize |
+| MCP-CR07 | Strict rotation loses successful reply | Record whether same/fresh process can recover without login; native fresh OAuth login must restore scoped reads |
+| MCP-CR08 | Scope after recovery | All four permitted tools succeed and hidden-device details/latest/history each return DEVICE_UNAVAILABLE |
+
+Every run must stop its Codex processes, revoke its disposable grant, delete the
+realm, remove isolated credential files and preserve the retained grant binding.
+Safe report: `telemetra-ext/target/live/codex-resilience-report.json`. An abnormal
+termination can require manual cleanup using the uniquely named realm/grant/home
+in that report. Never treat an incomplete run or missing cleanup as a pass.
+This qualifies CLI 0.164.0 with a file store; desktop, OS-keyring behavior,
+other client versions and multi-day/offline-session soak are separate criteria.
