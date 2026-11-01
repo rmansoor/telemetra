@@ -29,9 +29,15 @@ administrator to restore audit storage. Reconnecting does not bypass this rule.
 
 ## Availability and limits
 
-There is no end-user audit screen or self-service search/export in this first
-slice. Tenant-scoped support lookup and configurable retention are tracked in
-CWTM-114. No customer retention duration or compliance certification is promised.
+There is no end-user audit screen or self-service export. An authenticated
+tenant administrator can use the locally verified [support lookup workflow](../testing/mcp-audit-operations.md)
+to find attributable records within their tenant. Other tenants and unattributed
+records are excluded. This operator feature is awaiting review/production rollout.
+
+Retention has no default duration. Administrators need an approved policy and
+separate maintenance credentials, then preview and explicitly confirm each
+bounded deletion batch. A deletion cannot remove data from all backups by itself.
+No customer retention duration or compliance certification is promised.
 A dispatch record means an HTTP response was selected; it does not prove your
 client received it. Some requests rejected by SDK validation have request records
 without an executed-tool record.

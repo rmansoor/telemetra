@@ -300,3 +300,23 @@ Evidence: [local audit checks](../verification/mcp-durable-audit.md).
   injected DB write failure/no data, anonymous denials and complete cleanup.
 - Retention, tenant-scoped query and production database-role certification remain
   CWTM-114/CWTM-116; do not treat this local slice as the CWTM-109 release gate.
+
+## Tenant audit lookup and retention — CWTM-114
+
+[Operator workflow](mcp-audit-operations.md),
+[design](../specs/mcp-audit-operations.md),
+[evidence](../verification/mcp-audit-operations.md).
+
+| ID | Check | Required outcome |
+| --- | --- | --- |
+| MCP-AO01 | Fresh native actor and role | Tenant derived per call; unsupported/invalid identities deny |
+| MCP-AO02 | Filters/window/pagination | Strict allowlist, <=31-day window, <=100 rows, stable time/UUID cursor bound to tenant/filters |
+| MCP-AO03 | Foreign scope/cursor/request ID | Reject selected scope/cursor mismatch; foreign IDs return no tenant data |
+| MCP-AO04 | Disabled policy/preview | No chosen default; explicit enablement, non-destructive count/cutoff and actor-bound plan |
+| MCP-AO05 | Expiry, replay, actor, policy change | Generic invalid preview; no event deletion |
+| MCP-AO06 | Confirmed bounded purge | <=1000 old own-tenant rows; boundary/newer/foreign/unattributed rows survive |
+| MCP-AO07 | Concurrent/failed commit | One winner per plan; receipt failure rolls back event deletion/plan use |
+| MCP-AO08 | Real DB roles/cleanup | Lookup cannot delete; minimal maintenance can commit without event UPDATE; QA schema/roles removed |
+
+Explicit runner: `ui-ngx/target/node/node telemetra-ext/mcp-server/tools/audit-operations-qa.mjs --run`.
+Never point QA at retained tables or infer production compliance/retention policy.

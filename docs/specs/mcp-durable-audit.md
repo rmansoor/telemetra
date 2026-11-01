@@ -49,8 +49,9 @@ strict redaction, pre-processing and completion audit failure, safe errors and
 cleanup with both SDK tests and an independent real PostgreSQL schema. Ensure
 existing 33 regressions pass and the live soak remains healthy.
 
-CWTM-114 owns authenticated tenant-scoped lookup, bounded filters/pagination,
-configurable retention/purge and support workflows. No arbitrary retention period,
+CWTM-114 now implements locally verified authenticated tenant-scoped lookup,
+bounded filters/pagination and explicit preview/confirmed retention. See
+[audit operations](mcp-audit-operations.md) and its pending review. No arbitrary retention period,
 tenant-visible audit UI, compliance certification, tamper-proof administrator
 storage, SIEM integration or production role hardening is implied by CWTM-113.
 
