@@ -284,3 +284,19 @@ across a one-hour online SSO maximum. No fresh OAuth login occurs on resume.
 | MCP-SO07 | Short smoke mode | Exercise workflow and cleanup; never report multi-day passed |
 
 Desktop/keyring and long idle expiry remain separate from active CLI renewal.
+
+## Durable audit acceptance — CWTM-113
+
+Design: [audit boundary](../specs/mcp-durable-audit.md).
+Evidence: [local audit checks](../verification/mcp-durable-audit.md).
+
+- Unit/SDK: strict allowlist and trusted identity; concurrent request isolation;
+  bounded write concurrency; await audit before data; safe receipt/completion/
+  dispatch failure; cancellation of withheld responses; default behavior.
+- Real explicit runner:
+  `ui-ngx/target/node/node telemetra-ext/mcp-server/tools/audit-qa.mjs --run`.
+  Only a random audit schema and a new protocol session are temporary. Verify
+  idempotent migration, persisted rows/correlation/redaction, immutable update,
+  injected DB write failure/no data, anonymous denials and complete cleanup.
+- Retention, tenant-scoped query and production database-role certification remain
+  CWTM-114/CWTM-116; do not treat this local slice as the CWTM-109 release gate.

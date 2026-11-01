@@ -171,6 +171,8 @@ code and correlation ID when available. Share device IDs only through an
 approved support channel. Never include passwords, API keys, token files or
 unredacted debug logs.
 
+For explicitly enabled remote deployments, see [audit information and support](mcp-audit.md).
+
 Administrator references: [grant workflow](../specs/mcp-grant-storage.md),
 [Keycloak setup](../specs/mcp-keycloak-integration.md),
 [verified behavior and remaining checks](../verification/mcp-keycloak.md).
