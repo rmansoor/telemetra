@@ -265,3 +265,22 @@ termination can require manual cleanup using the uniquely named realm/grant/home
 in that report. Never treat an incomplete run or missing cleanup as a pass.
 This qualifies CLI 0.164.0 with a file store; desktop, OS-keyring behavior,
 other client versions and multi-day/offline-session soak are separate criteria.
+
+## Multi-day session soak
+
+See [operator commands and acceptance](mcp-soak.md). Default target: 72 continuous
+observed hours; five-minute scoped checkpoints; 15-second heartbeat. The full
+soak keeps the pilot access-token lifetime and tests an active offline session
+across a one-hour online SSO maximum. No fresh OAuth login occurs on resume.
+
+| ID | Case | Required evidence |
+| --- | --- | --- |
+| MCP-SO01 | Periodic persistent-client and fresh-process checks | Four permitted tools, exact two-device scope, three hidden denials and fresh-process list |
+| MCP-SO02 | Full target duration | At least 72 continuous observed hours, actual managed refreshes, no clock advancement |
+| MCP-SO03 | Journal/summary durability | Flushed JSONL and atomic summary survive restart; incomplete final line repaired without discarding valid records |
+| MCP-SO04 | Pause/resume | Same isolated OAuth credential directory reused without fresh login; new continuous segment starts at zero |
+| MCP-SO05 | Missing checkpoints, clock changes or failed calls | No unobserved time credited; reset or interrupt with pending result |
+| MCP-SO06 | Completion/stop | Realm absent, grant revoked/ciphertext reference removed, isolated credentials deleted, retained grant unchanged |
+| MCP-SO07 | Short smoke mode | Exercise workflow and cleanup; never report multi-day passed |
+
+Desktop/keyring and long idle expiry remain separate from active CLI renewal.

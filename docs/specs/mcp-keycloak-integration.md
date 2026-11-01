@@ -81,3 +81,23 @@ Sources: public [Keycloak admin guide](https://www.keycloak.org/docs/latest/serv
 [JOSE remote JWKS](https://github.com/panva/jose/blob/main/docs/jwks/remote/functions/createRemoteJWKSet.md),
 official Node 22 HTTPS/crypto APIs and original MCP authorization/storage specs.
 No upstream ThingsBoard 4.4+/PE sources/artifacts used.
+
+## Multi-day Codex soak acceptance (2026-11-01)
+
+Run an explicit 72-hour actual Codex CLI/file-store soak with five-minute checks.
+Use a disposable issuer/client/grant and isolated credentials; preserve the saved
+pilot login and assignments. Keep one client alive and also test a fresh process
+with the same stored OAuth state. Each checkpoint verifies four permitted tools,
+exact two-device scope and three hidden-device denials. No model turns or
+telemetry writes are needed. Access tokens retain the pilot's normal lifetime;
+there is no verifier/provider clock advancement or automatic fresh OAuth login.
+
+Persist a secret-free atomic report and flushed JSONL checkpoints outside Git.
+Use a detached local worker, bounded calls and explicit status/pause/resume/stop
+commands. Resume reuses saved OAuth state without persisting a login password.
+A restart, failed check, clock jump or missed observation resets continuous
+qualification; downtime cannot earn a pass. Heartbeat and stale-worker detection
+must distinguish ongoing work from an interrupted run. Stop/completion revokes
+the disposable grant, deletes its realm and removes isolated credentials. Pause
+retains those bounded fixtures for resume. Smoke runs cannot certify multi-day
+qualification. Keep Jira pending until actual duration and cleanup pass.

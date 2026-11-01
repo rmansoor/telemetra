@@ -146,7 +146,9 @@ observed renewing serially, with scoped reads continuing under both the pilot
 and strict rotation policies. Under the pilot policy, the same process recovered
 after injected request loss or a lost reply. Under strict rotation, losing a
 successful reply required a fresh OAuth login; restarting alone did not recover.
-Desktop, OS-keyring storage and multi-day behavior still need separate checks.
+Desktop and OS-keyring storage still need separate checks. A 72-hour CLI session
+soak is being tracked separately; it remains pending until its real duration
+and cleanup pass. Administrators can use the [soak status guide](../testing/mcp-soak.md).
 
 ## Troubleshooting
 
