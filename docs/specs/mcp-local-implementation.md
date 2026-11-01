@@ -16,10 +16,14 @@ Existing inherited license and notice requirements remain in place. Pricing
 and feature entitlements are not determined by repository privacy.
 
 This service uses platform REST APIs and existing authorization checks. Local
-stdio and Keycloak/HTTPS integration have recorded verification; browser and
-actual AI-client checks and production operations remain pending. Later stages
+stdio and Keycloak/HTTPS integration have recorded verification; user-reported
+browser completion with callback evidence, actual Codex CLI reads and
+bounded session lifecycle checks are verified. Desktop certification, multi-day
+session expiry and production operations remain pending. Later stages
 below preserve incremental planning; current completion evidence is in the
 [Keycloak verification record](../verification/mcp-keycloak.md).
+
+End-user instructions: [MCP user guide](../user-guide/mcp.md).
 
 ## Purpose and user outcomes
 
@@ -188,15 +192,17 @@ or changed automatically. Unknown clients need an explicit compatibility check.
 
 ## Not in this increment
 
-Remote `/api/mcp`, OAuth authorization-server/resource metadata, public bridge,
+Public production `/api/mcp` rollout, production OAuth infrastructure, public bridge,
 agent-key issuance/admin UI, delegated impersonation, shared cross-user sessions,
 SCIM/SSO changes, writes/RPC/claims/credential reads, asset/dashboard/alarm queries,
 OpenAPI-generated arbitrary tools, arbitrary SQL/HTTP/shell, change proposals or
 change-plan application, LLM hosting or autonomous actions, device subscriptions,
 large exports/aggregates/analytics, group/role administration, cluster guarantees,
 production air-gap certification and production rollout. Existing CWTM-75/76
-remain future scope. An embedded HTTP endpoint cannot ship until its auth spike
-and its own transport/security tests pass.
+remain future scope. The separate loopback HTTPS remote pilot implements OAuth
+resource metadata and
+real Keycloak authorization; see the linked integration and verification records.
+Production release remains gated by CWTM-109.
 
 ## Sources and provenance
 

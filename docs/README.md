@@ -14,6 +14,9 @@ verified, and what remains open. Update it as work happens, not only at release.
 | Read-only operators and device groups (P2 first slice) | Implemented and locally verified; explicit activation and operator workspace; production rollout pending | [Specification](specs/scoped-device-access.md); decision 027 | [Verification](verification/scoped-device-access.md); [endpoint inventory](verification/scoped-endpoint-inventory.md) |
 | Read-only MCP server (A1) | Local tools, approved grants, real Keycloak/HTTPS, user-reported browser completion and actual Codex administrator/restricted-user reads verified; bounded session lifecycle verified; production rollout pending | [Current Node specification](specs/mcp-local-implementation.md); [historical A1 plan](specs/a1-mcp-server.md); [remote design](specs/mcp-remote-authorization.md); [grant storage](specs/mcp-grant-storage.md); [backlog](planning/mcp-backlog.md) | [MCP evidence](verification/mcp-server.md); [Keycloak evidence](verification/mcp-keycloak.md); [test plan](testing/mcp-test-plan.md) |
 
+For end-user connection steps, example questions, limits and troubleshooting, use the
+[MCP user guide](user-guide/mcp.md).
+
 For hands-on acceptance steps, QA accounts and test commands, use the
 [validation walkthrough](validation.md).
 
@@ -32,7 +35,11 @@ provides the wider context; [extension integration](extensions.md) lists core ho
 4. Record observed checks, environment, failures, fixes and limitations in
    `verification/<feature>.md`. Distinguish unit, simulated-runtime, real-API
    and actual-browser evidence. Do not treat compilation as end-to-end proof.
-5. Keep passwords, tokens and local databases out of tracked documentation.
+5. Maintain end-user documentation as each feature is completed: prerequisites,
+   access and setup, everyday tasks, examples, limits, troubleshooting and support.
+   Link the guide from this index and the feature specification, and update it
+   whenever user-visible behavior changes. Current guide: [MCP](user-guide/mcp.md).
+6. Keep passwords, tokens and local databases out of tracked documentation.
    Link to ignored local artifacts where appropriate and state that those
    artifacts are not available in a fresh checkout.
 
