@@ -185,3 +185,12 @@ does not mean a public endpoint is available. If the server is unavailable, retr
 later and send support the time, client version and safe correlation ID. Only an
 administrator can restore dependency readiness; reconnecting cannot add access.
 Administrator install and upgrade steps: [HTTPS runtime guide](../testing/mcp-production.md).
+
+## Credential maintenance and recovery
+
+An administrator can rotate storage encryption keys while preserving your existing
+approved permissions. Rotation does not grant access to additional devices.
+Replacing your native platform API key changes the grant version; follow the
+administrator’s sign-in instructions if your existing token stops working. During
+backup recovery the service may remain unavailable until permission and revocation
+checks finish. Never send a native key or encryption key to support or an AI client.

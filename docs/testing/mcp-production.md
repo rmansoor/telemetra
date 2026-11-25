@@ -13,8 +13,8 @@ Copy `telemetra-ext/mcp-server/deploy/config.example.json` to a private director
 outside the checkout. Replace every placeholder: exact HTTPS resource ending in
 `/api/mcp`, issuer, same-origin JWKS, registered client IDs, platform origin,
 explicit token profile, grant/audit database identities and encrypted-grant keyring.
-Each key is base64 encoding of 32 random bytes; preserve old decrypt keys during
-rotation. Use a certificate chain whose leaf SAN matches the resource hostname and
+Set grants.keyringFile to a separate private keyring JSON file. Each key is
+base64 encoding of 32 random bytes; preserve old decrypt keys during rotation. Use a certificate chain whose leaf SAN matches the resource hostname and
 a matching private key. Database certificates must match their configured hostname.
 Database URLs cannot contain query parameters; SSL verification is mandatory.
 
@@ -50,9 +50,9 @@ docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges:true
 ```
 
 Use migration credentials only for this operation. Runtime grant access and audit
-INSERT credentials must be separate from schema administration. Production role,
-backup and key-rotation qualification is CWTM-116; the QA owner account is not a
-production role template. Do not point fixture QA at retained databases.
+INSERT credentials must be separate from schema administration. Apply the reviewed production role policy after migrations and provision separate
+logins as described in the [storage security runbook](mcp-storage-security.md).
+The QA owner account is not a production role template. Do not point fixture QA at retained databases.
 
 ## Start and route
 

@@ -332,3 +332,15 @@ Never point QA at retained tables or infer production compliance/retention polic
 | MCP-PR05 | Separate migration/serving images and SIGTERM | Explicit migration; restricted container; clean bounded exit |
 
 Evidence: [production verification](../verification/mcp-production.md).
+
+## Production storage security (CWTM-116)
+
+| ID | Check | Expected |
+| --- | --- | --- |
+| MCP-SS01 | Separate SCRAM/TLS logins and reset table/column ACLs | Positive operations work; cross-role mutation/read/migration denied |
+| MCP-SS02 | Master rewrap, corruption and rollback | Same binding/version/ref/scopes; whole failed batch rolls back |
+| MCP-SS03 | New-key-only runtime restart and native-key replacement | Existing token works after master rewrap; native replacement increments version |
+| MCP-SS04 | Custom backup archive and independent authenticated encryption | Wrong key/corruption produces no plaintext output |
+| MCP-SS05 | Fresh restore and truncated archive | Transaction rollback; exact encrypted binding/immutable receipts; old-key escrow required |
+
+Evidence: [storage security](../verification/mcp-storage-security.md).

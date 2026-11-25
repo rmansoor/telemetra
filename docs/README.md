@@ -62,3 +62,8 @@ MCP HTTPS deployment packaging: [specification](specs/mcp-production-runtime.md)
 [operator install/upgrade guide](testing/mcp-production.md),
 [private verification](verification/mcp-production.md). CWTM-115 is In Review;
 public release remains gated by CWTM-109.
+
+MCP production storage security: [spec](specs/mcp-storage-security.md),
+[secret/role/rotation/recovery runbook](testing/mcp-storage-security.md),
+[private evidence](verification/mcp-storage-security.md). CWTM-116 implementation
+is In Review; environment-specific production approval remains open.
