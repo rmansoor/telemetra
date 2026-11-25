@@ -320,3 +320,15 @@ Evidence: [local audit checks](../verification/mcp-durable-audit.md).
 
 Explicit runner: `ui-ngx/target/node/node telemetra-ext/mcp-server/tools/audit-operations-qa.mjs --run`.
 Never point QA at retained tables or infer production compliance/retention policy.
+
+## Production HTTPS packaging (CWTM-115)
+
+| ID | Check | Expected |
+| --- | --- | --- |
+| MCP-PR01 | Default-off, strict config and TLS certificate checks | Invalid/unsafe settings never bind |
+| MCP-PR02 | Actual HTTPS Host/Origin/proxy and route abuse | Reject before dispatch |
+| MCP-PR03 | Audit/backend outage and recovery | Data gated, readiness unavailable, liveness separate |
+| MCP-PR04 | TLS database and scoped SDK audit | Verified identity; no hidden data; audit failure suppresses output |
+| MCP-PR05 | Separate migration/serving images and SIGTERM | Explicit migration; restricted container; clean bounded exit |
+
+Evidence: [production verification](../verification/mcp-production.md).

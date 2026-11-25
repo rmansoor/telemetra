@@ -176,3 +176,12 @@ For explicitly enabled remote deployments, see [audit information and support](m
 Administrator references: [grant workflow](../specs/mcp-grant-storage.md),
 [Keycloak setup](../specs/mcp-keycloak-integration.md),
 [verified behavior and remaining checks](../verification/mcp-keycloak.md).
+
+## Hosted connection availability
+
+Use only the HTTPS MCP URL supplied by your administrator and the registered
+client login flow above. Deployment packaging has passed private checks; this
+does not mean a public endpoint is available. If the server is unavailable, retry
+later and send support the time, client version and safe correlation ID. Only an
+administrator can restore dependency readiness; reconnecting cannot add access.
+Administrator install and upgrade steps: [HTTPS runtime guide](../testing/mcp-production.md).

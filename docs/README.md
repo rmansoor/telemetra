@@ -57,3 +57,8 @@ SCIM user provisioning first slice is implemented under Enterprise → User
 provisioning. See the [specification](specs/scim-provisioning.md) and
 [local verification](verification/scim-provisioning.md). Real-provider connector
 validation and group/role synchronization remain follow-on work.
+
+MCP HTTPS deployment packaging: [specification](specs/mcp-production-runtime.md),
+[operator install/upgrade guide](testing/mcp-production.md),
+[private verification](verification/mcp-production.md). CWTM-115 is In Review;
+public release remains gated by CWTM-109.
