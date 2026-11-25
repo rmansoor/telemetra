@@ -67,3 +67,7 @@ MCP production storage security: [spec](specs/mcp-storage-security.md),
 [secret/role/rotation/recovery runbook](testing/mcp-storage-security.md),
 [private evidence](verification/mcp-storage-security.md). CWTM-116 implementation
 is In Review; environment-specific production approval remains open.
+
+MCP desktop/keyring qualification: [spec](specs/mcp-desktop-keyring.md),
+[owner checklist](testing/mcp-desktop-keyring.md), [matrix and evidence](verification/mcp-desktop-keyring.md).
+CWTM-117 is In Progress: CLI/macOS keyring checkpoints pass; desktop GUI remains pending.

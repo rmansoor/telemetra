@@ -146,7 +146,8 @@ observed renewing serially, with scoped reads continuing under both the pilot
 and strict rotation policies. Under the pilot policy, the same process recovered
 after injected request loss or a lost reply. Under strict rotation, losing a
 successful reply required a fresh OAuth login; restarting alone did not recover.
-Desktop and OS-keyring storage still need separate checks. A 72-hour CLI session
+The CLI macOS keyring flow has since passed separate controlled-fixture checks;
+desktop GUI and other OS stores still need qualification. A 72-hour CLI session
 soak is being tracked separately; it remains pending until its real duration
 and cleanup pass. Administrators can use the [soak status guide](../testing/mcp-soak.md).
 
@@ -194,3 +195,21 @@ Replacing your native platform API key changes the grant version; follow the
 administrator’s sign-in instructions if your existing token stops working. During
 backup recovery the service may remain unavailable until permission and revocation
 checks finish. Never send a native key or encryption key to support or an AI client.
+
+## Desktop and keyring compatibility
+
+Codex CLI 0.164.0 on macOS 26.5 passed an isolated OS-keyring exercise with
+synthetic data: login, saved-session reuse, renewal, concurrent processes and
+recovery after a dropped refresh request. This is complementary CLI evidence.
+Desktop GUI support remains unverified; use the [owner checklist](../testing/mcp-desktop-keyring.md)
+before relying on a particular desktop build. Record the app's version separately
+from the CLI version.
+
+For an approved CLI profile, `mcp_oauth_credentials_store = "keyring"` selects
+the explicit keyring policy; `auto` is not evidence that keyring storage was used.
+If secure storage fails, ask the administrator to check OS permissions and the
+client launch context. Do not disable TLS or change storage policy merely to hide
+a failure. A running desktop app may use a different trust/launch environment
+from the CLI. After a lost successful refresh reply under strict rotation, fresh
+OAuth sign-in may still be needed; the new pre-delivery loss check does not change
+that recovery rule. Never share credential-store files or Keychain contents.

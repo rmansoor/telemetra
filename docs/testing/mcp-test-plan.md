@@ -344,3 +344,10 @@ Evidence: [production verification](../verification/mcp-production.md).
 | MCP-SS05 | Fresh restore and truncated archive | Transaction rollback; exact encrypted binding/immutable receipts; old-key escrow required |
 
 Evidence: [storage security](../verification/mcp-storage-security.md).
+
+## Desktop and keyring (CWTM-117)
+
+DK01–DK10: exact build/store/trust, GUI login, four tools/restricted scope, hidden
+denials, renewal, restart, concurrency, request-loss and lost-reply recovery, logout.
+[Owner checklist](mcp-desktop-keyring.md) defines evidence labels. Five actual
+CLI/keyring controlled-fixture checks pass; GUI cases remain pending.
