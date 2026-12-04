@@ -10,6 +10,12 @@ updates:
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      maven-minor-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
     open-pull-requests-limit: 10
     ignore:
       # Major upgrades are planned work, not automatic bumps.
@@ -20,6 +26,12 @@ updates:
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
     open-pull-requests-limit: 10
     ignore:
       - dependency-name: "*"
@@ -29,8 +41,18 @@ updates:
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      docker:
+        applies-to: version-updates
+        patterns: [ "*" ]
   - package-ecosystem: github-actions
     directory: /
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      github-actions:
+        applies-to: version-updates
+        patterns: [ "*" ]
