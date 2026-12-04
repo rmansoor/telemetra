@@ -31,6 +31,7 @@ import org.thingsboard.server.common.data.query.EntityData;
 import org.thingsboard.server.common.data.query.EntityDataPageLink;
 import org.thingsboard.server.common.data.query.EntityDataQuery;
 import org.thingsboard.server.common.data.query.EntityFilter;
+import org.thingsboard.server.common.data.security.Authority;
 import org.thingsboard.server.common.msg.edqs.EdqsService;
 import org.thingsboard.server.config.annotations.ApiOperation;
 import org.thingsboard.server.queue.util.TbCoreComponent;
@@ -228,6 +229,11 @@ public class EntityQueryController extends BaseController {
      * listing and direct device read APIs instead of these broad queries.
      */
     private void checkUnscopedQueryAccess() throws ThingsboardException {
+        // System administrators have no device permissions in this edition and are never
+        // scoped operators; their entity queries cover tenants, profiles and users.
+        if (getCurrentUser().getAuthority() == Authority.SYS_ADMIN) {
+            return;
+        }
         accessControlService.checkPermission(getCurrentUser(), Resource.DEVICE, Operation.READ);
     }
 
