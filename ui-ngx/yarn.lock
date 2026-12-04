@@ -238,7 +238,7 @@
     "@angular-devkit/architect" "0.2003.34"
     rxjs "7.8.2"
 
-"@angular-devkit/core@20.3.34", "@angular-devkit/core@>= 20.0.0 < 21.0.0", "@angular-devkit/core@^20.0.0":
+"@angular-devkit/core@20.3.34":
   version "20.3.34"
   resolved "https://registry.yarnpkg.com/@angular-devkit/core/-/core-20.3.34.tgz#10beedd0c5af94f3115a16f1244acf004c741b0a"
   integrity sha512-vcDaXzF3E+gGD62gdPa0AZlEertqB3raufEjT5Y0bl9MO4t2CCanEbbIfIyPtpLp22SJOyOErx/39weeEbfmjQ==
@@ -250,12 +250,35 @@
     rxjs "7.8.2"
     source-map "0.7.6"
 
-"@angular-devkit/schematics@20.3.34", "@angular-devkit/schematics@>= 20.0.0 < 21.0.0":
+"@angular-devkit/core@20.3.43", "@angular-devkit/core@>= 20.0.0 < 21.0.0", "@angular-devkit/core@^20.0.0":
+  version "20.3.43"
+  resolved "https://registry.yarnpkg.com/@angular-devkit/core/-/core-20.3.43.tgz#bab7b63c117138c844c9a446458aef40662ac8f7"
+  integrity sha512-re1wGoel16+2KXwjFGwFIo+ujfNlk59qKLDPpgMXu8WloJahkOvSPCNu+joXfFKM3AjPeK4tBJhogJI+PWNwYA==
+  dependencies:
+    ajv "8.18.0"
+    ajv-formats "3.0.1"
+    jsonc-parser "3.3.1"
+    picomatch "4.0.4"
+    rxjs "7.8.2"
+    source-map "0.7.6"
+
+"@angular-devkit/schematics@20.3.34":
   version "20.3.34"
   resolved "https://registry.yarnpkg.com/@angular-devkit/schematics/-/schematics-20.3.34.tgz#2628c1319f56f3506ce8c60da0594d2dbe5c78e1"
   integrity sha512-JW+RmDOeCGrzcdiTthw/ZlYMmsI3n2akWAdOUeczMdnbWfygMcbft3r8D+k1uefuxfAhJ4PgTtvECKhDqLN67g==
   dependencies:
     "@angular-devkit/core" "20.3.34"
+    jsonc-parser "3.3.1"
+    magic-string "0.30.17"
+    ora "8.2.0"
+    rxjs "7.8.2"
+
+"@angular-devkit/schematics@20.3.43", "@angular-devkit/schematics@>= 20.0.0 < 21.0.0":
+  version "20.3.43"
+  resolved "https://registry.yarnpkg.com/@angular-devkit/schematics/-/schematics-20.3.43.tgz#d55c5a86cea774ad89549a5995dcff08844958e1"
+  integrity sha512-qGg/QmvAQLnSFpLWwYXBb9YQrINrqVF9POAU5R7IQjwiUybfyJypSLjeJp+jTZcZuW+riSB1BAYkyE7lTh/yJQ==
+  dependencies:
+    "@angular-devkit/core" "20.3.43"
     jsonc-parser "3.3.1"
     magic-string "0.30.17"
     ora "8.2.0"
