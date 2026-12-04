@@ -2,8 +2,8 @@
 
 Status: implemented and verified in an isolated local instance, including real
 backend/browser checks and a server/database restart; not released to production.
-See [verification](../verification/tenant-branding.md),
-[decisions 001–009](../decisions/feature-decisions.md) and
+See verification,
+decisions 001–009 and
 [extension integration](../extensions.md).
 
 ## Source and provenance

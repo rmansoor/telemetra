@@ -56,6 +56,7 @@ the newest code we can modify, rebrand and sell without those limits.
 | Generate `THIRD-PARTY-NOTICES.md` from the SBOM | Lists every shipped dependency and its license; release builds regenerate it. |
 | Add spec template, PR clean-room checklist and BSL text scan | Enforcement of `docs/CLEAN_ROOM.md`. |
 | Move the repository to `crosswalk-data/telemetra`; images to `ghcr.io/crosswalk-data/telemetra`; Copper Line logo and color; remove the login logo link to thingsboard.io and the GitHub badge that called api.github.com/repos/thingsboard | Only `product/main` was copied, with no tags. The local `mainline` remote and the `v4.4` / `v4.4.0.1` tags were removed (rule 6); upstream is fetched from the `lts-4.3` branch only. In-product help links still point to thingsboard.io docs until our docs site exists (docs-site plan D4). |
+| Publish the repository at `rmansoor/telemetra`; images to `ghcr.io/rmansoor/telemetra` | Public home of the open-source product. Internal planning, commercial, legal and verification records stay private and were removed from the public history. |
 
 ## Upstream fixes taken from lts-4.3
 

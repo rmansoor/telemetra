@@ -33,7 +33,7 @@ revocations/rotations before admitting clients; snapshots can resurrect old gran
 No archive is automatically restored or copied off-host.
 
 [Operator runbook](../testing/mcp-storage-security.md) ·
-[Verification](../verification/mcp-storage-security.md).
+Verification.
 
 Sources: PostgreSQL [privileges](https://www.postgresql.org/docs/17/sql-grant.html)
 and [consistent custom archives](https://www.postgresql.org/docs/17/app-pgdump.html),

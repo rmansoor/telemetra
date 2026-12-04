@@ -15,4 +15,4 @@ Fresh local controlled OAuth/API fixtures must be distinguished from real provid
 platform and native-account checks. No retained soak or shared credential changes.
 
 [Checklist and recovery](../testing/mcp-desktop-keyring.md) ·
-[Recorded evidence](../verification/mcp-desktop-keyring.md).
+Recorded evidence.

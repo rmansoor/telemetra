@@ -78,7 +78,7 @@ exports require tenant-admin authority. Do not create marker rows: remaining
 query surfaces and load/full acceptance verification are still required before
 activation. The isolated QA harness temporarily inserts markers only for its
 disposable users and removes them during cleanup; see the
-[verification record](verification/scoped-device-access.md).
+verification record.
 
 
 The commercial UI contributes an **Enterprise** section with Tenant branding and
@@ -130,8 +130,8 @@ Explicit `TELEMETRA_MCP_ENABLED=true` and one user's native key/access token are
 required. It reuses authenticated REST/scoped APIs and adds no core route,
 dependency, menu, HTTP allowlist entry or authentication hook. Excluding the
 commercial package leaves no MCP server in the base distribution. Remote
-`/api/mcp` remains planned. See [specification](specs/a1-mcp-server.md) and
-[verification](verification/mcp-server.md).
+`/api/mcp` remains planned. See specification and
+verification.
 
 Remote MCP follow-on now has a default-off fetch-shaped prototype and signed
 access-token/current-grant verifier in the same separate Node package. It adds
@@ -150,4 +150,4 @@ Dedicated Keycloak MCP validation now has explicit local-only HTTPS and callback
 listeners launched by tools/keycloak-runtime.mjs, never default stdio startup.
 It adds no core/JVM hook, global trust change or public listener. Separate realm,
 accounts, explicit claim profile and trusted JWKS loader remain commercial-module
-code. Existing SSO18880 is preserved. See [Keycloak evidence](verification/mcp-keycloak.md).
+code. Existing SSO18880 is preserved. See Keycloak evidence.

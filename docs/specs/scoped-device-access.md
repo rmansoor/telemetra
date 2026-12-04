@@ -140,7 +140,7 @@ operators/devices/groups/customers. The remaining query-surface review, load
 measurement and complete acceptance matrix still block activation. In particular,
 these tests observe delivery-time revocation; they do not establish a maximum
 revocation latency when a device is idle, or exercise a multi-node deployment.
-See the [verification record](../verification/scoped-device-access.md).
+See the verification record.
 
 
 ## Deletion acceptance and marker retention
@@ -227,8 +227,8 @@ one-way tenant-admin PUT `/api/telemetra/access/operators/{id}/restriction`.
 The authenticated `/api/telemetra/access/context` endpoint provides only current
 restriction state. Existing assignments remain prepared until explicit
 activation. No production user was converted. See the
-[verification record](../verification/scoped-device-access.md) and
-[endpoint inventory](../verification/scoped-endpoint-inventory.md) for measured
+verification record and
+endpoint inventory for measured
 evidence and deployment limits.
 
 Compatibility note: legacy group-management pages retain the `DRAFT_ONLY` mode

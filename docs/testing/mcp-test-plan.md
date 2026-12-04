@@ -155,7 +155,7 @@ accounts; restore temporary provider and user-attribute changes, revoke the test
 grant and retain its lifecycle tombstone. Do not change existing SSO 18880 or
 system/browser CA trust. Chrome's development-certificate warning requires user
 hand-off; do not label HTTP-form checks browser success. See
-[Keycloak evidence](../verification/mcp-keycloak.md) and
+Keycloak evidence and
 [spec](../specs/mcp-keycloak-integration.md).
 
 ## Codex lifecycle — explicit local run
@@ -288,7 +288,7 @@ Desktop/keyring and long idle expiry remain separate from active CLI renewal.
 ## Durable audit acceptance — CWTM-113
 
 Design: [audit boundary](../specs/mcp-durable-audit.md).
-Evidence: [local audit checks](../verification/mcp-durable-audit.md).
+Evidence: local audit checks.
 
 - Unit/SDK: strict allowlist and trusted identity; concurrent request isolation;
   bounded write concurrency; await audit before data; safe receipt/completion/
@@ -305,7 +305,7 @@ Evidence: [local audit checks](../verification/mcp-durable-audit.md).
 
 [Operator workflow](mcp-audit-operations.md),
 [design](../specs/mcp-audit-operations.md),
-[evidence](../verification/mcp-audit-operations.md).
+evidence.
 
 | ID | Check | Required outcome |
 | --- | --- | --- |
@@ -331,7 +331,7 @@ Never point QA at retained tables or infer production compliance/retention polic
 | MCP-PR04 | TLS database and scoped SDK audit | Verified identity; no hidden data; audit failure suppresses output |
 | MCP-PR05 | Separate migration/serving images and SIGTERM | Explicit migration; restricted container; clean bounded exit |
 
-Evidence: [production verification](../verification/mcp-production.md).
+Evidence: production verification.
 
 ## Production storage security (CWTM-116)
 
@@ -343,7 +343,7 @@ Evidence: [production verification](../verification/mcp-production.md).
 | MCP-SS04 | Custom backup archive and independent authenticated encryption | Wrong key/corruption produces no plaintext output |
 | MCP-SS05 | Fresh restore and truncated archive | Transaction rollback; exact encrypted binding/immutable receipts; old-key escrow required |
 
-Evidence: [storage security](../verification/mcp-storage-security.md).
+Evidence: storage security.
 
 ## Desktop and keyring (CWTM-117)
 

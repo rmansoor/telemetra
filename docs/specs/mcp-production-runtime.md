@@ -42,4 +42,4 @@ restrictions, installation, explicit migration, upgrades, trust renewal, readine
 disable and shutdown. CWTM-116/118/119/120 own production secrets/roles,
 load/recovery, full rollback and final release acceptance respectively.
 
-Operator steps: [guide](../testing/mcp-production.md). Verified results: [evidence](../verification/mcp-production.md).
+Operator steps: [guide](../testing/mcp-production.md). Verified results: evidence.

@@ -4,7 +4,7 @@
 #
 
 name: CI
-# Runs in crosswalk-data/telemetra.
+# Runs in rmansoor/telemetra.
 
 on:
   push:

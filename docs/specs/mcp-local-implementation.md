@@ -2,13 +2,13 @@
 
 Updated: 2026-10-31. Jira umbrella: CWTM-10. Status: first local read-only
 slice and dedicated local Keycloak/HTTPS integration verified; no public production release.
-Backlog: [epics, stories and spikes](../planning/mcp-backlog.md).
+Backlog: epics, stories and spikes.
 Acceptance: [test plan](../testing/mcp-test-plan.md).
-Evidence: [verification](../verification/mcp-server.md).
+Evidence: verification.
 
 ## Accepted architecture and ownership
 
-[Decision 032](../decisions/feature-decisions.md#032--private-product-development-and-node-mcp-service-2026-10-31) selects this standalone Node service for the pilot.
+Decision 032 selects this standalone Node service for the pilot.
 Development remains in private repositories, with no planned public source
 release or upstream contribution. Earlier A1 requirements for an embedded Java
 endpoint, Community edition split and public Java bridge are superseded.
@@ -21,7 +21,7 @@ browser completion with callback evidence, actual Codex CLI reads and
 bounded session lifecycle checks are verified. Desktop certification, multi-day
 session expiry and production operations remain pending. Later stages
 below preserve incremental planning; current completion evidence is in the
-[Keycloak verification record](../verification/mcp-keycloak.md).
+Keycloak verification record.
 
 End-user instructions: [MCP user guide](../user-guide/mcp.md).
 

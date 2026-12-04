@@ -176,7 +176,7 @@ For explicitly enabled remote deployments, see [audit information and support](m
 
 Administrator references: [grant workflow](../specs/mcp-grant-storage.md),
 [Keycloak setup](../specs/mcp-keycloak-integration.md),
-[verified behavior and remaining checks](../verification/mcp-keycloak.md).
+verified behavior and remaining checks.
 
 ## Hosted connection availability
 

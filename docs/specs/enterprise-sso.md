@@ -88,7 +88,7 @@ realm, denial of an unlinked subject claiming the existing admin's email, and
 denial of a linked subject while the connection is disabled. The connection was
 restored and a fresh login succeeds. The configured callback, state, nonce and
 PKCE S256 are exercised by the real flow. See
-[verification and deployment limits](../verification/enterprise-sso.md).
+verification and deployment limits.
 
 ## Tenant login discovery (2026-10-29)
 
