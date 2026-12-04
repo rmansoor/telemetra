@@ -6783,10 +6783,10 @@ https-proxy-agent@7.0.6, https-proxy-agent@^7.0.1:
     agent-base "^7.1.2"
     debug "4"
 
-hugerte@~1.0.12:
-  version "1.0.12"
-  resolved "https://registry.yarnpkg.com/hugerte/-/hugerte-1.0.12.tgz#84337116bd7e76c39e851a51d5dc0214af9882b8"
-  integrity sha512-/JDCdJy1C83a7+RjlfWx6EjRvxqmmHFA5Pzcq8Y0ngdBESiC+2xa4ogsqnRPeadF04Cs95YfTd1SKquDdksjRw==
+hugerte@~1.0.15:
+  version "1.0.15"
+  resolved "https://registry.yarnpkg.com/hugerte/-/hugerte-1.0.15.tgz#66dbc0aaf4e5392ee7f82af72b952df3e9fed8a6"
+  integrity sha512-ylo8CIxCOeuVD5yngUXcazEld8ADRrCBoRHqxlh74/dDSUUI036ML7dF5D6RC8pQR3vJeBf2cNsHbJkt7gtXtg==
 
 hyperdyperid@^1.2.0:
   version "1.2.0"
