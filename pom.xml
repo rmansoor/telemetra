@@ -63,130 +63,130 @@
         <pkg.unixLogFolder>/var/log/${pkg.name}</pkg.unixLogFolder>
         <pkg.installFolder>/usr/share/${pkg.name}</pkg.installFolder>
         <thingsboard.client.version>4.3.1.3</thingsboard.client.version>
-        <spring-boot.version>3.5.15</spring-boot.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
         <!-- Pins spring-boot-test to 3.5.13: the ImportsContextCustomizer change in 3.5.14 causes "Duplicate spy
              definition" failures on legacy @SpyBean fields (see PR #15557). Spring declined to restore the prior
              behavior (spring-projects/spring-boot#50230, closed NOT_PLANNED), so no 3.5.x release fixes this — the
              bump to 3.5.15 in this PR does not. TODO: remove this override and the matching dependencyManagement
              entries below once TB migrates its tests off the deprecated @SpyBean/@MockBean to @MockitoSpyBean/@MockitoBean. -->
-        <spring-boot-test.version>3.5.13</spring-boot-test.version>
-        <commons-lang3.version>3.18.0</commons-lang3.version> <!-- to fix CVE-2025-48924. TODO: remove when fixed in spring-boot-dependencies -->
-        <netty.version>4.1.138.Final</netty.version> <!-- to fix CVE-2026-44891, CVE-2026-55831, CVE-2026-55833, CVE-2026-55851, CVE-2026-56745, CVE-2026-56817, CVE-2026-56819, CVE-2026-56820, CVE-2026-56821, CVE-2026-56822, CVE-2026-59901, CVE-2026-59902, CVE-2026-59903, CVE-2026-59920, CVE-2026-62243, CVE-2026-73507, CVE-2026-75595, CVE-2026-93488, CVE-2026-93491, CVE-2026-93560, CVE-2026-100655, CVE-2026-100656, CVE-2026-100657 (supersedes earlier netty CVE pins; also retains the 4.1.134 MQTT decoder regression fix). TODO: remove when fixed in spring-boot-dependencies -->
-        <tomcat.version>10.1.59</tomcat.version> <!-- to fix CVE-2026-53434, CVE-2026-55955, CVE-2026-65182, CVE-2026-65905 and CVE-2026-68525 (10.1.58 was never released; 10.1.59 is the release carrying the fixes). Pinned via the tomcat-embed overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
-        <httpcore5.version>5.4.3</httpcore5.version> <!-- to fix CVE-2026-54399 and CVE-2026-54428 (no fix exists on the 5.3.x line; the httpclient5 5.6.4 pin below requires httpcore5 5.4.3). Pinned via the httpcore5 overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
-        <logback.version>1.5.38</logback.version> <!-- to fix CVE-2026-13006 (1.5.36 as reported by the scanner is still vulnerable; 1.5.37 removed Janino conditional processing entirely, 1.5.38 adds a HardenedObjectInputStream fix). Pinned via the logback overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
-        <jackson-bom.version>2.21.7</jackson-bom.version> <!-- to fix CVE-2026-59889, CVE-2026-68497, CVE-2026-89425 and CVE-2026-91777. Pinned via the jackson-bom import below: spring-boot-dependencies re-imports jackson-bom with its own placeholder, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
-        <postgresql.version>42.7.12</postgresql.version> <!-- to fix CVE-2026-54291. Pinned via the postgresql override below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
-        <amqp-client.version>5.34.0</amqp-client.version> <!-- to fix CVE-2026-63337, CVE-2026-69219, CVE-2026-69220 and CVE-2026-75516. Pinned via the amqp-client override below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
-        <httpclient5.version>5.6.4</httpclient5.version> <!-- to fix CVE-2026-71290. Pinned via the httpclient5 overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
-        <zstd-jni.version>1.5.7-14</zstd-jni.version> <!-- to fix CVE-2026-87795, CVE-2026-87823, CVE-2026-87824, CVE-2026-87825, CVE-2026-87877, CVE-2026-90560 and CVE-2026-90852. Transitive dependency of kafka-clients 3.9.2; not managed by any BOM, so the override below is the sole source of the version. TODO: remove once kafka-clients pulls zstd-jni >= 1.5.7-14 -->
+        <spring-boot-test.version>3.5.16</spring-boot-test.version>
+        <commons-lang3.version>3.22.0</commons-lang3.version> <!-- to fix CVE-2025-48924. TODO: remove when fixed in spring-boot-dependencies -->
+        <netty.version>4.2.21.Final</netty.version> <!-- to fix CVE-2026-44891, CVE-2026-55831, CVE-2026-55833, CVE-2026-55851, CVE-2026-56745, CVE-2026-56817, CVE-2026-56819, CVE-2026-56820, CVE-2026-56821, CVE-2026-56822, CVE-2026-59901, CVE-2026-59902, CVE-2026-59903, CVE-2026-59920, CVE-2026-62243, CVE-2026-73507, CVE-2026-75595, CVE-2026-93488, CVE-2026-93491, CVE-2026-93560, CVE-2026-100655, CVE-2026-100656, CVE-2026-100657 (supersedes earlier netty CVE pins; also retains the 4.1.134 MQTT decoder regression fix). TODO: remove when fixed in spring-boot-dependencies -->
+        <tomcat.version>10.1.62</tomcat.version> <!-- to fix CVE-2026-53434, CVE-2026-55955, CVE-2026-65182, CVE-2026-65905 and CVE-2026-68525 (10.1.58 was never released; 10.1.59 is the release carrying the fixes). Pinned via the tomcat-embed overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
+        <httpcore5.version>5.5</httpcore5.version> <!-- to fix CVE-2026-54399 and CVE-2026-54428 (no fix exists on the 5.3.x line; the httpclient5 5.6.4 pin below requires httpcore5 5.4.3). Pinned via the httpcore5 overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
+        <logback.version>1.6.8</logback.version> <!-- to fix CVE-2026-13006 (1.5.36 as reported by the scanner is still vulnerable; 1.5.37 removed Janino conditional processing entirely, 1.5.38 adds a HardenedObjectInputStream fix). Pinned via the logback overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
+        <jackson-bom.version>2.23.0</jackson-bom.version> <!-- to fix CVE-2026-59889, CVE-2026-68497, CVE-2026-89425 and CVE-2026-91777. Pinned via the jackson-bom import below: spring-boot-dependencies re-imports jackson-bom with its own placeholder, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
+        <postgresql.version>42.7.15</postgresql.version> <!-- to fix CVE-2026-54291. Pinned via the postgresql override below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
+        <amqp-client.version>5.38.0</amqp-client.version> <!-- to fix CVE-2026-63337, CVE-2026-69219, CVE-2026-69220 and CVE-2026-75516. Pinned via the amqp-client override below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
+        <httpclient5.version>5.6.5</httpclient5.version> <!-- to fix CVE-2026-71290. Pinned via the httpclient5 overrides below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
+        <zstd-jni.version>1.6.0-1</zstd-jni.version> <!-- to fix CVE-2026-87795, CVE-2026-87823, CVE-2026-87824, CVE-2026-87825, CVE-2026-87877, CVE-2026-90560 and CVE-2026-90852. Transitive dependency of kafka-clients 3.9.2; not managed by any BOM, so the override below is the sole source of the version. TODO: remove once kafka-clients pulls zstd-jni >= 1.5.7-14 -->
         <freemarker.version>2.3.35</freemarker.version> <!-- to fix CVE-2026-84939. Pinned via the freemarker override below: spring-boot-dependencies is imported as a BOM, so this property alone would not win. TODO: remove when fixed in spring-boot-dependencies -->
         <javax.xml.bind-api.version>2.4.0-b180830.0359</javax.xml.bind-api.version>
-        <jjwt.version>0.12.5</jjwt.version>
+        <jjwt.version>0.13.0</jjwt.version>
         <rat.version>0.10</rat.version> <!-- unused -->
         <cassandra.version>4.17.0</cassandra.version>
-        <metrics.version>4.2.25</metrics.version>
-        <cassandra-all.version>5.0.7</cassandra-all.version> <!-- tools; 5.0.7 fixes CVE-2026-27314 -->
-        <guava.version>33.1.0-jre</guava.version>
-        <commons-io.version>2.16.1</commons-io.version>
-        <commons-logging.version>1.3.1</commons-logging.version>
-        <commons-csv.version>1.10.0</commons-csv.version>
-        <nimbus-jose-jwt.version>10.0.2</nimbus-jose-jwt.version> <!-- to fix CVE-2023-52428, CVE-2025-53864. TODO: remove when fixed in spring-security-oauth2-client and mockserver-netty   -->
+        <metrics.version>4.2.40</metrics.version>
+        <cassandra-all.version>5.0.9</cassandra-all.version> <!-- tools; 5.0.7 fixes CVE-2026-27314 -->
+        <guava.version>33.8.0-jre</guava.version>
+        <commons-io.version>2.22.0</commons-io.version>
+        <commons-logging.version>1.4.0</commons-logging.version>
+        <commons-csv.version>1.14.1</commons-csv.version>
+        <nimbus-jose-jwt.version>10.11</nimbus-jose-jwt.version> <!-- to fix CVE-2023-52428, CVE-2025-53864. TODO: remove when fixed in spring-security-oauth2-client and mockserver-netty   -->
         <apache-httpclient.version>4.5.14</apache-httpclient.version>
-        <joda-time.version>2.12.7</joda-time.version>
-        <auth0-jwt.version>4.4.0</auth0-jwt.version>
-        <json-schema-validator.version>1.5.6</json-schema-validator.version>
+        <joda-time.version>2.15.1</joda-time.version>
+        <auth0-jwt.version>4.6.2</auth0-jwt.version>
+        <json-schema-validator.version>1.5.9</json-schema-validator.version>
         <milo.version>0.6.12</milo.version>
-        <californium.version>3.12.1</californium.version>
+        <californium.version>3.14.0</californium.version>
         <leshan.version>2.0.0-M15</leshan.version>
-        <mail.version>2.0.1</mail.version>
-        <curator.version>5.6.0</curator.version>
-        <zookeeper.version>3.9.6</zookeeper.version> <!-- to fix CVE-2026-24281, CVE-2026-24308, CVE-2026-59969 and CVE-2026-84439. TODO: remove override when fixed in curator-client -->
-        <protobuf.version>3.25.5</protobuf.version> <!-- A Major v4 does not support by the pubsub yet-->
-        <grpc.version>1.76.0</grpc.version>
+        <mail.version>2.0.2</mail.version>
+        <curator.version>5.9.0</curator.version>
+        <zookeeper.version>3.10.0</zookeeper.version> <!-- to fix CVE-2026-24281, CVE-2026-24308, CVE-2026-59969 and CVE-2026-84439. TODO: remove override when fixed in curator-client -->
+        <protobuf.version>3.25.9</protobuf.version> <!-- A Major v4 does not support by the pubsub yet-->
+        <grpc.version>1.86.0</grpc.version>
         <tbel.version>1.2.10</tbel.version>
-        <lombok.version>1.18.46</lombok.version> <!-- must be in sync with spring-boot-dependencies; needed for maven-compiler-plugin annotationProcessorPaths -->
+        <lombok.version>1.18.48</lombok.version> <!-- must be in sync with spring-boot-dependencies; needed for maven-compiler-plugin annotationProcessorPaths -->
         <paho.client.version>1.2.5</paho.client.version>
         <paho.mqttv5.client.version>1.2.5</paho.mqttv5.client.version>
         <os-maven-plugin.version>1.7.1</os-maven-plugin.version>
-        <jar-plugin.version>3.5.0</jar-plugin.version>
-        <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
-        <maven-install-plugin.version>3.1.4</maven-install-plugin.version>
-        <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
+        <jar-plugin.version>3.5.1</jar-plugin.version>
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
         <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
         <springdoc-swagger.version>2.8.8TB</springdoc-swagger.version>
-        <swagger-annotations.version>2.2.30</swagger-annotations.version>
+        <swagger-annotations.version>2.2.56</swagger-annotations.version>
         <spatial4j.version>0.8</spatial4j.version>
-        <jts.version>1.19.0</jts.version>
+        <jts.version>1.20.0</jts.version>
         <bouncycastle.version>1.85</bouncycastle.version> <!-- to fix CVE-2026-8763, CVE-2026-12185, CVE-2026-12802, CVE-2026-12803, CVE-2026-12816, CVE-2026-12860, CVE-2026-13506, CVE-2026-14682, CVE-2026-58059, CVE-2026-58060, CVE-2026-58061, CVE-2026-58062, CVE-2026-59639, CVE-2026-59642, CVE-2026-59645, CVE-2026-59650, CVE-2026-59651 (supersedes the earlier 1.84 pin for CVE-2026-5588, CVE-2026-5598, CVE-2025-14813). Not managed by the Spring Boot BOM — this pin is the sole source of the bouncycastle version. -->
         <winsw.version>2.0.1</winsw.version>
         <sonar.exclusions>org/thingsboard/server/gen/**/*,
             org/thingsboard/server/extensions/core/plugin/telemetry/gen/**/*
         </sonar.exclusions>
-        <delight-nashorn-sandbox.version>0.4.5</delight-nashorn-sandbox.version>
-        <nashorn-core.version>15.4</nashorn-core.version>
+        <delight-nashorn-sandbox.version>0.5.6</delight-nashorn-sandbox.version>
+        <nashorn-core.version>15.7</nashorn-core.version>
         <!-- IMPORTANT: If you change the version of the kafka client, make sure to synchronize our overwritten implementation of the
         org.apache.kafka.common.network.NetworkReceive class in the application module. It addresses the issue https://issues.apache.org/jira/browse/KAFKA-4090.
         Here is the source to track https://github.com/apache/kafka/tree/trunk/clients/src/main/java/org/apache/kafka/common/network -->
         <kafka.version>3.9.2</kafka.version> <!-- to fix CVE-2026-35554 -->
         <bucket4j.version>8.10.1</bucket4j.version>
         <antlr.version>3.5.3</antlr.version>
-        <aws.sdk.version>1.12.701</aws.sdk.version>
-        <pubsub.client.version>1.128.1</pubsub.client.version>
+        <aws.sdk.version>1.12.797</aws.sdk.version>
+        <pubsub.client.version>1.161.0</pubsub.client.version>
 
-        <google-auth-library.version>1.34.0</google-auth-library.version>
-        <google-http-client.version>1.46.3</google-http-client.version>
-        <google-api-common.version>2.48.0</google-api-common.version>
-        <google-api-gax.version>2.65.0</google-api-gax.version>
-        <google-proto-common.version>2.37.1</google-proto-common.version>
-        <google-proto-iam-v1.version>1.51.0</google-proto-iam-v1.version>
+        <google-auth-library.version>1.58.0</google-auth-library.version>
+        <google-http-client.version>1.47.1</google-http-client.version>
+        <google-api-common.version>2.74.0</google-api-common.version>
+        <google-api-gax.version>2.91.0</google-api-gax.version>
+        <google-proto-common.version>2.82.0</google-proto-common.version>
+        <google-proto-iam-v1.version>1.77.0</google-proto-iam-v1.version>
 
-        <passay.version>1.6.4</passay.version>
+        <passay.version>1.6.6</passay.version>
         <ua-parser.version>1.6.1</ua-parser.version>
         <commons-beanutils.version>1.11.0</commons-beanutils.version>
-        <commons-collections.version>4.4</commons-collections.version>
+        <commons-collections.version>4.6.0</commons-collections.version>
         <protobuf-dynamic.version>1.0.4TB</protobuf-dynamic.version>
-        <wire-schema.version>6.4.5</wire-schema.version> <!-- to fix CVE-2026-45799 and CVE-2026-63126 (transitive wire-runtime). Not managed by the Spring Boot BOM — this pin is the sole source of the wire version, nothing to defer to. TODO: remove only once a TB dependency pulls wire >= 6.4.5 transitively, making the explicit pin redundant. -->
-        <twilio.version>10.1.3</twilio.version>
-        <hypersistence-utils.version>3.7.4</hypersistence-utils.version> <!-- artifact name should be updated with hibernate-core version -->
+        <wire-schema.version>6.4.7</wire-schema.version> <!-- to fix CVE-2026-45799 and CVE-2026-63126 (transitive wire-runtime). Not managed by the Spring Boot BOM — this pin is the sole source of the wire version, nothing to defer to. TODO: remove only once a TB dependency pulls wire >= 6.4.5 transitively, making the explicit pin redundant. -->
+        <twilio.version>10.9.2</twilio.version>
+        <hypersistence-utils.version>3.16.0</hypersistence-utils.version> <!-- artifact name should be updated with hibernate-core version -->
         <jakarta.el.version>4.0.2</jakarta.el.version>
-        <antisamy.version>1.7.5</antisamy.version>
-        <snmp4j.version>3.8.0</snmp4j.version>
+        <antisamy.version>1.7.8</antisamy.version>
+        <snmp4j.version>3.13.2</snmp4j.version>
         <langchain4j.version>1.16.1-TB1</langchain4j.version>
-        <error_prone_annotations.version>2.43.0</error_prone_annotations.version>
-        <animal-sniffer-annotations.version>1.24</animal-sniffer-annotations.version>
-        <auto-value-annotations.version>1.11.0</auto-value-annotations.version>
-        <checker-qual.version>3.42.0</checker-qual.version>
+        <error_prone_annotations.version>2.53.0</error_prone_annotations.version>
+        <animal-sniffer-annotations.version>1.29.2</animal-sniffer-annotations.version>
+        <auto-value-annotations.version>1.11.1</auto-value-annotations.version>
+        <checker-qual.version>3.55.1</checker-qual.version>
         <perfmark-api.version>0.27.0</perfmark-api.version>
         <!--         TEST SCOPE         -->
-        <dbunit.version>2.7.3</dbunit.version>
-        <java-websocket.version>1.5.6</java-websocket.version>
+        <dbunit.version>2.8.0</dbunit.version>
+        <java-websocket.version>1.6.0</java-websocket.version>
         <mock-server.version>5.15.0</mock-server.version>
         <spring-test-dbunit.version>1.3.0</spring-test-dbunit.version> <!-- 2016 -->
         <takari-cpsuite.version>1.2.7</takari-cpsuite.version> <!-- 2015 -->
         <jeasy.version>5.0.0</jeasy.version>
         <!--      BLACKBOX TEST SCOPE     -->
-        <testng.version>7.10.1</testng.version>
+        <testng.version>7.12.0</testng.version>
         <testcontainers.version>1.21.4</testcontainers.version>
         <testcontainers-junit4-mock.version>1.0.2</testcontainers-junit4-mock.version>
-        <zeroturnaround.version>1.12</zeroturnaround.version>
-        <webdrivermanager.version>6.1.0</webdrivermanager.version>
-        <allure-testng.version>2.27.0</allure-testng.version>
-        <allure-maven.version>2.12.0</allure-maven.version>
+        <zeroturnaround.version>1.13.0</zeroturnaround.version>
+        <webdrivermanager.version>6.4.1</webdrivermanager.version>
+        <allure-testng.version>2.35.6</allure-testng.version>
+        <allure-maven.version>2.18.0</allure-maven.version>
 
         <opensmpp.version>3.0.2</opensmpp.version>
         <jgit.version>6.10.1.202505221210-r</jgit.version>
         <exp4j.version>0.4.8</exp4j.version>
         <aerogear-otp.version>1.0.0</aerogear-otp.version>
 
-        <slack-api.version>1.48.0</slack-api.version>
-        <oshi.version>6.6.0</oshi.version>
-        <google-oauth-client.version>1.35.0</google-oauth-client.version>
-        <weisj-jsvg.version>1.6.1</weisj-jsvg.version>
-        <drewnoakes-metadata-extractor.version>2.19.0</drewnoakes-metadata-extractor.version>
-        <firebase-admin.version>9.2.0</firebase-admin.version>
+        <slack-api.version>1.56.0</slack-api.version>
+        <oshi.version>6.12.0</oshi.version>
+        <google-oauth-client.version>1.39.0</google-oauth-client.version>
+        <weisj-jsvg.version>1.7.2</weisj-jsvg.version>
+        <drewnoakes-metadata-extractor.version>2.22.0</drewnoakes-metadata-extractor.version>
+        <firebase-admin.version>9.12.0</firebase-admin.version>
         <snappy.version>1.1.10.5</snappy.version>
-        <rocksdbjni.version>9.10.0</rocksdbjni.version>
+        <rocksdbjni.version>9.11.2</rocksdbjni.version>
     </properties>
 
     <modules>
@@ -283,7 +283,7 @@
                         <plugin>
                             <groupId>org.apache.maven.plugins</groupId>
                             <artifactId>maven-resources-plugin</artifactId>
-                            <version>3.2.0</version>
+                            <version>3.5.0</version>
                             <executions>
                                 <execution>
                                     <id>copy-conf</id>
@@ -673,7 +673,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.11.0</version>
+                    <version>3.16.0</version>
                     <configuration>
                         <release>17</release>
                         <compilerArgs>
@@ -694,12 +694,12 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-resources-plugin</artifactId>
-                    <version>3.2.0</version>
+                    <version>3.5.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-source-plugin</artifactId>
-                    <version>3.2.1</version>
+                    <version>3.4.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -721,7 +721,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-assembly-plugin</artifactId>
-                    <version>3.0.0</version>
+                    <version>3.8.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
@@ -750,7 +750,7 @@
                 <plugin>
                     <groupId>com.github.eirslett</groupId>
                     <artifactId>frontend-maven-plugin</artifactId>
-                    <version>2.0.0</version>
+                    <version>2.0.2</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -778,12 +778,12 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.5.0</version>
+                    <version>3.7.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>exec-maven-plugin</artifactId>
-                    <version>3.0.0</version>
+                    <version>3.8.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -1007,7 +1007,7 @@
                 <plugin>
                     <groupId>io.github.git-commit-id</groupId>
                     <artifactId>git-commit-id-maven-plugin</artifactId>
-                    <version>5.0.0</version>
+                    <version>5.0.1</version>
                     <executions>
                         <execution>
                             <id>get-the-git-infos</id>
