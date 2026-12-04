@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: 'corretto' # https://github.com/actions/setup-java?tab=readme-ov-file#supported-distributions
           java-version: '21'
