@@ -25,7 +25,7 @@
              so they need the DEB-copy goal to run at the package phase regardless of
              pkg.package.phase (which is "none" here since these modules don't produce packaging). -->
         <pkg.deb.phase>package</pkg.deb.phase>
-        <docker.repo>ghcr.io/rmansoor/telemetra</docker.repo>
+        <docker.repo>ghcr.io/crosswalk-data/telemetra</docker.repo>
         <docker.base.image>thingsboard/openjdk25:trixie-slim</docker.base.image>
         <dockerfile.skip>true</dockerfile.skip>
         <blackBoxTests.skip>true</blackBoxTests.skip>

@@ -5,6 +5,6 @@
   "websiteUrl": "",
   "docsBaseUrl": "https://thingsboard.io",
   "mailFrom": "Telemetra <sysadmin@localhost.localdomain>",
-  "primaryColor": "#0f6e73",
-  "dockerRegistry": "ghcr.io/rmansoor"
+  "primaryColor": "#A9481F",
+  "dockerRegistry": "ghcr.io/crosswalk-data"
 }

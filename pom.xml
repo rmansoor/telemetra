@@ -951,6 +951,7 @@
                                     <exclude>**/OAuth2IdentityPolicyTest.java</exclude>
                                     <exclude>**/DefaultTbTelemetryServiceTest.java</exclude>
                                     <exclude>brand/**</exclude>
+                                    <exclude>docs/brand/**</exclude>
                                     <exclude>telemetra/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
                                     <exclude>**/core/extensions/**</exclude>

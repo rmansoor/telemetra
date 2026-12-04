@@ -4,13 +4,12 @@
 #
 
 name: CI
+# Runs in crosswalk-data/telemetra.
 
 on:
   push:
     branches: [ 'product/**' ]
   pull_request:
-  schedule:
-    - cron: '0 2 * * *' # nightly full-suite run
   workflow_dispatch:
 
 concurrency:
@@ -98,7 +97,7 @@ jobs:
 
   full-tests:
     name: Full test suite (nightly)
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     needs: build
     timeout-minutes: 360

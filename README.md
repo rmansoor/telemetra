@@ -41,7 +41,7 @@ cd docker
 ./docker-start-services.sh
 ```
 
-Images come from `ghcr.io/rmansoor/telemetra` (set in `docker/.env`).
+Images come from `ghcr.io/crosswalk-data/telemetra` (set in `docker/.env`).
 
 ## Branches
 

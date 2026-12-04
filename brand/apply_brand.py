@@ -85,8 +85,9 @@ export const BRAND = {{
 
 def logo_title_svg(brand):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1543.4" height="320" viewBox="0 0 1543.4 320">
-  <circle cx="160" cy="160" r="120" fill="none" stroke="#fff" stroke-width="28"/>
-  <circle cx="160" cy="160" r="40" fill="#fff"/>
+  <circle cx="160" cy="160" r="128" fill="none" stroke="#fff" stroke-width="20"/>
+  <path d="M80 160 H120 M200 160 H240 M160 80 V240" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="160" cy="160" r="34" fill="none" stroke="#fff" stroke-width="18"/>
   <text x="340" y="215" fill="#fff" font-family="Helvetica, Arial, sans-serif" font-size="170" font-weight="700">{brand['name']}</text>
 </svg>
 """
@@ -94,8 +95,9 @@ def logo_title_svg(brand):
 
 def logo_mark_svg(brand):
     return """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
-  <circle cx="160" cy="160" r="120" fill="none" stroke="#fff" stroke-width="28"/>
-  <circle cx="160" cy="160" r="40" fill="#fff"/>
+  <circle cx="160" cy="160" r="128" fill="none" stroke="#fff" stroke-width="20"/>
+  <path d="M80 160 H120 M200 160 H240 M160 80 V240" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="160" cy="160" r="34" fill="none" stroke="#fff" stroke-width="18"/>
 </svg>
 """
 
@@ -103,9 +105,9 @@ def logo_mark_svg(brand):
 def favicon_svg(brand):
     color = brand['primaryColor']
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="{color}"/>
-  <circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="5"/>
-  <circle cx="32" cy="32" r="6" fill="#fff"/>
+  <circle cx="32" cy="32" r="30" fill="{color}"/>
+  <path d="M16 32 H24 M40 32 H48 M32 16 V48" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="8" fill="none" stroke="#fff" stroke-width="4"/>
 </svg>
 """
 
