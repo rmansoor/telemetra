@@ -7,16 +7,17 @@ mention them by name ("verification", "decision NNN") refer to those records.
 
 | Feature | State | Specification | Runbooks and guides |
 | --- | --- | --- | --- |
-| Tenant branding: authenticated workspace | Implemented and locally verified; not released to production | [Specification](specs/tenant-branding.md) | — |
-| Tenant-branded login pages | Implemented and locally verified; not released to production | [Specification](specs/tenant-login-branding.md) | — |
-| Enterprise SSO (OIDC) | First slice locally verified with a real Keycloak browser login; not released to production | [Specification](specs/enterprise-sso.md) | — |
-| SCIM provisioning | First customer-user subset implemented and locally verified; real-provider connectors pending | [Specification](specs/scim-provisioning.md) | — |
-| Read-only operators and device groups | First slice implemented and locally verified; production rollout pending | [Specification](specs/scoped-device-access.md) | — |
+| Tenant branding: authenticated workspace | Implemented and locally verified; not released to production | [Specification](specs/tenant-branding.md) | [User guide](user-guide/branding.md) |
+| Tenant-branded login pages | Implemented and locally verified; not released to production | [Specification](specs/tenant-login-branding.md) | [User guide](user-guide/branding.md#publish-a-branded-login-page) |
+| Enterprise SSO (OIDC) | First slice locally verified with a real Keycloak browser login; not released to production | [Specification](specs/enterprise-sso.md) | [User guide](user-guide/single-sign-on.md) |
+| SCIM provisioning | First customer-user subset implemented and locally verified; real-provider connectors pending | [Specification](specs/scim-provisioning.md) | [User guide](user-guide/user-provisioning.md) |
+| Read-only operators and device groups | First slice implemented and locally verified; production rollout pending | [Specification](specs/scoped-device-access.md) | [User guide](user-guide/device-groups-and-operators.md) |
 | Read-only MCP server | Local and Keycloak/HTTPS deployments verified; production rollout pending | [Implementation](specs/mcp-local-implementation.md); [remote authorization](specs/mcp-remote-authorization.md); [grant storage](specs/mcp-grant-storage.md); [Keycloak integration](specs/mcp-keycloak-integration.md); [production runtime](specs/mcp-production-runtime.md); [storage security](specs/mcp-storage-security.md); [desktop keyring](specs/mcp-desktop-keyring.md) | [User guide](user-guide/mcp.md); [test plan](testing/mcp-test-plan.md); [production install](testing/mcp-production.md); [storage security runbook](testing/mcp-storage-security.md); [soak](testing/mcp-soak.md); [desktop keyring checklist](testing/mcp-desktop-keyring.md) |
 | Durable MCP audit metadata | Opt-in persistence and tenant-admin lookup/retention locally verified | [Specification](specs/mcp-durable-audit.md); [operations](specs/mcp-audit-operations.md) | [User guide](user-guide/mcp-audit.md); [operations runbook](testing/mcp-audit-operations.md) |
 | Custom domains | Deferred; no implementation | Follow-on scope in the branding specifications | — |
 | Branded emails | Planned; no implementation | Follow-on scope in the branding specifications | — |
 
+Start with the [user guides](user-guide/README.md) for everyday tasks.
 [Extension integration](extensions.md) lists the core hooks that optional
 extensions use. [Connectivity](connectivity.md) lists every outbound connection
 the platform makes by default.
