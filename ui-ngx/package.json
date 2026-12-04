@@ -129,7 +129,7 @@
     "eslint-plugin-tailwindcss": "^3.18.2",
     "ngrx-store-freeze": "^0.2.4",
     "patch-package": "^8.0.1",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.34",
     "postinstall-prepare": "^2.0.0",
     "tailwindcss": "^3.4.19",
     "ts-node": "^10.9.2",
