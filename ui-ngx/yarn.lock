@@ -3671,10 +3671,10 @@
   dependencies:
     "@types/node" "*"
 
-"@types/systemjs@6.15.3":
-  version "6.15.3"
-  resolved "https://registry.yarnpkg.com/@types/systemjs/-/systemjs-6.15.3.tgz#d758dceafee62d2ed4aad7d07342b145d623e260"
-  integrity sha512-STyj2LUevlyVqEQ1wjOORLQTJbNnM2V1DNzmemxVHlOovdKBKqccALDbR9aCcTRThhcXzew88SMbN4SMm6JOcw==
+"@types/systemjs@6.15.4":
+  version "6.15.4"
+  resolved "https://registry.yarnpkg.com/@types/systemjs/-/systemjs-6.15.4.tgz#52a492b5cf7db75fadcd7b355f796244dc41803d"
+  integrity sha512-GUosUMKBP5ZH2xvB6bqSccmjcX0Jz0SMM9i+AjefCucIQQ8Hi0yWIGLLuyuvTF6kgFJkLXxldD31DSu4R5Eq0w==
 
 "@types/tinycolor2@^1.4.6":
   version "1.4.6"

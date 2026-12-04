@@ -116,7 +116,7 @@
     "@types/lodash": "^4.17.22",
     "@types/node": "~22.18.13",
     "@types/raphael": "^2.3.9",
-    "@types/systemjs": "6.15.3",
+    "@types/systemjs": "6.15.4",
     "@types/tinycolor2": "^1.4.6",
     "@types/tooltipster": "^0.0.35",
     "angular-eslint": "~20.7.0",
