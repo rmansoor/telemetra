@@ -101,7 +101,7 @@
     "@angular/build": "20.3.34",
     "@angular/cli": "20.3.34",
     "@angular/compiler-cli": "20.3.28",
-    "@angular/language-service": "20.3.28",
+    "@angular/language-service": "20.3.35",
     "@types/ace-diff": "^2.1.4",
     "@types/canvas-gauges": "^2.1.8",
     "@types/flot": "^0.0.36",

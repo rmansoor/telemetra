@@ -436,10 +436,10 @@
   dependencies:
     tslib "^2.3.0"
 
-"@angular/language-service@20.3.28":
-  version "20.3.28"
-  resolved "https://registry.yarnpkg.com/@angular/language-service/-/language-service-20.3.28.tgz#0f5768108615ef06251e9f4316ae66d4cc5c9515"
-  integrity sha512-7jx5mXLCmOC6Tub8+r+3GYBFF5IcntsBu7F2oTV9Pg6FuZnbMd2ooBRk9dtn1btX0sK/vqTiUsjjTyQ5vXRJVA==
+"@angular/language-service@20.3.35":
+  version "20.3.35"
+  resolved "https://registry.yarnpkg.com/@angular/language-service/-/language-service-20.3.35.tgz#24f52c34738a2a36894152f412435fe29d84b8ee"
+  integrity sha512-BdCiefP2i5Wkl32bRDS4GSzusdouEIzEIDsB5qOHYKh1hN89umajqRogddEgO3XhZz0OYFamtGlLsOQ+4t51mw==
 
 "@angular/material@20.2.14":
   version "20.2.14"
