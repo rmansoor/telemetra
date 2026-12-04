@@ -25,7 +25,7 @@ jobs:
     name: Provenance and brand checks
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Baseline license is still Apache 2.0
@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-24.04
     needs: guardrails
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -110,7 +110,7 @@ jobs:
           - "-pl application -Dtest='!**/nosql/**,org.thingsboard.server.service.**' -DforkCount=2"
           - "-pl application -Dtest='!**/nosql/**,org.thingsboard.server.transport.**' -DforkCount=2"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
