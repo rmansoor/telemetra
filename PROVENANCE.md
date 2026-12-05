@@ -49,10 +49,17 @@ the newest code we can modify, rebrand and sell without those limits.
 | Publish Docker images to ghcr.io/rmansoor/telemetra | Our own registry. |
 | Add provenance, clean-room policy and Phase 0 docs | This file and its companions. |
 | Add CI, SBOM and vulnerability scanning | See `.github/workflows/telemetra-*`. |
+| Add optional UI extension hooks for tenant branding | Original design in `docs/specs/tenant-branding.md`; observable branding, optional providers/routes/menu entries, accessible logo labels and tenant-aware browser titles. Commercial implementation remains in a separate checkout; no upstream 4.4+ or PE code used. Hook inventory: `docs/extensions.md`. |
+| Add optional tenant-login presentation and routing hooks | Original design in `docs/specs/tenant-login-branding.md`, decisions 010–013. An optional login-brand stream styles the existing login form; a route marker preserves OAuth-client loading. Credential/MFA handling stays in the existing flow. Publication, public lookup and alias migration live in the separate extension; no upstream 4.4+ or PE material used. |
+
 | Mark modified upstream files and list them in `MODIFICATIONS.md` | Apache 2.0 section 4(b). Enforced by `tools/telemetra/check_modifications.py` in CI. |
 | Generate `THIRD-PARTY-NOTICES.md` from the SBOM | Lists every shipped dependency and its license; release builds regenerate it. |
 | Add spec template, PR clean-room checklist and BSL text scan | Enforcement of `docs/CLEAN_ROOM.md`. |
 | Move the repository to `crosswalk-data/telemetra`; images to `ghcr.io/crosswalk-data/telemetra`; Copper Line logo and color; remove the login logo link to thingsboard.io and the GitHub badge that called api.github.com/repos/thingsboard | Only `product/main` was copied, with no tags. The local `mainline` remote and the `v4.4` / `v4.4.0.1` tags were removed (rule 6); upstream is fetched from the `lts-4.3` branch only. In-product help links still point to thingsboard.io docs until our docs site exists (docs-site plan D4). |
+| Publish the repository at `rmansoor/telemetra`; images to `ghcr.io/rmansoor/telemetra` | Public home of the open-source product. Internal planning, commercial, legal and verification records stay private and were removed from the public history. |
+| Add an optional password login hook (`PasswordLoginPolicy`) and `PasswordLoginNotAllowedException` | Original design in `docs/specs/required-sso.md`. Consulted after a verified password; lets the enterprise extension require single sign-on for linked users. |
+| Add an optional mail branding hook (`MailBrandingProvider`) for tenant-branded account emails | Original design in `docs/specs/branded-emails.md`. Account-email templates and subjects take the brand name and colors; without a provider they use the deployment brand. |
+| Rename the Linux package, service, OS user and install paths to `telemetra` | Trademark separation; see `docs/specs/package-rename.md`. The server config keeps the name `thingsboard.yml`; the database name is unchanged. |
 
 ## Upstream fixes taken from lts-4.3
 

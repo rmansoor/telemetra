@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.service.telemetry;
 
 import com.google.common.util.concurrent.FutureCallback;
@@ -20,6 +22,8 @@ import org.thingsboard.server.common.data.kv.TsKvEntry;
 import org.thingsboard.server.dao.timeseries.TimeseriesService;
 import org.thingsboard.server.service.security.AccessValidator;
 import org.thingsboard.server.service.security.ValidationResult;
+import org.thingsboard.server.service.security.ValidationResultCode;
+import org.thingsboard.server.service.security.ValidationCallback;
 import org.thingsboard.server.service.security.model.SecurityUser;
 import org.thingsboard.server.service.security.permission.Operation;
 
@@ -42,6 +46,10 @@ public class DefaultTbTelemetryService implements TbTelemetryService {
         accessValidator.validate(currentUser, Operation.READ_TELEMETRY, entityId, new FutureCallback<>() {
             @Override
             public void onSuccess(ValidationResult validationResult) {
+                if (validationResult.getResultCode() != ValidationResultCode.OK) {
+                    onFailure(ValidationCallback.getException(validationResult));
+                    return;
+                }
                 try {
                     AggregationParams params;
                     if (Aggregation.NONE.equals(agg)) {

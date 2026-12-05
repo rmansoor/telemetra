@@ -10,6 +10,12 @@ updates:
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      maven-minor-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
     open-pull-requests-limit: 10
     ignore:
       # Major upgrades are planned work, not automatic bumps.
@@ -20,7 +26,43 @@ updates:
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
     open-pull-requests-limit: 10
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
+  - package-ecosystem: npm
+    directory: /msa/web-ui
+    target-branch: product/main
+    schedule:
+      interval: weekly
+    groups:
+      # Deployed Node service; one weekly PR. Security updates still arrive as separate PRs.
+      web-ui-minor-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
+  - package-ecosystem: npm
+    directory: /msa/js-executor
+    target-branch: product/main
+    schedule:
+      interval: weekly
+    groups:
+      # Deployed Node service; one weekly PR. Security updates still arrive as separate PRs.
+      js-executor-minor-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
+    open-pull-requests-limit: 5
     ignore:
       - dependency-name: "*"
         update-types: [ "version-update:semver-major" ]
@@ -29,8 +71,18 @@ updates:
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      docker:
+        applies-to: version-updates
+        patterns: [ "*" ]
   - package-ecosystem: github-actions
     directory: /
     target-branch: product/main
     schedule:
       interval: weekly
+    groups:
+      # One weekly PR per ecosystem. Security updates still arrive as separate PRs.
+      github-actions:
+        applies-to: version-updates
+        patterns: [ "*" ]

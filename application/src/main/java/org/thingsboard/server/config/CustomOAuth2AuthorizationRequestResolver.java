@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.config;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -154,7 +156,12 @@ public class CustomOAuth2AuthorizationRequestResolver implements OAuth2Authoriza
                 // 		REQUIRED. OpenID Connect requests MUST contain the "openid" scope value.
                 addNonceParameters(attributes, additionalParameters);
             }
-            if (ClientAuthenticationMethod.NONE.equals(clientRegistration.getClientAuthenticationMethod())) {
+            var configuredClient = oAuth2ClientService.findOAuth2ClientById(
+                    org.thingsboard.server.common.data.id.TenantId.SYS_TENANT_ID,
+                    new OAuth2ClientId(UUID.fromString(oauth2ClientId)));
+            boolean pkceRequired = configuredClient != null && configuredClient.getAdditionalInfo() != null &&
+                    configuredClient.getAdditionalInfo().path("pkceRequired").asBoolean(false);
+            if (pkceRequired || ClientAuthenticationMethod.NONE.equals(clientRegistration.getClientAuthenticationMethod())) {
                 addPkceParameters(attributes, additionalParameters);
             }
             builder.additionalParameters(additionalParameters);

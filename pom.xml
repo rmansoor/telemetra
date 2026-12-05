@@ -58,7 +58,7 @@
              module depends on the ZIP artifact, so this flag can be toggled freely without
              breaking downstream modules. -->
         <pkg.skip.zip>false</pkg.skip.zip>
-        <pkg.user>thingsboard</pkg.user>
+        <pkg.user>telemetra</pkg.user>
         <pkg.implementationTitle>${project.name}</pkg.implementationTitle>
         <pkg.unixLogFolder>/var/log/${pkg.name}</pkg.unixLogFolder>
         <pkg.installFolder>/usr/share/${pkg.name}</pkg.installFolder>
@@ -185,7 +185,7 @@
         <weisj-jsvg.version>1.6.1</weisj-jsvg.version>
         <drewnoakes-metadata-extractor.version>2.19.0</drewnoakes-metadata-extractor.version>
         <firebase-admin.version>9.2.0</firebase-admin.version>
-        <snappy.version>1.1.10.5</snappy.version>
+        <snappy.version>1.1.10.12</snappy.version>
         <rocksdbjni.version>9.10.0</rocksdbjni.version>
     </properties>
 
@@ -948,12 +948,24 @@
                                     <exclude>**/*.otf</exclude>
                                     <exclude>**/*.txt</exclude>
                                     <!-- TELEMETRA: files we author carry our own header, see the licenseSet below -->
+                                    <exclude>**/OAuth2IdentityPolicy.java</exclude>
+                                    <exclude>**/MailBrandingProvider.java</exclude>
+                                    <exclude>**/DefaultMailServiceBrandingTest.java</exclude>
+                                    <exclude>**/OAuth2IdentityPolicyTest.java</exclude>
+                                    <exclude>**/DefaultTbTelemetryServiceTest.java</exclude>
                                     <exclude>brand/**</exclude>
                                     <exclude>docs/brand/**</exclude>
                                     <exclude>telemetra/**</exclude>
                                     <exclude>**/src/app/modules/telemetra/**</exclude>
                                     <exclude>**/java/com/telemetra/**</exclude>
                                     <exclude>**/brand.models.ts</exclude>
+                                    <exclude>**/core/extensions/**</exclude>
+                                    <exclude>**/RequiredUserPolicy*.java</exclude>
+                                    <exclude>telemetra-ext/**</exclude>
+                                    <exclude>**/PasswordLoginPolicy.java</exclude>
+                                    <exclude>**/PasswordLoginNotAllowedException.java</exclude>
+                                    <exclude>**/RestAuthenticationProviderPasswordPolicyTest.java</exclude>
+                                    <exclude>**/generated/telemetra-ext/**</exclude>
                                     <exclude>.github/workflows/telemetra-*</exclude>
                                     <exclude>.github/dependabot.yml</exclude>
                                 </excludes>
@@ -962,13 +974,23 @@
                             <licenseSet>
                                 <header>${main.dir}/license-header-telemetra.txt</header>
                                 <includes>
+                                    <include>**/OAuth2IdentityPolicy.java</include>
+                                    <include>**/MailBrandingProvider.java</include>
+                                    <include>**/DefaultMailServiceBrandingTest.java</include>
+                                    <include>**/OAuth2IdentityPolicyTest.java</include>
+                                    <include>**/DefaultTbTelemetryServiceTest.java</include>
                                     <include>brand/**</include>
                                     <include>telemetra/**</include>
                                     <include>**/src/app/modules/telemetra/**</include>
                                     <include>**/java/com/telemetra/**</include>
                                     <include>**/brand.models.ts</include>
+                                    <include>**/core/extensions/**</include>
+                                    <include>**/RequiredUserPolicy*.java</include>
                                     <include>.github/workflows/telemetra-*</include>
                                     <include>.github/dependabot.yml</include>
+                                    <include>**/PasswordLoginPolicy.java</include>
+                                    <include>**/PasswordLoginNotAllowedException.java</include>
+                                    <include>**/RestAuthenticationProviderPasswordPolicyTest.java</include>
                                 </includes>
                                 <excludes>
                                     <exclude>brand/.applied</exclude>

@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.service.security.auth.rest;
 
 import lombok.extern.slf4j.Slf4j;
@@ -27,11 +29,14 @@ import org.thingsboard.server.queue.util.TbCoreComponent;
 import org.thingsboard.server.service.security.auth.AbstractAuthenticationProvider;
 import org.thingsboard.server.service.security.auth.MfaAuthenticationToken;
 import org.thingsboard.server.service.security.auth.MfaConfigurationToken;
+import org.thingsboard.server.service.security.auth.PasswordLoginPolicy;
 import org.thingsboard.server.service.security.auth.mfa.TwoFactorAuthService;
 import org.thingsboard.server.service.security.exception.UserPasswordNotValidException;
 import org.thingsboard.server.service.security.model.SecurityUser;
 import org.thingsboard.server.service.security.model.UserPrincipal;
 import org.thingsboard.server.service.security.system.SystemSecurityService;
+
+import java.util.List;
 
 @Component
 @Slf4j
@@ -42,6 +47,7 @@ public class RestAuthenticationProvider extends AbstractAuthenticationProvider {
     private final SecuritySettingsService securitySettingsService;
     private final UserService userService;
     private final TwoFactorAuthService twoFactorAuthService;
+    private List<PasswordLoginPolicy> passwordLoginPolicies = List.of();
 
     @Autowired
     public RestAuthenticationProvider(final UserService userService,
@@ -54,6 +60,11 @@ public class RestAuthenticationProvider extends AbstractAuthenticationProvider {
         this.systemSecurityService = systemSecurityService;
         this.securitySettingsService = securitySettingsService;
         this.twoFactorAuthService = twoFactorAuthService;
+    }
+
+    @Autowired(required = false)
+    public void setPasswordLoginPolicies(List<PasswordLoginPolicy> passwordLoginPolicies) {
+        this.passwordLoginPolicies = passwordLoginPolicies == null ? List.of() : List.copyOf(passwordLoginPolicies);
     }
 
     @Override
@@ -117,6 +128,12 @@ public class RestAuthenticationProvider extends AbstractAuthenticationProvider {
 
             if (user.getAuthority() == null) {
                 throw new InsufficientAuthenticationException("User has no authority assigned");
+            }
+
+            // Checked only after the password is verified, so the response never reveals
+            // whether an account exists or requires single sign-on.
+            for (PasswordLoginPolicy policy : passwordLoginPolicies) {
+                policy.checkPasswordLogin(user);
             }
 
             return new SecurityUser(user, userCredentials.isEnabled(), userPrincipal);

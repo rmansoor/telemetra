@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Injectable, NgZone } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { HttpClient } from '@angular/common/http';
@@ -24,7 +26,7 @@ import { getCurrentAuthState, getCurrentAuthUser } from './auth.selectors';
 import { Authority } from '@shared/models/authority.enum';
 import { AuthPayload, AuthState, SysParams, SysParamsState } from '@core/auth/auth.models';
 import { TranslateService } from '@ngx-translate/core';
-import { AuthUser } from '@shared/models/user.model';
+import { AuthUser, User } from '@shared/models/user.model';
 import { TimeService } from '@core/services/time.service';
 import { UtilsService } from '@core/services/utils.service';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
@@ -405,7 +407,7 @@ export class AuthService {
           loadUserSubject.next(authPayload);
           loadUserSubject.complete();
         } else if (authPayload.authUser?.userId) {
-          this.userService.getUser(authPayload.authUser.userId).subscribe(
+          this.http.get<User>('/api/auth/user', defaultHttpOptions()).subscribe(
             (user) => {
               authPayload.userDetails = user;
               authPayload.forceFullscreen = false;
@@ -440,7 +442,7 @@ export class AuthService {
   }
 
   private loadSystemParams(): Observable<SysParamsState> {
-    return this.http.get<SysParams>('/api/system/params', defaultHttpOptions()).pipe(
+    return this.http.get<SysParams>('/api/system/params', defaultHttpOptionsFromConfig({ignoreErrors: true})).pipe(
       map((sysParams) => {
         this.timeService.setMaxDatapointsLimit(sysParams.maxDatapointsLimit);
         setNullsOrderStrategy(sysParams.nullsOrderStrategy);

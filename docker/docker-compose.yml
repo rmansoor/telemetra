@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 services:
   zookeeper:
     restart: always
@@ -40,7 +42,7 @@ services:
       - tb-node.env
     volumes:
       - ./tb-node/conf:/config
-      - ./tb-node/log:/var/log/thingsboard
+      - ./tb-node/log:/var/log/telemetra
     depends_on:
       - zookeeper
       - tb-js-executor
@@ -66,7 +68,7 @@ services:
       - tb-node.env
     volumes:
       - ./tb-node/conf:/config
-      - ./tb-node/log:/var/log/thingsboard
+      - ./tb-node/log:/var/log/telemetra
     depends_on:
       - zookeeper
       - tb-js-executor
@@ -90,7 +92,7 @@ services:
       - tb-node.env
     volumes:
       - ./tb-node/conf:/config
-      - ./tb-node/log:/var/log/thingsboard
+      - ./tb-node/log:/var/log/telemetra
     depends_on:
       - zookeeper
       - tb-js-executor
@@ -112,7 +114,7 @@ services:
       - tb-node.env
     volumes:
       - ./tb-node/conf:/config
-      - ./tb-node/log:/var/log/thingsboard
+      - ./tb-node/log:/var/log/telemetra
     depends_on:
       - zookeeper
       - tb-js-executor

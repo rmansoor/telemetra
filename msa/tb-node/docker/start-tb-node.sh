@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 jarfile=${pkg.installFolder}/bin/${pkg.name}.jar
 configfile=${pkg.name}.conf
 run_user=${pkg.user}
@@ -35,7 +37,7 @@ if [ "$INSTALL_TB" == "true" ]; then
     exec java -cp ${jarfile} $JAVA_OPTS -Dloader.main=org.thingsboard.server.ThingsboardInstallApplication \
                         -Dinstall.load_demo=${loadDemo} \
                         -Dinstall.upgrade=false \
-                        -Dlogging.config=/usr/share/thingsboard/bin/install/logback.xml \
+                        -Dlogging.config=/usr/share/telemetra/bin/install/logback.xml \
                         org.springframework.boot.loader.launch.PropertiesLauncher
 
 elif [ "$UPGRADE_TB" == "true" ]; then
@@ -48,7 +50,7 @@ elif [ "$UPGRADE_TB" == "true" ]; then
     exec java -cp ${jarfile} $JAVA_OPTS -Dloader.main=org.thingsboard.server.ThingsboardInstallApplication \
                     -Dinstall.upgrade=true \
                     -Dinstall.upgrade.from_version=${fromVersion} \
-                    -Dlogging.config=/usr/share/thingsboard/bin/install/logback.xml \
+                    -Dlogging.config=/usr/share/telemetra/bin/install/logback.xml \
                     org.springframework.boot.loader.launch.PropertiesLauncher
 
 else

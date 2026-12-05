@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.controller;
 
 import com.google.common.util.concurrent.FutureCallback;
@@ -512,7 +514,12 @@ public class DeviceController extends BaseController {
         } else {
             devices = deviceService.findDevicesByTenantIdCustomerIdAndIdsAsync(tenantId, customerId, deviceIds);
         }
-        return checkNotNull(devices.get());
+        List<Device> result = checkNotNull(devices.get());
+        // Scoped operators must be checked one-by-one; the bulk DAO query only enforces tenant/customer.
+        for (Device device : result) {
+            accessControlService.checkPermission(user, Resource.DEVICE, Operation.READ, device.getId(), device);
+        }
+        return result;
     }
 
     @ApiOperation(value = "Find related devices (findDevicesByQuery)",

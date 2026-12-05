@@ -40,3 +40,7 @@ rebuild-docker.sh
 .claude
 .planning
 docs/superpowers/
+
+# Separately owned commercial extension checkout and generated UI integration
+/telemetra-ext/
+/ui-ngx/src/generated/telemetra-ext/

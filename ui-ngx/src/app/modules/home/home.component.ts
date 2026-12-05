@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { skip, startWith, Subject } from 'rxjs';
+import { Observable, skip, startWith, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 
@@ -20,6 +22,8 @@ import { RouterTabsComponent } from '@home/components/router-tabs.component';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { isDefined, isDefinedAndNotNull } from '@core/utils';
+import { APPLICATION_BRANDING, EXTENSION_WORKSPACE, ExtensionWorkspace } from '@core/extensions/branding';
+import type { ApplicationBranding } from '@core/extensions/branding';
 
 @Component({
     selector: 'tb-home',
@@ -40,6 +44,9 @@ export class HomeComponent extends PageComponent implements AfterViewInit, OnIni
   sidenavOpened = true;
 
   logo = 'assets/logo_title_white.svg';
+  branding: ApplicationBranding = {};
+  workspaceResolved = false;
+  limitedWorkspace = false;
 
   @ViewChild('sidenav')
   sidenav: MatSidenav;
@@ -62,11 +69,18 @@ export class HomeComponent extends PageComponent implements AfterViewInit, OnIni
               @Inject(WINDOW) private window: Window,
               private activeComponentService: ActiveComponentService,
               private fb: FormBuilder,
-              public breakpointObserver: BreakpointObserver) {
+              public breakpointObserver: BreakpointObserver,
+              @Inject(APPLICATION_BRANDING) private branding$: Observable<ApplicationBranding>,
+              @Inject(EXTENSION_WORKSPACE) private workspace: (auth: AuthState) => Observable<ExtensionWorkspace | null>) {
     super(store);
   }
 
   ngOnInit() {
+    this.workspace(this.authState).pipe(takeUntil(this.destroy$)).subscribe(workspace => {
+      this.limitedWorkspace = !!workspace; this.workspaceResolved = true;
+      if (workspace) { this.forceFullscreen = false; }
+    });
+    this.branding$.pipe(takeUntil(this.destroy$)).subscribe(branding => this.branding = branding);
 
     const isGtSm = this.breakpointObserver.isMatched(MediaBreakpoints['gt-sm']);
     this.sidenavMode = isGtSm ? 'side' : 'over';

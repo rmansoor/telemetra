@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.service.security.auth.oauth2;
 
 import jakarta.servlet.http.Cookie;
@@ -33,6 +35,7 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 import static org.thingsboard.server.service.security.auth.oauth2.HttpCookieOAuth2AuthorizationRequestRepository.PREV_URI_COOKIE_NAME;
@@ -48,6 +51,26 @@ public class Oauth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
     private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
     private final HttpCookieOAuth2AuthorizationRequestRepository httpCookieOAuth2AuthorizationRequestRepository;
     private final SystemSecurityService systemSecurityService;
+
+    private List<OAuth2IdentityPolicy> identityPolicies = List.of();
+
+    @Autowired(required = false)
+    public void setIdentityPolicies(List<OAuth2IdentityPolicy> identityPolicies) {
+        this.identityPolicies = List.copyOf(identityPolicies);
+    }
+
+    SecurityUser resolveIdentity(HttpServletRequest request, OAuth2AuthenticationToken token,
+                                 String accessToken, OAuth2Client client) {
+        String policyId = client.getAdditionalInfo() == null ? "" :
+                client.getAdditionalInfo().path("identityPolicy").asText("");
+        if (!policyId.isBlank()) {
+            var matches = identityPolicies.stream().filter(policy -> policyId.equals(policy.getId())).toList();
+            if (matches.size() != 1) throw new IllegalArgumentException("Single sign-on is unavailable.");
+            return matches.get(0).resolve(token, client);
+        }
+        return oauth2ClientMapperProvider.getOAuth2ClientMapperByType(client.getMapperConfig().getType())
+                .getOrCreateUserByClientPrincipal(request, token, accessToken, client);
+    }
 
     @Autowired
     public Oauth2AuthenticationSuccessHandler(final JwtTokenFactory tokenFactory,
@@ -79,9 +102,8 @@ public class Oauth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
             OAuth2AuthorizedClient oAuth2AuthorizedClient = oAuth2AuthorizedClientService.loadAuthorizedClient(
                     token.getAuthorizedClientRegistrationId(),
                     token.getPrincipal().getName());
-            OAuth2ClientMapper mapper = oauth2ClientMapperProvider.getOAuth2ClientMapperByType(oauth2Client.getMapperConfig().getType());
-            SecurityUser securityUser = mapper.getOrCreateUserByClientPrincipal(request, token, oAuth2AuthorizedClient.getAccessToken().getTokenValue(),
-                    oauth2Client);
+            SecurityUser securityUser = resolveIdentity(request, token,
+                    oAuth2AuthorizedClient.getAccessToken().getTokenValue(), oauth2Client);
 
             clearAuthenticationAttributes(request, response);
 
