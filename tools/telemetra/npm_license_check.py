@@ -3,6 +3,7 @@
 # SPDX-FileCopyrightText: Copyright Telemetra
 # SPDX-License-Identifier: Apache-2.0
 #
+
 """Fail if an installed npm package declares a denied license (BSL, SSPL, AGPL).
 
 Usage: npm_license_check.py <dir-with-node_modules> [...]
