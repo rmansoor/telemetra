@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import org.apache.tools.ant.filters.ReplaceTokens
 
 plugins {
@@ -13,6 +15,7 @@ distsDirName = "./"
 // OS Package plugin configuration
 ospackage {
     packageName = pkgName
+    maintainer = "Telemetra"
     version = "${project.version}"
     release = 1
     os = LINUX
@@ -111,7 +114,8 @@ buildRpm {
         }
     }
 
-    link("${pkgInstallFolder}/bin/${pkgName}.yml", "${pkgInstallFolder}/conf/${pkgName}.yml")
+    // The server config keeps its upstream name (spring.config.name=thingsboard).
+    link("${pkgInstallFolder}/bin/thingsboard.yml", "${pkgInstallFolder}/conf/thingsboard.yml")
     link("/etc/${pkgName}/conf", "${pkgInstallFolder}/conf")
 }
 
@@ -135,7 +139,7 @@ buildDeb {
     }
 
     configurationFile("${pkgInstallFolder}/conf/${pkgName}.conf")
-    configurationFile("${pkgInstallFolder}/conf/${pkgName}.yml")
+    configurationFile("${pkgInstallFolder}/conf/thingsboard.yml")
     configurationFile("${pkgInstallFolder}/conf/logback.xml")
     configurationFile("${pkgInstallFolder}/conf/actor-system.conf")
 
@@ -157,7 +161,8 @@ buildDeb {
         }
     }
 
-    link("${pkgInstallFolder}/bin/${pkgName}.yml", "${pkgInstallFolder}/conf/${pkgName}.yml")
+    // The server config keeps its upstream name (spring.config.name=thingsboard).
+    link("${pkgInstallFolder}/bin/thingsboard.yml", "${pkgInstallFolder}/conf/thingsboard.yml")
     link("/etc/${pkgName}/conf", "${pkgInstallFolder}/conf")
 }
 

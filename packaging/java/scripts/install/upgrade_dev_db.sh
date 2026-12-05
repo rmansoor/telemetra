@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 for i in "$@"
 do
 case $i in
@@ -21,7 +23,7 @@ fromVersion="${FROM_VERSION// }"
 
 BASE=${project.basedir}/target
 CONF_FOLDER=${BASE}/conf
-jarfile="${BASE}/thingsboard-${project.version}-boot.jar"
+jarfile="${BASE}/${pkg.name}-${project.version}-boot.jar"
 installDir=${BASE}/data
 loadDemo=true
 
