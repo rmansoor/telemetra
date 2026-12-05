@@ -12,7 +12,7 @@ if %jver% NEQ 170 GOTO JAVA_NOT_INSTALLED
 :JAVA_INSTALLED
 
 @ECHO Java 17 found!
-@ECHO Installing thingsboard ...
+@ECHO Installing ${pkg.name} ...
 
 SET loadDemo=false
 
@@ -43,7 +43,7 @@ if errorlevel 1 (
 )
 POPD
 
-"%BASE%"thingsboard.exe install
+"%BASE%"${pkg.name}.exe install
 
 @ECHO ThingsBoard installed successfully!
 
