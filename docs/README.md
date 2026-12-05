@@ -16,7 +16,7 @@ mention them by name ("verification", "decision NNN") refer to those records.
 | Durable MCP audit metadata | Opt-in persistence and tenant-admin lookup/retention locally verified | [Specification](specs/mcp-durable-audit.md); [operations](specs/mcp-audit-operations.md) | [User guide](user-guide/mcp-audit.md); [operations runbook](testing/mcp-audit-operations.md) |
 | Linux package and service rename | Implemented and locally verified (package contents, rendered images) | [Specification](specs/package-rename.md) | Upgrade notes in the specification |
 | Custom domains | Deferred; no implementation | Follow-on scope in the branding specifications | — |
-| Branded emails | Planned; no implementation | Follow-on scope in the branding specifications | — |
+| Branded account emails | Implemented and locally verified with real SMTP delivery; logos not included | [Specification](specs/branded-emails.md) | [User guide](user-guide/branding.md#branded-account-emails) |
 
 Start with the [user guides](user-guide/README.md) for everyday tasks.
 [Extension integration](extensions.md) lists the core hooks that optional
