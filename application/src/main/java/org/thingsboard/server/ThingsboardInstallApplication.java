@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server;
 
 import lombok.extern.slf4j.Slf4j;
@@ -20,7 +22,9 @@ import java.util.Arrays;
         "org.thingsboard.server.dao",
         "org.thingsboard.server.common.stats",
         "org.thingsboard.server.common.transport.config.ssl",
-        "org.thingsboard.server.cache"
+        "org.thingsboard.server.cache",
+        // Telemetra: module SQL migrations only; the module beans themselves are not started by the installer
+        "com.telemetra.platform.schema"
 })
 public class ThingsboardInstallApplication {
 

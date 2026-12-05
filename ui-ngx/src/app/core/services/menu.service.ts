@@ -12,6 +12,8 @@ import { buildUserHome, buildUserMenu, HomeSection, MenuId, MenuSection } from '
 import { Observable, ReplaySubject, Subject, Subscription } from 'rxjs';
 import { AuthState } from '@core/auth/auth.models';
 import { NavigationEnd, Router } from '@angular/router';
+import { addTelemetraMenuSections } from '@modules/telemetra/telemetra-feature.models';
+import { telemetraFeatures } from '@modules/telemetra/telemetra-features';
 
 @Injectable({
   providedIn: 'root'
@@ -55,7 +57,10 @@ export class MenuService {
       switchMap(authState => this.workspace(authState).pipe(map(workspace => ({authState, workspace}))))).subscribe(
       ({authState, workspace}) => {
         if (authState.authUser) {
-          this.currentMenuSections = workspace ? workspace.menu : buildUserMenu(authState);
+          // Telemetra: an extension workspace (restricted operators) replaces the menu entirely;
+          // otherwise the standard menu gets Telemetra feature entries (docs/platform/extension-hook.md).
+          this.currentMenuSections = workspace ? workspace.menu
+            : addTelemetraMenuSections(buildUserMenu(authState), authState.authUser.authority, telemetraFeatures);
           const extensionSections = this.extensionMenu(authState);
           if (!workspace && extensionSections.length) {
             const settingsIndex = this.currentMenuSections.findIndex(section => section.id === MenuId.settings);

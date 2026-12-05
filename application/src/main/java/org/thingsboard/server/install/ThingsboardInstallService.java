@@ -5,6 +5,7 @@
 package org.thingsboard.server.install;
 
 import lombok.extern.slf4j.Slf4j;
+import com.telemetra.platform.schema.ModuleSchemaMigrator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
@@ -80,6 +81,9 @@ public class ThingsboardInstallService {
     @Autowired
     private DatabaseSchemaSettingsService databaseSchemaVersionService;
 
+    @Autowired
+    private ModuleSchemaMigrator moduleSchemaMigrator;
+
     public void performInstall() {
         try {
             if (isUpgrade) {
@@ -103,6 +107,8 @@ public class ThingsboardInstallService {
                     entityDatabaseSchemaService.createOrUpdateDeviceInfoView(persistToTelemetry);
                     // Creates missing indexes.
                     entityDatabaseSchemaService.createDatabaseIndexes();
+                    // Telemetra: pending SQL migrations of com.telemetra modules and telemetra-ext.
+                    moduleSchemaMigrator.migrate();
 
                     // TODO: cleanup update code after each release
                     systemDataLoaderService.updateDefaultNotificationConfigs(false);
@@ -141,6 +147,9 @@ public class ThingsboardInstallService {
                 if (tsLatestDatabaseSchemaService != null) {
                     tsLatestDatabaseSchemaService.createDatabaseSchema();
                 }
+
+                log.info("Installing DataBase schema for Telemetra modules...");
+                moduleSchemaMigrator.migrate();
 
                 log.info("Loading system data...");
 

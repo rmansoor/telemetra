@@ -93,6 +93,15 @@
             <groupId>org.thingsboard</groupId>
             <artifactId>dao</artifactId>
         </dependency>
+        <!-- TELEMETRA: Community modules and the extension hook, see docs/platform/extension-hook.md -->
+        <dependency>
+            <groupId>com.telemetra</groupId>
+            <artifactId>telemetra-platform</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.telemetra</groupId>
+            <artifactId>telemetra-edition</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.thingsboard.common</groupId>
             <artifactId>queue</artifactId>
