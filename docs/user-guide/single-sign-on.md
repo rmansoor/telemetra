@@ -15,7 +15,8 @@ existing permissions.
 - SSO works only for Telemetra users you **explicitly link** to an identity in
   your provider. Telemetra links accounts by the provider's immutable subject ID,
   never by matching email addresses.
-- Password login always stays available, for recovery.
+- Password login stays available unless you [require single sign-on](#require-single-sign-on).
+  Tenant administrators can always use their password, for recovery.
 
 ## Connect your identity provider
 
@@ -50,6 +51,29 @@ identity.
 To stop someone using SSO, click **Remove** next to their link. Their password
 login is unaffected.
 
+## Require single sign-on
+
+Turn this on when linked users should always go through your identity provider, so
+its MFA and account policies can't be bypassed with a Telemetra password.
+
+1. Make sure SSO is enabled and your users are linked.
+2. Turn on **Require single sign-on for linked users** and click **Save connection**.
+
+![The identity provider connection with the Require single sign-on option](images/sso-require-toggle.png)
+
+While it's on:
+
+- Linked users who try their password see *"Your organization requires single
+  sign-on. Use the work-account sign-in option."* They can sign in with SSO as usual.
+- Users who aren't linked are not affected.
+- **Tenant administrators** can still sign in with their password, even if linked,
+  so you can always get in to fix a broken connection.
+- If you disable the SSO connection, the requirement pauses and linked users can
+  use their password again.
+
+Someone who enters a wrong password still sees the usual "Invalid username or
+password" message. The SSO message appears only after a correct password.
+
 ## For users: sign in with your work account
 
 Use your organization's sign-in URL, or your tenant's
@@ -79,6 +103,6 @@ continue until they expire, because disabling SSO does not sign anyone out.
 | Your provider isn't in the list | Ask your deployment operator to approve it. |
 | The SSO button doesn't appear on the login page | Check that SSO is enabled and saved, and that you're on your tenant's branded login page. |
 
-Not available in this version: SAML, requiring SSO for everyone, mapping roles from
+Not available in this version: SAML, requiring SSO for tenant administrators, mapping roles from
 the identity provider, and signing out of the identity provider when you sign out
 of Telemetra.
