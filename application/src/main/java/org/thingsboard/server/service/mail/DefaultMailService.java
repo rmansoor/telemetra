@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.service.mail;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -12,6 +14,7 @@ import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Lazy;
@@ -32,6 +35,7 @@ import org.thingsboard.server.common.data.ApiUsageRecordKey;
 import org.thingsboard.server.common.data.ApiUsageRecordState;
 import org.thingsboard.server.common.data.ApiUsageStateValue;
 import org.thingsboard.server.common.data.StringUtils;
+import org.thingsboard.server.common.data.User;
 import org.thingsboard.server.common.data.exception.RateLimitExceededException;
 import org.thingsboard.server.common.data.exception.ThingsboardErrorCode;
 import org.thingsboard.server.common.data.exception.ThingsboardException;
@@ -41,6 +45,7 @@ import org.thingsboard.server.common.data.limit.LimitedApi;
 import org.thingsboard.server.common.stats.TbApiUsageReportClient;
 import org.thingsboard.server.dao.exception.IncorrectParameterException;
 import org.thingsboard.server.dao.settings.AdminSettingsService;
+import org.thingsboard.server.dao.user.UserService;
 import org.thingsboard.server.service.apiusage.TbApiUsageStateService;
 
 import java.io.ByteArrayInputStream;
@@ -50,6 +55,7 @@ import java.util.Map;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.regex.Pattern;
 
 @Slf4j
 @Service
@@ -81,6 +87,25 @@ public class DefaultMailService implements MailService {
     private String mailFrom;
 
     private long timeout;
+
+    private static final String DEFAULT_BRAND_COLOR = "#348eda";
+    private static final String DEFAULT_BRAND_FOREGROUND = "#ffffff";
+    private static final Pattern HEX_COLOR = Pattern.compile("^#[0-9a-fA-F]{6}$");
+    private static final int MAX_BRAND_NAME_LENGTH = 128;
+
+    private MailBrandingProvider mailBrandingProvider;
+    private UserService userService;
+
+    @Autowired(required = false)
+    public void setMailBrandingProvider(MailBrandingProvider mailBrandingProvider) {
+        this.mailBrandingProvider = mailBrandingProvider;
+    }
+
+    @Autowired
+    @Lazy
+    public void setUserService(UserService userService) {
+        this.userService = userService;
+    }
 
     @PostConstruct
     private void init() {
@@ -127,13 +152,15 @@ public class DefaultMailService implements MailService {
 
     @Override
     public void sendActivationEmail(String activationLink, long ttlMs, String email) throws ThingsboardException {
-        String subject = messages.getMessage("activation.subject", null, Locale.US);
+        Map<String, Object> brand = brandModel(email);
+        String subject = brandedSubject("activation.subject", brand);
 
         Map<String, Object> model = new HashMap<>();
         model.put("activationLink", activationLink);
         model.put("activationLinkTtlInHours", (int) Math.ceil(ttlMs / 3600000.0));
         model.put(TARGET_EMAIL, email);
 
+        model.putAll(brand);
         String message = mergeTemplateIntoString("activation.ftl", model);
 
         sendMail(mailSender, mailFrom, email, subject, message, timeout);
@@ -142,12 +169,14 @@ public class DefaultMailService implements MailService {
     @Override
     public void sendAccountActivatedEmail(String loginLink, String email) throws ThingsboardException {
 
-        String subject = messages.getMessage("account.activated.subject", null, Locale.US);
+        Map<String, Object> brand = brandModel(email);
+        String subject = brandedSubject("account.activated.subject", brand);
 
         Map<String, Object> model = new HashMap<>();
         model.put("loginLink", loginLink);
         model.put(TARGET_EMAIL, email);
 
+        model.putAll(brand);
         String message = mergeTemplateIntoString("account.activated.ftl", model);
 
         sendMail(mailSender, mailFrom, email, subject, message, timeout);
@@ -156,13 +185,15 @@ public class DefaultMailService implements MailService {
     @Override
     public void sendResetPasswordEmail(String passwordResetLink, long ttlMs, String email) throws ThingsboardException {
 
-        String subject = messages.getMessage("reset.password.subject", null, Locale.US);
+        Map<String, Object> brand = brandModel(email);
+        String subject = brandedSubject("reset.password.subject", brand);
 
         Map<String, Object> model = new HashMap<>();
         model.put("passwordResetLink", passwordResetLink);
         model.put("passwordResetLinkTtlInHours", (int) Math.ceil(ttlMs / 3600000.0));
         model.put(TARGET_EMAIL, email);
 
+        model.putAll(brand);
         String message = mergeTemplateIntoString("reset.password.ftl", model);
 
         sendMail(mailSender, mailFrom, email, subject, message, timeout);
@@ -182,12 +213,14 @@ public class DefaultMailService implements MailService {
     @Override
     public void sendPasswordWasResetEmail(String loginLink, String email) throws ThingsboardException {
 
-        String subject = messages.getMessage("password.was.reset.subject", null, Locale.US);
+        Map<String, Object> brand = brandModel(email);
+        String subject = brandedSubject("password.was.reset.subject", brand);
 
         Map<String, Object> model = new HashMap<>();
         model.put("loginLink", loginLink);
         model.put(TARGET_EMAIL, email);
 
+        model.putAll(brand);
         String message = mergeTemplateIntoString("password.was.reset.ftl", model);
 
         sendMail(mailSender, mailFrom, email, subject, message, timeout);
@@ -246,13 +279,15 @@ public class DefaultMailService implements MailService {
 
     @Override
     public void sendAccountLockoutEmail(String lockoutEmail, String email, Integer maxFailedLoginAttempts) throws ThingsboardException {
-        String subject = messages.getMessage("account.lockout.subject", null, Locale.US);
+        Map<String, Object> brand = brandModel(email);
+        String subject = brandedSubject("account.lockout.subject", brand);
 
         Map<String, Object> model = new HashMap<>();
         model.put("lockoutAccount", lockoutEmail);
         model.put("maxFailedLoginAttempts", maxFailedLoginAttempts);
         model.put(TARGET_EMAIL, email);
 
+        model.putAll(brand);
         String message = mergeTemplateIntoString("account.lockout.ftl", model);
 
         sendMail(mailSender, mailFrom, email, subject, message, timeout);
@@ -260,14 +295,69 @@ public class DefaultMailService implements MailService {
 
     @Override
     public void sendTwoFaVerificationEmail(String email, String verificationCode, int expirationTimeSeconds) throws ThingsboardException {
-        String subject = messages.getMessage("2fa.verification.code.subject", null, Locale.US);
-        String message = mergeTemplateIntoString("2fa.verification.code.ftl", Map.of(
-                TARGET_EMAIL, email,
-                "code", verificationCode,
-                "expirationTimeSeconds", expirationTimeSeconds
-        ));
+        Map<String, Object> brand = brandModel(email);
+        String subject = brandedSubject("2fa.verification.code.subject", brand);
+        Map<String, Object> model = new HashMap<>(brand);
+        model.put(TARGET_EMAIL, email);
+        model.put("code", verificationCode);
+        model.put("expirationTimeSeconds", expirationTimeSeconds);
+        String message = mergeTemplateIntoString("2fa.verification.code.ftl", model);
 
         sendMail(mailSender, mailFrom, email, subject, message, timeout);
+    }
+
+    /**
+     * Brand values for account emails: the recipient's tenant brand when a
+     * {@link MailBrandingProvider} supplies one, otherwise the deployment brand.
+     */
+    Map<String, Object> brandModel(String email) {
+        String name = messages.getMessage("brand.name", null, "Telemetra", Locale.US);
+        String color = DEFAULT_BRAND_COLOR;
+        String foreground = DEFAULT_BRAND_FOREGROUND;
+        MailBrandingProvider.MailBranding branding = findTenantBranding(email);
+        if (branding != null) {
+            if (StringUtils.isNotBlank(branding.name())) {
+                name = sanitizeBrandName(branding.name());
+            }
+            if (isHexColor(branding.primaryColor())) {
+                color = branding.primaryColor();
+                foreground = isHexColor(branding.foregroundColor()) ? branding.foregroundColor() : DEFAULT_BRAND_FOREGROUND;
+            }
+        }
+        Map<String, Object> brand = new HashMap<>();
+        brand.put("brandName", name);
+        brand.put("brandColor", color);
+        brand.put("brandForeground", foreground);
+        return brand;
+    }
+
+    private MailBrandingProvider.MailBranding findTenantBranding(String email) {
+        if (mailBrandingProvider == null || userService == null || StringUtils.isBlank(email)) {
+            return null;
+        }
+        try {
+            User user = userService.findUserByEmail(TenantId.SYS_TENANT_ID, email);
+            if (user == null || user.getTenantId() == null || user.getTenantId().isSysTenantId()) {
+                return null;
+            }
+            return mailBrandingProvider.findBranding(user.getTenantId()).orElse(null);
+        } catch (Exception e) {
+            log.warn("Tenant mail branding lookup failed; using the deployment brand", e);
+            return null;
+        }
+    }
+
+    String brandedSubject(String key, Map<String, Object> brand) {
+        return messages.getMessage(key, new Object[]{brand.get("brandName")}, Locale.US);
+    }
+
+    private static boolean isHexColor(String value) {
+        return value != null && HEX_COLOR.matcher(value).matches();
+    }
+
+    private static String sanitizeBrandName(String name) {
+        String clean = name.replaceAll("[\\p{Cntrl}]+", " ").trim();
+        return clean.length() > MAX_BRAND_NAME_LENGTH ? clean.substring(0, MAX_BRAND_NAME_LENGTH) : clean;
     }
 
     @Override
