@@ -6351,7 +6351,8 @@ flatted@^3.2.9:
 
 "flot@https://github.com/thingsboard/flot.git#0.9-work":
   version "0.9.0-alpha"
-  resolved "https://github.com/thingsboard/flot.git#c2734540477d8b261d04ee18d4d38af3b0ecb81b"
+  uid "8f9e35eb22d9648388dc95dd72e3d962f0d7d886"
+  resolved "https://github.com/thingsboard/flot.git#8f9e35eb22d9648388dc95dd72e3d962f0d7d886"
 
 follow-redirects@^1.0.0:
   version "1.16.3"
