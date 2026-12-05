@@ -14,8 +14,9 @@ mention them by name ("verification", "decision NNN") refer to those records.
 | Read-only operators and device groups | First slice implemented and locally verified; production rollout pending | [Specification](specs/scoped-device-access.md) | [User guide](user-guide/device-groups-and-operators.md) |
 | Read-only MCP server | Local and Keycloak/HTTPS deployments verified; production rollout pending | [Implementation](specs/mcp-local-implementation.md); [remote authorization](specs/mcp-remote-authorization.md); [grant storage](specs/mcp-grant-storage.md); [Keycloak integration](specs/mcp-keycloak-integration.md); [production runtime](specs/mcp-production-runtime.md); [storage security](specs/mcp-storage-security.md); [desktop keyring](specs/mcp-desktop-keyring.md) | [User guide](user-guide/mcp.md); [test plan](testing/mcp-test-plan.md); [production install](testing/mcp-production.md); [storage security runbook](testing/mcp-storage-security.md); [soak](testing/mcp-soak.md); [desktop keyring checklist](testing/mcp-desktop-keyring.md) |
 | Durable MCP audit metadata | Opt-in persistence and tenant-admin lookup/retention locally verified | [Specification](specs/mcp-durable-audit.md); [operations](specs/mcp-audit-operations.md) | [User guide](user-guide/mcp-audit.md); [operations runbook](testing/mcp-audit-operations.md) |
+| Linux package and service rename | Implemented and locally verified (package contents, rendered images) | [Specification](specs/package-rename.md) | Upgrade notes in the specification |
 | Custom domains | Deferred; no implementation | Follow-on scope in the branding specifications | — |
-| Branded emails | Planned; no implementation | Follow-on scope in the branding specifications | — |
+| Branded account emails | Implemented and locally verified with real SMTP delivery; logos not included | [Specification](specs/branded-emails.md) | [User guide](user-guide/branding.md#branded-account-emails) |
 
 Start with the [user guides](user-guide/README.md) for everyday tasks.
 [Extension integration](extensions.md) lists the core hooks that optional
