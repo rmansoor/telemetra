@@ -1,6 +1,10 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
-import { Component, OnInit } from '@angular/core';
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LOGIN_BRANDING, LoginBrandingState } from '@core/extensions/branding';
 import { AuthService } from '@core/auth/auth.service';
 import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -10,6 +14,7 @@ import { OAuth2ClientLoginInfo } from '@shared/models/oauth2.models';
 import { validateEmail } from '@app/core/utils';
 import { PageComponent } from '@shared/components/page.component';
 import { finalize } from 'rxjs/operators';
+import { BRAND } from '@shared/models/brand.models';
 
 @Component({
     selector: 'tb-login',
@@ -20,6 +25,7 @@ import { finalize } from 'rxjs/operators';
 export class LoginComponent extends PageComponent implements OnInit {
 
   passwordViolation = false;
+  readonly deploymentName = BRAND.name;
   isLoading = false;
 
   loginFormGroup = this.fb.group({
@@ -27,6 +33,9 @@ export class LoginComponent extends PageComponent implements OnInit {
     password: ['']
   });
   oauth2Clients: Array<OAuth2ClientLoginInfo> = null;
+  loginBranding: LoginBrandingState = {status: 'default', branding: {}};
+  private readonly loginBranding$ = inject(LOGIN_BRANDING);
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(private authService: AuthService,
               public fb: UntypedFormBuilder,
@@ -36,6 +45,7 @@ export class LoginComponent extends PageComponent implements OnInit {
 
   ngOnInit() {
     this.oauth2Clients = this.authService.oauth2Clients;
+    this.loginBranding$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(state => this.loginBranding = state);
   }
 
   login(): void {

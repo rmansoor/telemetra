@@ -1,12 +1,15 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
-import { Injectable } from '@angular/core';
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+import { Inject, Injectable } from '@angular/core';
+import { EXTENSION_MENU, EXTENSION_WORKSPACE, ExtensionWorkspace } from '@core/extensions/branding';
 import { select, Store } from '@ngrx/store';
 import { AppState } from '../core.state';
 import { getCurrentOpenedMenuSections, selectAuth, selectIsAuthenticated } from '../auth/auth.selectors';
-import { filter, map, take } from 'rxjs/operators';
+import { filter, map, take, switchMap } from 'rxjs/operators';
 import { buildUserHome, buildUserMenu, HomeSection, MenuId, MenuSection } from '@core/services/menu.models';
-import { Observable, ReplaySubject, Subject } from 'rxjs';
+import { Observable, ReplaySubject, Subject, Subscription } from 'rxjs';
 import { AuthState } from '@core/auth/auth.models';
 import { NavigationEnd, Router } from '@angular/router';
 
@@ -15,6 +18,7 @@ import { NavigationEnd, Router } from '@angular/router';
 })
 export class MenuService {
 
+  private menuBuild?: Subscription;
   private currentMenuSections: Array<MenuSection>;
   private menuSections$: Subject<Array<MenuSection>> = new ReplaySubject<Array<MenuSection>>(1);
   private homeSections$: Subject<Array<HomeSection>> = new ReplaySubject<Array<HomeSection>>(1);
@@ -24,11 +28,17 @@ export class MenuService {
   );
 
   constructor(private store: Store<AppState>,
-              private router: Router) {
+              private router: Router,
+              @Inject(EXTENSION_MENU) private extensionMenu: (auth: AuthState) => MenuSection[],
+              @Inject(EXTENSION_WORKSPACE) private workspace: (auth: AuthState) => Observable<ExtensionWorkspace | null>) {
     this.store.pipe(select(selectIsAuthenticated)).subscribe(
       (authenticated: boolean) => {
         if (authenticated) {
           this.buildMenu();
+        } else {
+          this.menuBuild?.unsubscribe();
+          this.currentMenuSections = [];
+          this.menuSections$.next([]);
         }
       }
     );
@@ -40,15 +50,23 @@ export class MenuService {
   }
 
   private buildMenu() {
-    this.store.pipe(select(selectAuth), take(1)).subscribe(
-      (authState: AuthState) => {
+    this.menuBuild?.unsubscribe();
+    this.menuBuild = this.store.pipe(select(selectAuth), take(1),
+      switchMap(authState => this.workspace(authState).pipe(map(workspace => ({authState, workspace}))))).subscribe(
+      ({authState, workspace}) => {
         if (authState.authUser) {
-          this.currentMenuSections = buildUserMenu(authState);
+          this.currentMenuSections = workspace ? workspace.menu : buildUserMenu(authState);
+          const extensionSections = this.extensionMenu(authState);
+          if (!workspace && extensionSections.length) {
+            const settingsIndex = this.currentMenuSections.findIndex(section => section.id === MenuId.settings);
+            this.currentMenuSections.splice(settingsIndex < 0 ? this.currentMenuSections.length : settingsIndex,
+              0, ...extensionSections);
+          }
           this.updateOpenedMenuSections();
           this.menuSections$.next(this.currentMenuSections);
           const availableMenuSections = this.allMenuSections(this.currentMenuSections);
           this.availableMenuSections$.next(availableMenuSections);
-          const homeSections = buildUserHome(authState, availableMenuSections);
+          const homeSections = workspace ? [] : buildUserHome(authState, availableMenuSections);
           this.homeSections$.next(homeSections);
         }
       }

@@ -5,7 +5,9 @@
 
 -->
 <!-- SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md -->
-<mat-sidenav-container>
+<mat-sidenav-container [class.tb-tenant-branding]="!!branding.primaryColor"
+                       [style.--tb-brand-primary]="branding.primaryColor || null"
+                       [style.--tb-brand-foreground]="branding.foregroundColor || null">
   <mat-sidenav #sidenav class="tb-site-sidenav mat-elevation-z2"
                [disableClose]="sidenavOpened"
                (click)="sidenavClicked()"
@@ -14,7 +16,13 @@
     <header class="tb-nav-header">
       <mat-toolbar color="primary" class="tb-nav-header-toolbar">
         <div class="flex flex-auto">
-          <tb-logo [src]="logo" class="tb-logo-title"></tb-logo>
+          <tb-logo [src]="branding.logoDataUrl || (branding.displayName ? 'assets/logo_white.svg' : logo)"
+                   [label]="branding.displayName || 'Logo'" class="tb-logo-title"
+                   [class.tb-brand-logo]="!!branding.logoDataUrl || !!branding.displayName"
+                   [style.filter]="!branding.logoDataUrl && branding.foregroundColor === '#000000' ? 'brightness(0)' : null"></tb-logo>
+          @if (branding.displayName) {
+            <span class="tb-brand-name" [title]="branding.displayName">{{ branding.displayName }}</span>
+          }
         </div>
       </mat-toolbar>
     </header>
@@ -61,7 +69,7 @@
                 mat-icon-button (click)="toggleFullscreen()">
           <mat-icon class="material-icons">{{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
         </button>
-        <tb-notification-bell></tb-notification-bell>
+        <tb-notification-bell *ngIf="workspaceResolved && !limitedWorkspace"></tb-notification-bell>
         <tb-user-menu [displayUserInfo]="!displaySearchMode()"></tb-user-menu>
       </mat-toolbar>
       <mat-progress-bar color="warn" style="z-index: 10; margin-bottom: -4px; width: 100%;" mode="indeterminate"

@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.service.ws;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -15,6 +17,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.socket.CloseStatus;
@@ -41,6 +44,7 @@ import org.thingsboard.server.dao.attributes.AttributesService;
 import org.thingsboard.server.dao.tenant.TbTenantProfileCache;
 import org.thingsboard.server.dao.timeseries.TimeseriesService;
 import org.thingsboard.server.exception.UnauthorizedException;
+import org.thingsboard.server.exception.AccessDeniedException;
 import org.thingsboard.server.queue.discovery.TbServiceInfoProvider;
 import org.thingsboard.server.queue.util.TbCoreComponent;
 import org.thingsboard.server.service.security.AccessValidator;
@@ -49,6 +53,7 @@ import org.thingsboard.server.service.security.ValidationResult;
 import org.thingsboard.server.service.security.ValidationResultCode;
 import org.thingsboard.server.service.security.model.UserPrincipal;
 import org.thingsboard.server.service.security.permission.Operation;
+import org.thingsboard.server.service.security.permission.ScopedEntityAccessPolicy;
 import org.thingsboard.server.service.subscription.SubscriptionErrorCode;
 import org.thingsboard.server.service.subscription.TbAttributeSubscription;
 import org.thingsboard.server.service.subscription.TbAttributeSubscriptionScope;
@@ -133,12 +138,22 @@ public class DefaultWebSocketService implements WebSocketService {
     private final ConcurrentMap<UserId, Set<String>> regularUserSubscriptionsMap = new ConcurrentHashMap<>();
     private final ConcurrentMap<TenantId, Set<String>> publicUserSubscriptionsMap = new ConcurrentHashMap<>();
     private final ConcurrentMap<String, Map<Integer, Integer>> sessionCmdMap = new ConcurrentHashMap<>();
+    private final ConcurrentMap<String, Map<Integer, ScopedSubscription>> sessionScopedCmdMap = new ConcurrentHashMap<>();
+
+    private ScopedEntityAccessPolicy scopedEntityAccessPolicy;
 
     private ExecutorService executor;
     private ScheduledExecutorService pingExecutor;
     private String serviceId;
 
     private Map<WsCmdType, WsCmdHandler<? extends WsCmd>> cmdsHandlers;
+
+    private record ScopedSubscription(EntityId entityId, Operation operation, int subscriptionId) {}
+
+    @Autowired(required = false)
+    public void setScopedEntityAccessPolicy(ScopedEntityAccessPolicy scopedEntityAccessPolicy) {
+        this.scopedEntityAccessPolicy = scopedEntityAccessPolicy;
+    }
 
     @PostConstruct
     public void init() {
@@ -213,6 +228,10 @@ public class DefaultWebSocketService implements WebSocketService {
         for (WsCmd cmd : commandsWrapper.getCmds()) {
             log.debug("[{}][{}][{}] Processing cmd: {}", sessionId, cmd.getType(), cmd.getCmdId(), cmd);
             try {
+                if (isRestricted(sessionRef) && !isScopedCommandAllowed(cmd.getType())) {
+                    sendError(sessionRef,cmd.getCmdId(),SubscriptionErrorCode.UNAUTHORIZED,"This command is unavailable for restricted device access.");
+                    continue;
+                }
                 Optional.ofNullable(cmdsHandlers.get(cmd.getType()))
                         .ifPresent(cmdHandler -> cmdHandler.handle(sessionRef, cmd));
             } catch (TbRateLimitsException e) {
@@ -224,19 +243,31 @@ public class DefaultWebSocketService implements WebSocketService {
         }
     }
 
+    static boolean isScopedCommandAllowed(WsCmdType type) {
+        return type != null && switch(type) {
+            case ATTRIBUTES, TIMESERIES, TIMESERIES_HISTORY, ENTITY_DATA_UNSUBSCRIBE,
+                    ALARM_DATA_UNSUBSCRIBE, ENTITY_COUNT_UNSUBSCRIBE, ALARM_COUNT_UNSUBSCRIBE,
+                    ALARM_STATUS_UNSUBSCRIBE, NOTIFICATIONS_UNSUBSCRIBE -> true;
+            default -> false;
+        };
+    }
+
     private void handleWsEntityDataCmd(WebSocketSessionRef sessionRef, EntityDataCmd cmd) {
+        if (denyUnscopedRestrictedCommand(sessionRef, cmd.getCmdId())) return;
         if (validateSubscriptionCmd(sessionRef, cmd)) {
             entityDataSubService.handleCmd(sessionRef, cmd);
         }
     }
 
     private void handleWsEntityCountCmd(WebSocketSessionRef sessionRef, EntityCountCmd cmd) {
+        if (denyUnscopedRestrictedCommand(sessionRef, cmd.getCmdId())) return;
         if (validateSubscriptionCmd(sessionRef, cmd)) {
             entityDataSubService.handleCmd(sessionRef, cmd);
         }
     }
 
     private void handleWsAlarmDataCmd(WebSocketSessionRef sessionRef, AlarmDataCmd cmd) {
+        if (denyUnscopedRestrictedCommand(sessionRef, cmd.getCmdId())) return;
         if (validateSubscriptionCmd(sessionRef, cmd)) {
             entityDataSubService.handleCmd(sessionRef, cmd);
         }
@@ -247,12 +278,14 @@ public class DefaultWebSocketService implements WebSocketService {
     }
 
     private void handleWsAlarmCountCmd(WebSocketSessionRef sessionRef, AlarmCountCmd cmd) {
+        if (denyUnscopedRestrictedCommand(sessionRef, cmd.getCmdId())) return;
         if (validateCmd(sessionRef, cmd)) {
             entityDataSubService.handleCmd(sessionRef, cmd);
         }
     }
 
     private void handleWsAlarmsStatusCmd(WebSocketSessionRef sessionRef, AlarmStatusCmd cmd) {
+        if (denyUnscopedRestrictedCommand(sessionRef, cmd.getCmdId())) return;
         if (validateCmd(sessionRef, cmd)) {
             entityDataSubService.handleCmd(sessionRef, cmd);
         }
@@ -261,18 +294,49 @@ public class DefaultWebSocketService implements WebSocketService {
     @Override
     public void sendUpdate(String sessionId, int cmdId, TelemetrySubscriptionUpdate update) {
         // We substitute the subscriptionId with cmdId for old-style subscriptions.
-        doSendUpdate(sessionId, cmdId, update.withSubscriptionId(cmdId));
+        WsSessionMetaData metadata = wsSessionsMap.get(sessionId);
+        ScopedSubscription scoped = sessionScopedCmdMap.getOrDefault(sessionId, Collections.emptyMap()).get(cmdId);
+        if (metadata == null) return;
+        if (scoped == null) {
+            // A cancelled/replaced subscription must not deliver a queued update.
+            if (scopedEntityAccessPolicy != null && isRestricted(metadata.getSessionRef())) return;
+            doSendUpdate(sessionId, cmdId, update.withSubscriptionId(cmdId));
+            return;
+        }
+        accessValidator.validate(metadata.getSessionRef().getSecurityCtx(), scoped.operation(), scoped.entityId(), new FutureCallback<>() {
+            @Override
+            public void onSuccess(ValidationResult result) {
+                if (result.getResultCode() == ValidationResultCode.OK) {
+                    if (wsSessionsMap.get(sessionId) != metadata ||
+                            sessionScopedCmdMap.getOrDefault(sessionId, Collections.emptyMap()).get(cmdId) != scoped) return;
+                    sendUpdate(metadata.getSessionRef(), cmdId, update.withSubscriptionId(cmdId));
+                } else {
+                    revokeScopedSubscription(metadata.getSessionRef(), cmdId, scoped);
+                }
+            }
+
+            @Override
+            public void onFailure(Throwable error) {
+                revokeScopedSubscription(metadata.getSessionRef(), cmdId, scoped);
+            }
+        });
     }
 
     @Override
     public void sendUpdate(String sessionId, CmdUpdate update) {
+        WsSessionMetaData metadata = wsSessionsMap.get(sessionId);
+        if (metadata != null && isRestricted(metadata.getSessionRef())) {
+            // These query/count/alarm subscriptions have no group-aware query plan.
+            entityDataSubService.cancelAllSessionSubscriptions(sessionId);
+            return;
+        }
         doSendUpdate(sessionId, update.getCmdId(), update);
     }
 
     @Override
     public void sendError(WebSocketSessionRef sessionRef, int subId, SubscriptionErrorCode errorCode, String errorMsg) {
         TelemetrySubscriptionUpdate update = new TelemetrySubscriptionUpdate(subId, errorCode, errorMsg);
-        sendUpdate(sessionRef, update);
+        sendUpdate(sessionRef, subId, update);
     }
 
     private <T> void doSendUpdate(String sessionId, int cmdId, T update) {
@@ -450,7 +514,7 @@ public class DefaultWebSocketService implements WebSocketService {
                 TbAttributeSubscription sub = TbAttributeSubscription.builder()
                         .serviceId(serviceId)
                         .sessionId(sessionId)
-                        .subscriptionId(registerNewSessionSubId(sessionId, sessionRef, cmd.getCmdId()))
+                        .subscriptionId(registerNewSessionSubId(sessionId, sessionRef, cmd.getCmdId(), entityId, Operation.READ_ATTRIBUTES))
                         .tenantId(sessionRef.getSecurityCtx().getTenantId())
                         .entityId(entityId)
                         .queryTs(queryTs)
@@ -481,14 +545,14 @@ public class DefaultWebSocketService implements WebSocketService {
             public void onFailure(Throwable e) {
                 log.error(FAILED_TO_FETCH_ATTRIBUTES, e);
                 TelemetrySubscriptionUpdate update;
-                if (e instanceof UnauthorizedException) {
+                if (e instanceof UnauthorizedException || e instanceof AccessDeniedException) {
                     update = new TelemetrySubscriptionUpdate(cmd.getCmdId(), SubscriptionErrorCode.UNAUTHORIZED,
                             SubscriptionErrorCode.UNAUTHORIZED.getDefaultMsg());
                 } else {
                     update = new TelemetrySubscriptionUpdate(cmd.getCmdId(), SubscriptionErrorCode.INTERNAL_ERROR,
                             FAILED_TO_FETCH_ATTRIBUTES);
                 }
-                sendUpdate(sessionRef, update);
+                sendUpdate(sessionRef, cmd.getCmdId(), update);
             }
         };
 
@@ -499,11 +563,62 @@ public class DefaultWebSocketService implements WebSocketService {
         }
     }
 
-    private int registerNewSessionSubId(String sessionId, WebSocketSessionRef sessionRef, int cmdId) {
+    private int registerNewSessionSubId(String sessionId, WebSocketSessionRef sessionRef, int cmdId,
+                                        EntityId entityId, Operation operation) {
         var cmdMap = sessionCmdMap.computeIfAbsent(sessionId, id -> new ConcurrentHashMap<>());
         var subId = sessionRef.getSessionSubIdSeq().incrementAndGet();
         cmdMap.put(cmdId, subId);
+        sessionScopedCmdMap.computeIfAbsent(sessionId, id -> new ConcurrentHashMap<>())
+                .put(cmdId, new ScopedSubscription(entityId, operation, subId));
         return subId;
+    }
+
+    private boolean isRestricted(WebSocketSessionRef sessionRef) {
+        return scopedEntityAccessPolicy != null &&
+                scopedEntityAccessPolicy.isRestricted(sessionRef.getSecurityCtx());
+    }
+
+    private boolean denyUnscopedRestrictedCommand(WebSocketSessionRef sessionRef, int cmdId) {
+        if (!isRestricted(sessionRef)) return false;
+        sendError(sessionRef, cmdId, SubscriptionErrorCode.UNAUTHORIZED,
+                "This query is unavailable for restricted device access.");
+        return true;
+    }
+
+    private void revokeScopedSubscription(WebSocketSessionRef sessionRef, int cmdId, ScopedSubscription scoped) {
+        String sessionId = sessionRef.getSessionId();
+        Map<Integer, ScopedSubscription> scopedCommands = sessionScopedCmdMap.get(sessionId);
+        if (scopedCommands == null || !scopedCommands.remove(cmdId, scoped)) return;
+        Map<Integer, Integer> commandIds = sessionCmdMap.get(sessionId);
+        if (commandIds != null) commandIds.remove(cmdId);
+        oldSubService.cancelSubscription(sessionRef.getSecurityCtx().getTenantId(), sessionId, scoped.subscriptionId());
+        sendError(sessionRef, cmdId, SubscriptionErrorCode.UNAUTHORIZED,
+                "Device access changed; subscribe again if access is restored.");
+    }
+
+    private void sendOneShotRead(WebSocketSessionRef sessionRef, int cmdId, EntityId entityId,
+                                 Operation operation, TelemetrySubscriptionUpdate update) {
+        if (!isRestricted(sessionRef)) {
+            sendUpdate(sessionRef, cmdId, update);
+            return;
+        }
+        accessValidator.validate(sessionRef.getSecurityCtx(), operation, entityId, new FutureCallback<>() {
+            @Override
+            public void onSuccess(ValidationResult result) {
+                if (result.getResultCode() == ValidationResultCode.OK) {
+                    sendUpdate(sessionRef, cmdId, update);
+                } else {
+                    sendError(sessionRef, cmdId, SubscriptionErrorCode.UNAUTHORIZED,
+                            "Device access changed before the response was sent.");
+                }
+            }
+
+            @Override
+            public void onFailure(Throwable error) {
+                sendError(sessionRef, cmdId, SubscriptionErrorCode.UNAUTHORIZED,
+                        "Device access changed before the response was sent.");
+            }
+        });
     }
 
     private void handleWsHistoryCmd(WebSocketSessionRef sessionRef, GetHistoryCmd cmd) {
@@ -524,20 +639,21 @@ public class DefaultWebSocketService implements WebSocketService {
         FutureCallback<List<TsKvEntry>> callback = new FutureCallback<List<TsKvEntry>>() {
             @Override
             public void onSuccess(List<TsKvEntry> data) {
-                sendUpdate(sessionRef, new TelemetrySubscriptionUpdate(cmd.getCmdId(), data));
+                sendOneShotRead(sessionRef, cmd.getCmdId(), entityId, Operation.READ_TELEMETRY,
+                        new TelemetrySubscriptionUpdate(cmd.getCmdId(), data));
             }
 
             @Override
             public void onFailure(Throwable e) {
                 TelemetrySubscriptionUpdate update;
-                if (UnauthorizedException.class.isInstance(e)) {
+                if (e instanceof UnauthorizedException || e instanceof AccessDeniedException) {
                     update = new TelemetrySubscriptionUpdate(cmd.getCmdId(), SubscriptionErrorCode.UNAUTHORIZED,
                             SubscriptionErrorCode.UNAUTHORIZED.getDefaultMsg());
                 } else {
                     update = new TelemetrySubscriptionUpdate(cmd.getCmdId(), SubscriptionErrorCode.INTERNAL_ERROR,
                             FAILED_TO_FETCH_DATA);
                 }
-                sendUpdate(sessionRef, update);
+                sendUpdate(sessionRef, cmd.getCmdId(), update);
             }
         };
         accessValidator.validate(sessionRef.getSecurityCtx(), Operation.READ_TELEMETRY, entityId,
@@ -563,7 +679,7 @@ public class DefaultWebSocketService implements WebSocketService {
                 TbAttributeSubscription sub = TbAttributeSubscription.builder()
                         .serviceId(serviceId)
                         .sessionId(sessionId)
-                        .subscriptionId(registerNewSessionSubId(sessionId, sessionRef, cmd.getCmdId()))
+                        .subscriptionId(registerNewSessionSubId(sessionId, sessionRef, cmd.getCmdId(), entityId, Operation.READ_ATTRIBUTES))
                         .tenantId(sessionRef.getSecurityCtx().getTenantId())
                         .entityId(entityId)
                         .queryTs(queryTs)
@@ -672,14 +788,14 @@ public class DefaultWebSocketService implements WebSocketService {
             @Override
             public void onFailure(Throwable e) {
                 TelemetrySubscriptionUpdate update;
-                if (UnauthorizedException.class.isInstance(e)) {
+                if (e instanceof UnauthorizedException || e instanceof AccessDeniedException) {
                     update = new TelemetrySubscriptionUpdate(cmd.getCmdId(), SubscriptionErrorCode.UNAUTHORIZED,
                             SubscriptionErrorCode.UNAUTHORIZED.getDefaultMsg());
                 } else {
                     update = new TelemetrySubscriptionUpdate(cmd.getCmdId(), SubscriptionErrorCode.INTERNAL_ERROR,
                             FAILED_TO_FETCH_DATA);
                 }
-                sendUpdate(sessionRef, update);
+                sendUpdate(sessionRef, cmd.getCmdId(), update);
             }
         };
         accessValidator.validate(sessionRef.getSecurityCtx(), Operation.READ_TELEMETRY, entityId,
@@ -690,7 +806,7 @@ public class DefaultWebSocketService implements WebSocketService {
         return TbTimeSeriesSubscription.builder()
                 .serviceId(serviceId)
                 .sessionId(sessionId)
-                .subscriptionId(registerNewSessionSubId(sessionId, sessionRef, cmd.getCmdId()))
+                .subscriptionId(registerNewSessionSubId(sessionId, sessionRef, cmd.getCmdId(), entityId, Operation.READ_TELEMETRY))
                 .tenantId(sessionRef.getSecurityCtx().getTenantId())
                 .entityId(entityId)
                 .updateProcessor((subscription, update) -> {
@@ -748,6 +864,7 @@ public class DefaultWebSocketService implements WebSocketService {
             cleanupSessionById(tenantId, sessionId);
         } else {
             Integer subId = sessionCmdMap.getOrDefault(sessionId, Collections.emptyMap()).remove(cmd.getCmdId());
+            sessionScopedCmdMap.getOrDefault(sessionId, Collections.emptyMap()).remove(cmd.getCmdId());
             if (subId == null) {
                 log.trace("[{}][{}][{}] Failed to lookup subscription id mapping", tenantId, sessionId, cmd.getCmdId());
                 subId = cmd.getCmdId();
@@ -760,6 +877,7 @@ public class DefaultWebSocketService implements WebSocketService {
         wsSessionsMap.remove(sessionId);
         oldSubService.cancelAllSessionSubscriptions(tenantId, sessionId);
         sessionCmdMap.remove(sessionId);
+        sessionScopedCmdMap.remove(sessionId);
         entityDataSubService.cancelAllSessionSubscriptions(sessionId);
     }
 
@@ -831,7 +949,7 @@ public class DefaultWebSocketService implements WebSocketService {
     }
 
     private void sendUpdate(WebSocketSessionRef sessionRef, TelemetrySubscriptionUpdate update) {
-        sendUpdate(sessionRef, update.getSubscriptionId(), update);
+        sendUpdate(sessionRef.getSessionId(), update.getSubscriptionId(), update);
     }
 
     private void sendUpdate(WebSocketSessionRef sessionRef, int cmdId, Object update) {

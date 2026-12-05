@@ -12,8 +12,8 @@ The product name and brand settings live in `brand/brand.json`. To change them, 
 | Path | What it is |
 |---|---|
 | `PROVENANCE.md` | Upstream baseline, licensing rationale and change log. Read this first. |
+| `docs/README.md` | Feature status, specifications, runbooks and user guides. |
 | `docs/CLEAN_ROOM.md` | Rules for building features that also exist in upstream 4.4+. Required reading for contributors. |
-| `docs/phase-0.md` | Phase 0 plan, status and follow-ups. |
 | `docs/connectivity.md` | Every outbound connection the platform makes by default. |
 | `brand/` | Brand configuration and the script that applies it. |
 | `NOTICE` | Attribution required by the Apache License. |
@@ -40,7 +40,7 @@ cd docker
 ./docker-start-services.sh
 ```
 
-Images come from `ghcr.io/crosswalk-data/telemetra` (set in `docker/.env`).
+Images come from `ghcr.io/rmansoor/telemetra` (set in `docker/.env`).
 
 ## Branches
 

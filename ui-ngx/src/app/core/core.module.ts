@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { NgModule } from '@angular/core';
 import { CommonModule, IMAGE_CONFIG } from '@angular/common';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -27,6 +29,7 @@ import { HotkeyModule } from 'angular2-hotkeys';
 import { TranslateDefaultParser } from '@core/translate/translate-default-parser';
 import { TranslateDefaultLoader } from '@core/translate/translate-default-loader';
 import { EntityConflictInterceptor } from '@core/interceptors/entity-conflict.interceptor';
+import { extensionProviders } from '@telemetra/extensions';
 
 @NgModule({ exports: [], imports: [CommonModule,
         MatDialogModule,
@@ -92,7 +95,8 @@ import { EntityConflictInterceptor } from '@core/interceptors/entity-conflict.in
               disableImageSizeWarning: true,
               disableImageLazyLoadWarning: true
             }
-       }
+       },
+        ...extensionProviders
     ] })
 export class CoreModule {
 }

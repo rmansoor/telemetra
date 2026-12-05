@@ -11,15 +11,13 @@ and the mobile app.
 
 ## Specs in this folder
 
-| Spec | Feature | Edition |
-|---|---|---|
-| [`a-track-overview.md`](a-track-overview.md), [`a-track-decisions.md`](a-track-decisions.md) | Track A plan and product owner decisions | — |
-| [`a0-change-plans.md`](a0-change-plans.md) | A0 Change plans | Community core; paid parts Standard / Enterprise |
-| [`a1-mcp-server.md`](a1-mcp-server.md) | A1 MCP endpoint | Community; proposal tools Standard |
-| [`a2-solution-builder-cli.md`](a2-solution-builder-cli.md) | A2 Solution builder CLI | Community; AI commands Enterprise |
-| [`a3-in-app-assistant.md`](a3-in-app-assistant.md) | A3 In-app assistant | Enterprise; platform hooks Community |
-| [`p0-design-system.md`](p0-design-system.md) | P0 Telemetra design system (Copper Line) | Community |
-| [`p1-white-labeling.md`](p1-white-labeling.md) | P1 White-labeling | Standard; system brand OEM |
+| Spec | Feature |
+|---|---|
+| `tenant-branding.md`, `tenant-login-branding.md` | Tenant branding and branded login pages |
+| `enterprise-sso.md` | Enterprise SSO (OIDC) |
+| `scim-provisioning.md` | SCIM user provisioning |
+| `scoped-device-access.md` | Read-only operators and device groups |
+| `mcp-*.md` | Read-only MCP server, its deployment, storage and audit |
 
 ## How to write one
 

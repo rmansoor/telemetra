@@ -2,7 +2,7 @@
 
 Chosen on 2026-10-25 from three directions (Field Instrument, Control Room,
 Copper Line). The reference screen is
-[`copper-line-mockup.html`](copper-line-mockup.html): a gas network overview
+`copper-line-mockup.html`: a gas network overview
 with sample data, in the design canvas's component format (open it in the
 canvas, or read it as HTML).
 

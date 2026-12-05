@@ -1,21 +1,32 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Title } from '@angular/platform-browser';
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { filter } from 'rxjs/operators';
-
-import { environment as env } from '@env/environment';
+import { BehaviorSubject, combineLatest, Observable, Subscription } from 'rxjs';
+import { APPLICATION_BRANDING, ApplicationBranding } from '@core/extensions/branding';
+import { BRAND } from '@shared/models/brand.models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TitleService {
+  private readonly pageTitle = new BehaviorSubject<string>('');
+  private translation: Subscription;
+
   constructor(
     private translate: TranslateService,
-    private title: Title
-  ) {}
+    private title: Title,
+    @Inject(APPLICATION_BRANDING) branding$: Observable<ApplicationBranding>
+  ) {
+    combineLatest([branding$, this.pageTitle]).subscribe(([branding, pageTitle]) => {
+      const name = branding.displayName || BRAND.name;
+      this.title.setTitle(pageTitle ? `${name} | ${pageTitle}` : name);
+    });
+  }
 
   setTitle(
     snapshot: ActivatedRouteSnapshot,
@@ -27,15 +38,15 @@ export class TitleService {
     }
     const { title } = lastChild.data;
     const translate = lazyTranslate || this.translate;
+    this.translation?.unsubscribe();
     if (title) {
-      translate
+      this.translation = translate
         .get(title)
-        .pipe(filter(translatedTitle => translatedTitle !== title))
         .subscribe(translatedTitle =>
-          this.title.setTitle(`${env.appTitle} | ${translatedTitle}`)
+          this.pageTitle.next(translatedTitle || title)
         );
     } else {
-      this.title.setTitle(env.appTitle);
+      this.pageTitle.next('');
     }
   }
 }

@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { inject, NgModule } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn, Router, RouterModule, RouterStateSnapshot, Routes } from '@angular/router';
 
@@ -101,6 +103,16 @@ const routes: Routes = [
       title: 'login.two-factor-authentication',
       auth: [Authority.MFA_CONFIGURATION_TOKEN],
       module: 'public'
+    },
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'login/:tenantSlug',
+    component: LoginComponent,
+    data: {
+      title: 'login.login',
+      module: 'public',
+      tenantBranding: true
     },
     canActivate: [AuthGuard]
   },
