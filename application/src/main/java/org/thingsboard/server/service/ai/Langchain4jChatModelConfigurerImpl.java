@@ -1,8 +1,14 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.service.ai;
 
 import com.google.auth.oauth2.GoogleCredentials;
+import com.telemetra.ai.guard.AiEndpointGuard;
+import com.telemetra.ai.guard.AiEndpointGuardConfiguration;
+import com.telemetra.ai.guard.GuardedModelEgress;
+import com.telemetra.ai.guard.ModelEndpoints;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import dev.langchain4j.model.anthropic.AnthropicChatModel;
 import dev.langchain4j.model.azure.AzureOpenAiChatModel;
@@ -14,6 +20,7 @@ import dev.langchain4j.model.mistralai.MistralAiChatModel;
 import dev.langchain4j.model.ollama.OllamaChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 import dev.langchain4j.model.openaiofficial.OpenAiOfficialChatModel;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 import org.thingsboard.common.util.SsrfProtectionValidator;
@@ -45,12 +52,25 @@ import java.util.Base64;
 import static java.util.Collections.singletonMap;
 
 @Component
+// TELEMETRA: registers the model endpoint guard until com.telemetra.* is component-scanned by the platform hook
+@Import(AiEndpointGuardConfiguration.class)
 class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigurer {
+
+    // TELEMETRA: every model is built through the endpoint guard (A3-S17): its URL fields are checked against the
+    // allowlist, resolved and pinned; providers built on langchain4j's HTTP client connect only to the pinned
+    // addresses and never follow redirects.
+    private final AiEndpointGuard endpointGuard;
+
+    Langchain4jChatModelConfigurerImpl(AiEndpointGuard endpointGuard) {
+        this.endpointGuard = endpointGuard;
+    }
 
     @Override
     public ChatModel configureChatModel(OpenAiChatModelConfig chatModelConfig) {
         validateBaseUrl(chatModelConfig.providerConfig().baseUrl());
+        GuardedModelEgress egress = endpointGuard.prepareRequest(chatModelConfig);
         return OpenAiChatModel.builder()
+                .httpClientBuilder(egress.httpClientBuilder())
                 .baseUrl(chatModelConfig.providerConfig().baseUrl())
                 .apiKey(chatModelConfig.providerConfig().apiKey())
                 .modelName(chatModelConfig.modelId())
@@ -68,6 +88,7 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
     public ChatModel configureChatModel(AzureOpenAiChatModelConfig chatModelConfig) {
         AzureOpenAiProviderConfig providerConfig = chatModelConfig.providerConfig();
         validateBaseUrl(providerConfig.endpoint());
+        endpointGuard.prepareRequest(chatModelConfig); // checked and resolved; the Azure SDK client does not take the pinned client
         return AzureOpenAiChatModel.builder()
                 .endpoint(providerConfig.endpoint())
                 .serviceVersion(providerConfig.serviceVersion())
@@ -85,6 +106,7 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
 
     @Override
     public ChatModel configureChatModel(GoogleAiGeminiChatModelConfig chatModelConfig) {
+        endpointGuard.prepareRequest(chatModelConfig); // checked and resolved; the Google SDK client does not take the pinned client
         return GoogleGenAiChatModel.builder()
                 .apiKey(chatModelConfig.providerConfig().apiKey())
                 .modelName(chatModelConfig.modelId())
@@ -101,6 +123,7 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
 
     @Override
     public ChatModel configureChatModel(GoogleVertexAiGeminiChatModelConfig chatModelConfig) {
+        endpointGuard.prepareRequest(chatModelConfig); // checked and resolved; the Google SDK client does not take the pinned client
         GoogleCredentials credentials;
         try {
             credentials = ServiceAccountCredentials
@@ -127,7 +150,10 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
 
     @Override
     public ChatModel configureChatModel(MistralAiChatModelConfig chatModelConfig) {
+        GuardedModelEgress egress = endpointGuard.prepareRequest(chatModelConfig);
         return MistralAiChatModel.builder()
+                .baseUrl(ModelEndpoints.MISTRAL_AI_URL)
+                .httpClientBuilder(egress.httpClientBuilder())
                 .apiKey(chatModelConfig.providerConfig().apiKey())
                 .modelName(chatModelConfig.modelId())
                 .temperature(chatModelConfig.temperature())
@@ -142,7 +168,10 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
 
     @Override
     public ChatModel configureChatModel(AnthropicChatModelConfig chatModelConfig) {
+        GuardedModelEgress egress = endpointGuard.prepareRequest(chatModelConfig);
         return AnthropicChatModel.builder()
+                .baseUrl(ModelEndpoints.ANTHROPIC_URL)
+                .httpClientBuilder(egress.httpClientBuilder())
                 .apiKey(chatModelConfig.providerConfig().apiKey())
                 .modelName(chatModelConfig.modelId())
                 .temperature(chatModelConfig.temperature())
@@ -157,6 +186,7 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
     @Override
     public ChatModel configureChatModel(AmazonBedrockChatModelConfig chatModelConfig) {
         AmazonBedrockProviderConfig providerConfig = chatModelConfig.providerConfig();
+        endpointGuard.prepareRequest(chatModelConfig); // checked and resolved; the AWS SDK client does not take the pinned client
 
         var credentialsProvider = StaticCredentialsProvider.create(
                 AwsBasicCredentials.create(providerConfig.accessKeyId(), providerConfig.secretAccessKey())
@@ -184,6 +214,7 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
 
     @Override
     public ChatModel configureChatModel(GitHubModelsChatModelConfig chatModelConfig) {
+        endpointGuard.prepareRequest(chatModelConfig); // checked and resolved; the OpenAI SDK client does not take the pinned client
         return OpenAiOfficialChatModel.builder()
                 .isGitHubModels(true)
                 .strictJsonSchema(true)
@@ -202,8 +233,10 @@ class Langchain4jChatModelConfigurerImpl implements Langchain4jChatModelConfigur
     @Override
     public ChatModel configureChatModel(OllamaChatModelConfig chatModelConfig) {
         validateBaseUrl(chatModelConfig.providerConfig().baseUrl());
+        GuardedModelEgress egress = endpointGuard.prepareRequest(chatModelConfig);
         var builder = OllamaChatModel.builder()
                 .baseUrl(chatModelConfig.providerConfig().baseUrl())
+                .httpClientBuilder(egress.httpClientBuilder())
                 .modelName(chatModelConfig.modelId())
                 .temperature(chatModelConfig.temperature())
                 .topP(chatModelConfig.topP())

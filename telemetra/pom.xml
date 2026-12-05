@@ -23,12 +23,31 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <main.dir>${basedir}/..</main.dir>
+        <wiremock.version>2.35.2</wiremock.version>
     </properties>
 
     <modules>
         <module>edition</module>
         <module>platform</module>
+        <module>ai-egress</module>
+        <module>ai-guard</module>
     </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.telemetra</groupId>
+                <artifactId>telemetra-ai-egress</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.tomakehurst</groupId>
+                <artifactId>wiremock-jre8-standalone</artifactId>
+                <version>${wiremock.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <build>
         <plugins>
@@ -45,6 +64,7 @@
                                 <exclude>**/*.json</exclude>
                                 <exclude>**/*.imports</exclude>
                                 <exclude>**/META-INF/services/**</exclude>
+                                <exclude>**/*.txt</exclude>
                             </excludes>
                         </licenseSet>
                     </licenseSets>

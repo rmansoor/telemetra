@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { defaultHttpOptionsFromConfig, RequestConfig } from '@core/http/http-utils';
@@ -35,6 +37,11 @@ export class AiModelService {
 
   public checkConnectivity(aiModelWithUserMsg: AiModelWithUserMsg, config?: RequestConfig): Observable<CheckConnectivityResult> {
     return this.http.post<CheckConnectivityResult>('/api/ai/model/chat', aiModelWithUserMsg, defaultHttpOptionsFromConfig(config));
+  }
+
+  // TELEMETRA: ad-hoc chat is disabled by default (A3-S17); check a saved model with its stored configuration
+  public checkSavedAiModel(aiModelId: string, config?: RequestConfig): Observable<CheckConnectivityResult> {
+    return this.http.post<CheckConnectivityResult>(`/api/ai/model/${aiModelId}/check`, null, defaultHttpOptionsFromConfig(config));
   }
 
 }

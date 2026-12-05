@@ -1,8 +1,12 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.controller;
 
 import com.google.common.util.concurrent.ListenableFuture;
+import com.telemetra.ai.egress.EndpointNotAllowedException;
+import com.telemetra.ai.guard.AiEndpointGuard;
 import dev.langchain4j.model.chat.request.ChatRequest;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -22,7 +26,11 @@ import org.springframework.web.context.request.async.DeferredResult;
 import org.thingsboard.server.common.data.ai.AiModel;
 import org.thingsboard.server.common.data.ai.dto.TbChatRequest;
 import org.thingsboard.server.common.data.ai.dto.TbChatResponse;
+import org.thingsboard.server.common.data.ai.dto.TbContent;
+import org.thingsboard.server.common.data.ai.dto.TbUserMessage;
+import org.thingsboard.server.common.data.ai.model.AiModelConfig;
 import org.thingsboard.server.common.data.ai.model.chat.AiChatModelConfig;
+import org.thingsboard.server.common.data.exception.ThingsboardErrorCode;
 import org.thingsboard.server.common.data.exception.ThingsboardException;
 import org.thingsboard.server.common.data.id.AiModelId;
 import org.thingsboard.server.common.data.page.PageData;
@@ -33,6 +41,7 @@ import org.thingsboard.server.service.security.permission.Operation;
 import org.thingsboard.server.service.security.permission.Resource;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -53,6 +62,11 @@ import static org.thingsboard.server.controller.ControllerConstants.TENANT_AUTHO
 class AiModelController extends BaseController {
 
     private final AiChatModelService aiChatModelService;
+    // TELEMETRA: model endpoint allowlist (A3-S17)
+    private final AiEndpointGuard aiEndpointGuard;
+
+    private static final String CHECK_PROMPT = "Reply with the single word OK.";
+    private static final int CHECK_TIMEOUT_SECONDS = 20;
 
     @ApiOperation(
             value = "Create or update AI model (saveAiModel)",
@@ -68,6 +82,7 @@ class AiModelController extends BaseController {
         var user = getCurrentUser();
         model.setTenantId(user.getTenantId());
         checkEntity(model.getId(), model, Resource.AI_MODEL);
+        checkEndpointAllowed(model.getConfiguration());
         return tbAiModelService.save(model, user);
     }
 
@@ -150,9 +165,45 @@ class AiModelController extends BaseController {
     )
     @PreAuthorize("hasAuthority('TENANT_ADMIN')")
     @PostMapping("/chat")
-    public DeferredResult<TbChatResponse> sendChatRequest(@Valid @RequestBody TbChatRequest tbChatRequest) {
-        ChatRequest langChainChatRequest = tbChatRequest.toLangChainChatRequest();
-        AiChatModelConfig<?> chatModelConfig = tbChatRequest.chatModelConfig();
+    public DeferredResult<TbChatResponse> sendChatRequest(@Valid @RequestBody TbChatRequest tbChatRequest) throws ThingsboardException {
+        // TELEMETRA: ad-hoc chat with a caller-supplied configuration is off by default; when on, the endpoint must be allowed
+        if (!aiEndpointGuard.isAdHocChatEnabled()) {
+            throw new ThingsboardException("Ad-hoc chat is disabled; check a saved model with POST /api/ai/model/{modelUuid}/check",
+                    ThingsboardErrorCode.ITEM_NOT_FOUND);
+        }
+        checkEndpointAllowed(tbChatRequest.chatModelConfig());
+        return sendChatRequest(tbChatRequest.toLangChainChatRequest(), tbChatRequest.chatModelConfig());
+    }
+
+    // TELEMETRA: check connection of a saved model with its stored configuration (A3-S17-C9)
+    @ApiOperation(
+            value = "Check a saved AI model (checkAiModel)",
+            notes = "Sends a short test prompt to the saved AI model with its stored configuration and returns either " +
+                    "the generated answer or an error envelope. The model endpoint must be on the system administrator's allowlist." +
+                    TENANT_AUTHORITY_PARAGRAPH
+    )
+    @PreAuthorize("hasAuthority('TENANT_ADMIN')")
+    @PostMapping("/{modelUuid}/check")
+    public DeferredResult<TbChatResponse> checkAiModel(
+            @Parameter(
+                    description = "ID of the AI model record",
+                    required = true,
+                    example = "de7900d4-30e2-11f0-9cd2-0242ac120002"
+            )
+            @PathVariable UUID modelUuid
+    ) throws ThingsboardException {
+        AiModel model = checkAiModelId(new AiModelId(modelUuid), Operation.READ);
+        if (!(model.getConfiguration() instanceof AiChatModelConfig<?> chatModelConfig)) {
+            throw new ThingsboardException("Only chat models can be checked", ThingsboardErrorCode.BAD_REQUEST_PARAMS);
+        }
+        checkEndpointAllowed(chatModelConfig);
+        var checkRequest = new TbChatRequest(null,
+                new TbUserMessage(List.of(new TbContent.TbTextContent(CHECK_PROMPT))), chatModelConfig);
+        return sendChatRequest(checkRequest.toLangChainChatRequest(),
+                chatModelConfig.withTimeoutSeconds(CHECK_TIMEOUT_SECONDS).withMaxRetries(0));
+    }
+
+    private DeferredResult<TbChatResponse> sendChatRequest(ChatRequest langChainChatRequest, AiChatModelConfig<?> chatModelConfig) {
 
         ListenableFuture<TbChatResponse> future = aiChatModelService.sendChatRequestAsync(chatModelConfig, langChainChatRequest)
                 .transform(chatResponse -> (TbChatResponse) new TbChatResponse.Success(chatResponse.aiMessage().text()), directExecutor())
@@ -160,6 +211,17 @@ class AiModelController extends BaseController {
 
         Integer requestTimeoutSeconds = chatModelConfig.timeoutSeconds();
         return requestTimeoutSeconds != null ? wrapFuture(future, Duration.ofSeconds(requestTimeoutSeconds).toMillis()) : wrapFuture(future);
+    }
+
+    private void checkEndpointAllowed(AiModelConfig config) throws ThingsboardException {
+        if (config == null) {
+            return; // rejected by validation
+        }
+        try {
+            aiEndpointGuard.checkConfig(config);
+        } catch (EndpointNotAllowedException e) {
+            throw new ThingsboardException(e.getMessage(), ThingsboardErrorCode.BAD_REQUEST_PARAMS);
+        }
     }
 
 }
