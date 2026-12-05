@@ -957,6 +957,9 @@
                                     <exclude>**/core/extensions/**</exclude>
                                     <exclude>**/RequiredUserPolicy*.java</exclude>
                                     <exclude>telemetra-ext/**</exclude>
+                                    <exclude>**/PasswordLoginPolicy.java</exclude>
+                                    <exclude>**/PasswordLoginNotAllowedException.java</exclude>
+                                    <exclude>**/RestAuthenticationProviderPasswordPolicyTest.java</exclude>
                                     <exclude>**/generated/telemetra-ext/**</exclude>
                                     <exclude>.github/workflows/telemetra-*</exclude>
                                     <exclude>.github/dependabot.yml</exclude>
@@ -976,6 +979,9 @@
                                     <include>**/RequiredUserPolicy*.java</include>
                                     <include>.github/workflows/telemetra-*</include>
                                     <include>.github/dependabot.yml</include>
+                                    <include>**/PasswordLoginPolicy.java</include>
+                                    <include>**/PasswordLoginNotAllowedException.java</include>
+                                    <include>**/RestAuthenticationProviderPasswordPolicyTest.java</include>
                                 </includes>
                                 <excludes>
                                     <exclude>brand/.applied</exclude>
