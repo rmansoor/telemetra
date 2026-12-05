@@ -17,7 +17,9 @@ issue is fixed.
 
 ## Supported versions
 
-Only the latest release on `product/main` receives security fixes.
+Only the latest release on `product/main` receives security fixes. The proposed
+patch process, response targets and support window for the 4.3 base line are in
+[docs/security-patch-process.md](docs/security-patch-process.md).
 
 ## How we track vulnerabilities
 
