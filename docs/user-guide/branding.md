@@ -17,6 +17,8 @@ your users.
   navigation color.
 - **Your published login page**, if you publish one, shows the saved name, logo
   and color to anyone who opens its address.
+- **Account emails** to your tenant's users use your name and color. See
+  [Branded account emails](#branded-account-emails).
 - **Not affected:** system administration, public dashboards, the default
   `/login` page, and dashboard designs, which keep their own colors. Other
   tenants never see your brand.
@@ -87,6 +89,22 @@ branding is not affected.
 
   ![The branded login page on a phone-sized screen](images/login-branded-mobile.png)
 
+## Branded account emails
+
+Account emails to your tenant's users carry your saved organization name and color:
+account activation, account activated, password reset requested, password was
+reset, account lockout and two-factor verification codes. Your name appears in the
+subject, heading text and sign-off, and your color on the heading and button.
+
+![A password reset email with the tenant's name and color](images/email-branded-reset.png)
+
+There's nothing extra to set up: emails follow your saved brand as soon as you save
+it. If you clear your name or color, emails go back to the deployment defaults.
+System administrator emails always use the deployment brand.
+
+Logos are not included in emails in this version, because many email clients block
+embedded images.
+
 ## What customer users see
 
 Customer users see your brand but cannot change it. The **Tenant branding** page is
@@ -106,4 +124,4 @@ not in their menu, and opening its address directly shows **Access Forbidden**.
 | The editor shows a loading error | The branding service is unavailable. Try again later or contact your deployment operator. |
 | A slug is rejected | Use 3–63 lowercase letters, digits or internal hyphens, and pick one no other tenant uses. |
 
-Not yet available: custom domains and branded emails.
+Not yet available: custom domains, and logos in emails.
