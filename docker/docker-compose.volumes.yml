@@ -3,19 +3,21 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 services:
   tb-core1:
     volumes:
-      - tb-log-volume:/var/log/thingsboard
+      - tb-log-volume:/var/log/telemetra
   tb-core2:
     volumes:
-      - tb-log-volume:/var/log/thingsboard
+      - tb-log-volume:/var/log/telemetra
   tb-rule-engine1:
     volumes:
-      - tb-log-volume:/var/log/thingsboard
+      - tb-log-volume:/var/log/telemetra
   tb-rule-engine2:
     volumes:
-      - tb-log-volume:/var/log/thingsboard
+      - tb-log-volume:/var/log/telemetra
   tb-coap-transport:
     volumes:
       - tb-coap-transport-log-volume:/var/log/tb-coap-transport

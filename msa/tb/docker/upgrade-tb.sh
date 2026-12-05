@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 start-db.sh
 
 CONF_FOLDER="${pkg.installFolder}/conf"
@@ -17,7 +19,7 @@ echo "Starting ThingsBoard upgrade ..."
 java -cp ${jarfile} $JAVA_OPTS -Dloader.main=org.thingsboard.server.ThingsboardInstallApplication \
                 -Dspring.jpa.hibernate.ddl-auto=none \
                 -Dinstall.upgrade=true \
-                -Dlogging.config=/usr/share/thingsboard/bin/install/logback.xml \
+                -Dlogging.config=/usr/share/telemetra/bin/install/logback.xml \
                 org.springframework.boot.loader.launch.PropertiesLauncher
 
 stop-db.sh

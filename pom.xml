@@ -58,7 +58,7 @@
              module depends on the ZIP artifact, so this flag can be toggled freely without
              breaking downstream modules. -->
         <pkg.skip.zip>false</pkg.skip.zip>
-        <pkg.user>thingsboard</pkg.user>
+        <pkg.user>telemetra</pkg.user>
         <pkg.implementationTitle>${project.name}</pkg.implementationTitle>
         <pkg.unixLogFolder>/var/log/${pkg.name}</pkg.unixLogFolder>
         <pkg.installFolder>/usr/share/${pkg.name}</pkg.installFolder>
@@ -185,7 +185,7 @@
         <weisj-jsvg.version>1.6.1</weisj-jsvg.version>
         <drewnoakes-metadata-extractor.version>2.19.0</drewnoakes-metadata-extractor.version>
         <firebase-admin.version>9.2.0</firebase-admin.version>
-        <snappy.version>1.1.10.5</snappy.version>
+        <snappy.version>1.1.10.12</snappy.version>
         <rocksdbjni.version>9.10.0</rocksdbjni.version>
     </properties>
 
