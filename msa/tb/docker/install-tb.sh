@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
+
 while [[ $# -gt 0 ]]
 do
 key="$1"
@@ -40,5 +42,5 @@ java -cp ${jarfile} $JAVA_OPTS -Dloader.main=org.thingsboard.server.ThingsboardI
                     -Dinstall.load_demo=${loadDemo} \
                     -Dspring.jpa.hibernate.ddl-auto=none \
                     -Dinstall.upgrade=false \
-                    -Dlogging.config=/usr/share/thingsboard/bin/install/logback.xml \
+                    -Dlogging.config=/usr/share/telemetra/bin/install/logback.xml \
                     org.springframework.boot.loader.launch.PropertiesLauncher
