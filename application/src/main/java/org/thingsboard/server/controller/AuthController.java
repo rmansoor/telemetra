@@ -1,11 +1,14 @@
 // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
 // SPDX-License-Identifier: Apache-2.0
+
+// SPDX-FileContributor: Modified by Telemetra, see MODIFICATIONS.md
 package org.thingsboard.server.controller;
 
 import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
@@ -36,6 +39,7 @@ import org.thingsboard.server.common.data.security.model.UserPasswordPolicy;
 import org.thingsboard.server.config.annotations.ApiOperation;
 import org.thingsboard.server.dao.settings.SecuritySettingsService;
 import org.thingsboard.server.queue.util.TbCoreComponent;
+import org.thingsboard.server.service.security.auth.PasswordLoginPolicy;
 import org.thingsboard.server.service.security.auth.mfa.TwoFactorAuthService;
 import org.thingsboard.server.service.security.auth.rest.RestAuthenticationDetails;
 import org.thingsboard.server.service.security.auth.rest.RestAwareAuthenticationSuccessHandler;
@@ -66,6 +70,12 @@ public class AuthController extends BaseController {
     private final ApplicationEventPublisher eventPublisher;
     private final TwoFactorAuthService twoFactorAuthService;
     private final RestAwareAuthenticationSuccessHandler authenticationSuccessHandler;
+    private java.util.List<PasswordLoginPolicy> passwordLoginPolicies = java.util.List.of();
+
+    @Autowired(required = false)
+    public void setPasswordLoginPolicies(java.util.List<PasswordLoginPolicy> passwordLoginPolicies) {
+        this.passwordLoginPolicies = passwordLoginPolicies == null ? java.util.List.of() : java.util.List.copyOf(passwordLoginPolicies);
+    }
 
     @ApiOperation(value = "Get current User (getUser)",
             notes = "Get the information about the User which credentials are used to perform this REST API call.")
@@ -209,6 +219,17 @@ public class AuthController extends BaseController {
                 mailService.sendAccountActivatedEmail(loginUrl, email);
             } catch (Exception e) {
                 log.warn("Unable to send account activation email [{}]", e.getMessage());
+            }
+        }
+
+        // Activation sets a password and would otherwise sign the user in with it directly.
+        // The account stays activated; a refusing policy only withholds the session.
+        for (PasswordLoginPolicy policy : passwordLoginPolicies) {
+            try {
+                policy.checkPasswordLogin(user);
+            } catch (org.springframework.security.core.AuthenticationException e) {
+                systemSecurityService.logLoginAction(user, new RestAuthenticationDetails(request), ActionType.LOGIN, e);
+                throw e;
             }
         }
 
