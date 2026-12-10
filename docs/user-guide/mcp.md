@@ -147,9 +147,10 @@ and strict rotation policies. Under the pilot policy, the same process recovered
 after injected request loss or a lost reply. Under strict rotation, losing a
 successful reply required a fresh OAuth login; restarting alone did not recover.
 The CLI macOS keyring flow has since passed separate controlled-fixture checks;
-desktop GUI and other OS stores still need qualification. A 72-hour CLI session
-soak is being tracked separately; it remains pending until its real duration
-and cleanup pass. Administrators can use the [soak status guide](../testing/mcp-soak.md).
+desktop GUI and other OS stores still need qualification. A 72-hour Codex CLI
+0.164.0 session soak (file store, active renewal) passed on 2026-12-08 with
+866/866 scoped checkpoints and clean teardown; see the
+[soak guide and recorded result](../testing/mcp-soak.md).
 
 ## Troubleshooting
 

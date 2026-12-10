@@ -1,6 +1,6 @@
 # Operate the Codex MCP session soak
 
-Updated: 2026-11-01. Tracking: CWTM-112 under the CWTM-109 production gate.
+Updated: 2026-12-10. Tracking: CWTM-112 under the CWTM-109 production gate.
 This is a local CLI/file-store qualification, without a model turn or GUI.
 
 ## What the run proves
@@ -22,6 +22,32 @@ fixture key and retained grant must be valid through the requested duration.
 This tests an actively renewed offline session. It does not certify a 30-day
 idle timeout, desktop/OS-keyring storage, another CLI version or production load.
 Only a completed full-duration run with successful cleanup can report `passed=true`.
+
+## Recorded result (2026-12-08)
+
+The 72-hour run started 2026-12-05 **completed with `passed=true`**.
+
+| Item | Value |
+| --- | --- |
+| Run | realm `telemetra-mcp-codex-f1d4c740`, Codex CLI 0.164.0, file store |
+| Window | started 2026-12-05T23:22:32Z; stopped 2026-12-08T23:27:43Z |
+| Continuous qualified time | 259,499 s (72.08 h), one segment, no resets |
+| Checkpoints | 866 of 866 passed (sequence 1–866, no gaps); each with four permitted tools, three hidden-device denials and a fresh-process scoped read |
+| Renewals | 865 managed refreshes, all forwarded with provider status 200; access-token lifetime 240 s; offline token confirmed |
+| Final token shape | issuer, audience, client, subject, grant, version and device scope all matched |
+| Cleanup | grant revoked, realm deleted, isolated credentials removed, retained grant unchanged |
+| Worker source | SHA-256 `23c4fe94…312c01f`, identical to `codex-soak-worker.mjs` on telemetra-ext `main` (last changed in `adcfbf1`) |
+
+Evidence (ignored, owner-only, kept outside Git):
+`telemetra-ext/target/live/codex-soak-report.json` (copy:
+`telemetra-mcp-codex-f1d4c740-soak-report.json`), `codex-soak-checkpoints.jsonl`
+and `codex-soak.log`. This qualifies MCP-SO01, MCP-SO02 and MCP-SO06 for the
+CLI/file-store case only. It does not certify desktop/OS-keyring storage, a
+30-day idle timeout, other client versions or production load; those remain
+under CWTM-117, CWTM-118 and the CWTM-109 gate.
+
+The earlier November 1 run was interrupted after about 45 minutes and stays
+unqualified (`passed=null`); it is superseded by this run.
 
 ## Prerequisites
 
