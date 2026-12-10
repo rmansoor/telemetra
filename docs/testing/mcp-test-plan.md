@@ -283,6 +283,12 @@ across a one-hour online SSO maximum. No fresh OAuth login occurs on resume.
 | MCP-SO06 | Completion/stop | Realm absent, grant revoked/ciphertext reference removed, isolated credentials deleted, retained grant unchanged |
 | MCP-SO07 | Short smoke mode | Exercise workflow and cleanup; never report multi-day passed |
 
+Result: the 2026-12-05 run passed on 2026-12-08 (72.08 continuous hours,
+866/866 checkpoints, 865 refreshes, cleanup complete); see
+[recorded result](mcp-soak.md#recorded-result-2026-12-08). MCP-SO03–SO05 and
+SO07 were exercised by the pre-launch smoke, pause/resume/stop and journal-tail
+checks described there.
+
 Desktop/keyring and long idle expiry remain separate from active CLI renewal.
 
 ## Durable audit acceptance — CWTM-113
