@@ -1331,6 +1331,11 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
+                <groupId>com.telemetra</groupId>
+                <artifactId>telemetra-changeplan</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.thingsboard.common</groupId>
                 <artifactId>queue</artifactId>
                 <version>${project.version}</version>
