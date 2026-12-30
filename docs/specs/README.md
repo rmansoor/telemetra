@@ -18,6 +18,7 @@ and the mobile app.
 | `scim-provisioning.md` | SCIM user provisioning |
 | `scoped-device-access.md` | Read-only operators and device groups |
 | `mcp-*.md` | Read-only MCP server, its deployment, storage and audit |
+| `a0-change-plans.md` | Change plans (plan, review, apply, undo). Imported unchanged from the Track A specs; not yet signed off |
 
 ## How to write one
 
